@@ -16,9 +16,24 @@ export const AFFILIATED_CLUBS: AffiliatedClub[] = [
 		website: "https://aiclub.ics.uci.edu/",
 	},
 	{
+		name: "AI Safety Collective", 
+		logo: "/assets/clubs/aisci.png",
+		website:"https://aisafetyuci.org/"
+	},
+	{
+		name: "Black In Tech",
+		logo: "/assets/clubs/bit.png",
+		website: "https://bit.ics.uci.edu/"
+	},
+	{
 		name: "Blockchain at UCI",
 		logo: "/assets/clubs/blockchain.png",
 		website: "https://www.blockchainuci.org/",
+	},
+	{
+		name: "CareTech",
+		logo: "/assets/clubs/caretech.png",
+		website: "https://caretechuci.vercel.app/"
 	},
 	{
 		name: "Commit the Change",
@@ -59,5 +74,10 @@ export const AFFILIATED_CLUBS: AffiliatedClub[] = [
 		name: "Women in Information and Computer Science",
 		logo: "/assets/clubs/wics.png",
 		website: "https://wics.ics.uci.edu/",
+	},
+	{
+		name: "Women in Cybersecurity",
+		logo: "/assets/clubs/wicys.png",
+		website:"https://wicysuci.com/"
 	},
 ];
