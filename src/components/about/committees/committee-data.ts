@@ -195,9 +195,10 @@ export const COMMITTEE_DATA: Committee[] = [
 		name: "Public Relations",
 		description:
 			"The Public Relations committee keeps the ICS community informed on what's going on with ICS Student Council. PR makes sure our social media is up to date with the latest news on events, workshops, and socials.",
-		chairs: ["Bharathi Kaliraj Shanmugapriya", "Kayla Zhang"],
+		chairs: ["Kayla Zhang"],
 		members: [
 			"Alexander Liu",
+			"Bharathi Kaliraj Shanmugapriya",
 			"David Ciobanu",
 			"Jacobi Glenn",
 			"Jasmine Marwaha",
