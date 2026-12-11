@@ -16,19 +16,15 @@
  * download photos by hand and use `pnpm photos:optimize`.
  */
 import fs from "node:fs/promises";
-import path from "node:path";
-import sharp from "sharp";
-
-const FULL_PX = 1600;
-const THUMB_PX = 480;
-const QUALITY = 80;
-const OUTPUT_FILE = /^\d+(-thumb)?\.jpg$/;
+import {
+	dataFile,
+	fullSize,
+	preparePhotoDirectory,
+	writePhoto,
+} from "./event-photos.mjs";
 // A plain UA gets the server-rendered album page; full browser UAs get a
 // JavaScript redirect with no photo data in it.
 const USER_AGENT = "Mozilla/5.0";
-
-const root = path.resolve(import.meta.dirname, "..");
-const DATA_FILE = path.join(root, "src/components/events/events-data.ts");
 
 // --- Args -------------------------------------------------------------------
 const args = process.argv.slice(2);
@@ -41,10 +37,11 @@ if (countAt !== -1) {
 const requestedSlugs = args;
 
 // --- Find events -------------------------------------------------------------
-let data = await fs.readFile(DATA_FILE, "utf8");
+let data = await fs.readFile(dataFile, "utf8");
 const entries = [...data.matchAll(/\t\{\n([\s\S]*?)\n\t\},?\n/g)].map((m) => {
 	const body = m[1];
-	const field = (name) => body.match(new RegExp(`\\t\\t${name}: "([^"]*)"`))?.[1];
+	const field = (name) =>
+		body.match(new RegExp(`\\t\\t${name}: "([^"]*)"`))?.[1];
 	return {
 		slug: field("slug"),
 		title: field("title"),
@@ -70,7 +67,7 @@ for (const event of targets.filter((e) => e.albumUrl)) {
 	try {
 		const photos = await fetchEventPhotos(event);
 		data = writePhotos(data, event.slug, photos);
-		await fs.writeFile(DATA_FILE, data);
+		await fs.writeFile(dataFile, data);
 		console.log(`  ✓ saved ${photos.length} photos`);
 	} catch (err) {
 		console.error(`  ✗ ${err.message}`);
@@ -105,45 +102,23 @@ async function fetchEventPhotos(event) {
 	);
 	console.log(`  album has ${all.length} photos, taking ${n}`);
 
-	const outDir = path.join(root, "public/assets/events", event.slug);
-	await fs.mkdir(outDir, { recursive: true });
-	for (const f of await fs.readdir(outDir)) {
-		if (OUTPUT_FILE.test(f)) await fs.rm(path.join(outDir, f));
-	}
-
-	const publicBase = `/assets/events/${event.slug}`;
+	const outDir = await preparePhotoDirectory(event.slug);
 	const photos = [];
 	for (const [i, url] of picks.entries()) {
 		const num = String(i + 1).padStart(2, "0");
 		// "=w…-h…" asks Google for a version that fits in that box.
-		const img = await fetch(`${url}=w${FULL_PX}-h${FULL_PX}`, {
+		const img = await fetch(`${url}=w${fullSize}-h${fullSize}`, {
 			headers: { "User-Agent": USER_AGENT },
 		});
 		if (!img.ok) throw new Error(`photo ${num} returned ${img.status}`);
-		const image = sharp(Buffer.from(await img.arrayBuffer())).rotate();
-		const fit = (px) => ({
-			width: px,
-			height: px,
-			fit: "inside",
-			withoutEnlargement: true,
-		});
-		const full = await image
-			.clone()
-			.resize(fit(FULL_PX))
-			.jpeg({ quality: QUALITY, mozjpeg: true })
-			.toFile(path.join(outDir, `${num}.jpg`));
-		await image
-			.clone()
-			.resize(fit(THUMB_PX))
-			.jpeg({ quality: QUALITY, mozjpeg: true })
-			.toFile(path.join(outDir, `${num}-thumb.jpg`));
-		photos.push({
-			src: `${publicBase}/${num}.jpg`,
-			thumb: `${publicBase}/${num}-thumb.jpg`,
-			alt: `Photo from ${event.title}`,
-			width: full.width,
-			height: full.height,
-		});
+		photos.push(
+			await writePhoto(
+				Buffer.from(await img.arrayBuffer()),
+				outDir,
+				i + 1,
+				event.title,
+			),
+		);
 	}
 	return photos;
 }

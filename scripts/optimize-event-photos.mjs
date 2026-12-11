@@ -12,13 +12,14 @@
  */
 import fs from "node:fs/promises";
 import path from "node:path";
-import sharp from "sharp";
+import {
+	dataFile,
+	root,
+	preparePhotoDirectory,
+	writePhoto,
+} from "./event-photos.mjs";
 
-const FULL_PX = 1600;
-const THUMB_PX = 480;
-const QUALITY = 80;
 const IMAGE_EXT = /\.(jpe?g|png|webp|tiff?|avif)$/i;
-const OUTPUT_FILE = /^\d+(-thumb)?\.jpg$/;
 
 const [inputDir, slug] = process.argv.slice(2);
 if (!inputDir || !slug) {
@@ -29,15 +30,8 @@ if (!inputDir || !slug) {
 	process.exit(1);
 }
 
-const root = path.resolve(import.meta.dirname, "..");
-const outDir = path.join(root, "public/assets/events", slug);
-const publicBase = `/assets/events/${slug}`;
-
 // Look up the event title for default alt text.
-const data = await fs.readFile(
-	path.join(root, "src/components/events/events-data.ts"),
-	"utf8",
-);
+const data = await fs.readFile(dataFile, "utf8");
 const match = data.match(
 	new RegExp(`slug: "${slug.replace(/[-]/g, "\\-")}",\\s*title: "([^"]*)"`),
 );
@@ -57,43 +51,19 @@ if (files.length === 0) {
 	process.exit(1);
 }
 
-await fs.mkdir(outDir, { recursive: true });
-// Remove output from a previous run so removed photos don't linger.
-for (const f of await fs.readdir(outDir)) {
-	if (OUTPUT_FILE.test(f)) await fs.rm(path.join(outDir, f));
-}
-
+const outDir = await preparePhotoDirectory(slug);
 const photos = [];
 for (const [i, file] of files.entries()) {
-	const n = String(i + 1).padStart(2, "0");
-	// .rotate() applies EXIF orientation so phone photos aren't sideways.
-	const image = sharp(path.join(inputDir, file)).rotate();
-	const fit = (px) => ({
-		width: px,
-		height: px,
-		fit: "inside",
-		withoutEnlargement: true,
-	});
-
-	const full = await image
-		.clone()
-		.resize(fit(FULL_PX))
-		.jpeg({ quality: QUALITY, mozjpeg: true })
-		.toFile(path.join(outDir, `${n}.jpg`));
-	await image
-		.clone()
-		.resize(fit(THUMB_PX))
-		.jpeg({ quality: QUALITY, mozjpeg: true })
-		.toFile(path.join(outDir, `${n}-thumb.jpg`));
-
-	photos.push({
-		src: `${publicBase}/${n}.jpg`,
-		thumb: `${publicBase}/${n}-thumb.jpg`,
-		alt: `Photo from ${title}`,
-		width: full.width,
-		height: full.height,
-	});
-	console.log(`✓ ${file} → ${n}.jpg (${full.width}×${full.height})`);
+	const photo = await writePhoto(
+		path.join(inputDir, file),
+		outDir,
+		i + 1,
+		title,
+	);
+	photos.push(photo);
+	console.log(
+		`✓ ${file} → ${path.basename(photo.src)} (${photo.width}×${photo.height})`,
+	);
 }
 
 console.log(
