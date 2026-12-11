@@ -22,15 +22,14 @@ export function AffiliatedClubs() {
 						key={club.name}
 					>
 						<a
-							href={club.website ?? ""}
+							href={club.website}
 							target="_blank"
 							rel="noopener noreferrer"
-							className={
-								club.website ? "cursor-pointer" : "pointer-events-none"
-							}
 						>
 							<img
 								src={club.logo}
+								loading="lazy"
+								decoding="async"
 								alt={club.name}
 								width={200}
 								height={200}

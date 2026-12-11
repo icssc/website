@@ -1,7 +1,7 @@
 type AffiliatedClub = {
 	name: string;
 	logo: string;
-	website?: string;
+	website: string;
 };
 
 export const AFFILIATED_CLUBS: AffiliatedClub[] = [
