@@ -54,7 +54,7 @@ export function NavLinks({
 						: "absolute -right-2.5 -top-0.5 flex size-2"
 				}
 			>
-				<span className="absolute size-full motion-safe:animate-ping rounded-full bg-red-400 opacity-75" />
+				<span className="absolute size-full motion-safe:animate-ping [animation-iteration-count:3] rounded-full bg-red-400 opacity-75" />
 				<span
 					className={cn(
 						"relative rounded-full bg-red-500",

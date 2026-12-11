@@ -221,8 +221,15 @@
 		@apply text-sm font-semibold uppercase tracking-[0.08em] text-ev-accent-strong;
 	}
 
-	/* Disable translate/scale motion for users who ask for less of it */
+
 	@media (prefers-reduced-motion: reduce) {
+		[data-slot="dialog-content"],
+		[data-slot="dialog-backdrop"],
+		[data-slot="accordion-panel"],
+		[data-slot="accordion-trigger"] svg {
+			transition-duration: 0s !important;
+		}
+
 		.ev-motion {
 			transition: none !important;
 			transform: none !important;
