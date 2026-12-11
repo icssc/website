@@ -1,13 +1,12 @@
-import { AFFILIATED_CLUBS } from "@/components/about/affliated-clubs/affiliated-clubs-data";
+import { AFFILIATED_CLUBS } from "./affiliated-clubs-data";
 import { SectionContainer } from "@/components/shared/section-container";
 import { SectionHeading } from "@/components/shared/section-heading";
-import { cn } from "@/lib/utils";
 
 export function AffiliatedClubs() {
 	return (
 		<SectionContainer
 			className="py-16 text-ic-white"
-			containerClassName=" bg-ic-black"
+			containerClassName="bg-ic-black"
 		>
 			<SectionHeading
 				title="Affiliated Clubs"
@@ -26,9 +25,9 @@ export function AffiliatedClubs() {
 							href={club.website ?? ""}
 							target="_blank"
 							rel="noopener noreferrer"
-							className={cn(
-								club.website ? "cursor-pointer" : "pointer-events-none",
-							)}
+							className={
+								club.website ? "cursor-pointer" : "pointer-events-none"
+							}
 						>
 							<img
 								src={club.logo}
