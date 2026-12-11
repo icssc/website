@@ -1,4 +1,4 @@
-import { BOARD_INFO, type BoardMember } from "@/components/board/board-info";
+import { BOARD_INFO } from "@/components/board/board-info";
 import { PastBoard } from "@/components/board/past-board";
 import { SiLinkedin } from "@icons-pack/react-simple-icons";
 import { PageContainer } from "@/components/shared/page-container";
@@ -18,22 +18,18 @@ export default function Page() {
 				<SectionHeading title="2026-2027" />
 				<div className="flex flex-wrap justify-center gap-12">
 					{BOARD_INFO.filter((item) => !!item.image).map(
-						({ name, position, image, linkedin }: BoardMember) => (
+						({ name, position, image, linkedin }) => (
 							<div
 								className="flex w-50 flex-col items-center space-y-4 lg:w-60"
 								key={name + position}
 							>
-								{image ? (
-									<img
-										src={image}
-										alt={name}
-										width={500}
-										height={500}
-										className="aspect-square rounded-md object-cover shadow-xl"
-									/>
-								) : (
-									<></>
-								)}
+								<img
+									src={image}
+									alt={name}
+									width={500}
+									height={500}
+									className="aspect-square rounded-md object-cover shadow-xl"
+								/>
 
 								<div className="space-y-1 text-center">
 									<p className="text-pretty font-medium leading-none text-ic-pink">
@@ -73,32 +69,6 @@ export default function Page() {
 						</div>
 					))}
 				</div>
-				{/* <div className="flex flex-wrap justify-center gap-12">
-					{BOARD_INFO.map(({ name, position, image }) => (
-						<div
-							className="w-50 flex flex-col items-center space-y-4 lg:w-60"
-							key={name + position}
-						>
-							<img
-								src={image}
-								alt={name}
-								width={500}
-								height={500}
-								className="aspect-square rounded-md object-cover shadow-xl"
-							/>
-
-							<div className="space-y-1 text-center">
-								<p className="text-pretty font-medium leading-none text-ic-pink">
-									{position}
-								</p>
-
-								<p className="text-lg font-semibold leading-none text-ic-black">
-									{name}
-								</p>
-							</div>
-						</div>
-					))}
-					</div> */}
 			</SectionContainer>
 
 			<PastBoard />
