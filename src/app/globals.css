@@ -68,8 +68,7 @@
 	--radius-lg: var(--radius);
 	--radius-md: calc(var(--radius) - 2px);
 	--radius-sm: calc(var(--radius) - 4px);
-	--font-sans: var(--font-geist-sans);
-	--font-inter: var(--site-font-inter);
+	--font-sans: var(--site-font-inter);
 }
 
 :root {
