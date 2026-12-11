@@ -1,6 +1,6 @@
-import { EventCard } from "@/components/events/event-card";
-import type { ClubEvent } from "@/components/events/events-types";
-import { formatEventWhen } from "@/components/events/events-utils";
+import { EventCard } from "./event-card";
+import type { ClubEvent } from "./events-types";
+import { formatEventWhen } from "./events-utils";
 import { CalendarIcon, MapPinIcon } from "lucide-react";
 
 interface EventsUpcomingProps {

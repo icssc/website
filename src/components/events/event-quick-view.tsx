@@ -1,13 +1,9 @@
 "use client";
 
-import { EventPoster } from "@/components/events/event-poster";
-import { buttonStyles } from "@/components/events/events-styles";
-import type { ClubEvent } from "@/components/events/events-types";
-import {
-	formatEventWhen,
-	hasPhotos,
-	hasRecap,
-} from "@/components/events/events-utils";
+import { EventPoster } from "./event-poster";
+import { buttonStyles } from "./events-styles";
+import type { ClubEvent } from "./events-types";
+import { formatEventWhen, hasRecap } from "./events-utils";
 import * as DialogPrimitive from "@radix-ui/react-dialog";
 import { ExternalLinkIcon, XIcon } from "lucide-react";
 import Link from "next/link";
@@ -32,12 +28,7 @@ export function EventQuickView({
 	const shown = event ?? lastEvent.current;
 
 	return (
-		<DialogPrimitive.Root
-			open={Boolean(event)}
-			onOpenChange={(open) => {
-				if (!open) onClose();
-			}}
-		>
+		<DialogPrimitive.Root open={Boolean(event)} onOpenChange={onClose}>
 			<DialogPrimitive.Portal>
 				<DialogPrimitive.Overlay className="fixed inset-0 z-50 grid place-items-center overflow-y-auto bg-black/[.72] p-3 [animation-duration:160ms] data-[state=open]:animate-in data-[state=closed]:animate-out data-[state=closed]:fade-out-0 data-[state=open]:fade-in-0 sm:p-6">
 					{shown && (
@@ -78,8 +69,7 @@ function QuickViewBody({
 	recapHref: string;
 }) {
 	const thumbs = event.photos?.slice(0, 3) ?? [];
-	const moreHref =
-		event.albumUrl ?? (hasPhotos(event) ? `${recapHref}#gallery` : undefined);
+	const moreHref = event.albumUrl ?? `${recapHref}#gallery`;
 
 	return (
 		<>
@@ -100,26 +90,27 @@ function QuickViewBody({
 					{event.description}
 				</DialogPrimitive.Description>
 
-				{(thumbs.length > 0 || event.albumUrl) && (
-					<div className="mt-6">
-						<p className="text-xs font-bold uppercase tracking-[0.08em] text-ev-muted">
-							From the album
-						</p>
-						<ul className="mt-2 grid grid-cols-4 gap-2">
-							{thumbs.map((photo) => (
-								<li key={photo.src}>
-									{/* biome-ignore lint/nursery/noImgElement: static export */}
-									<img
-										src={photo.thumb ?? photo.src}
-										alt={photo.alt}
-										width={photo.width}
-										height={photo.height}
-										loading="lazy"
-										className="aspect-square w-full rounded-lg bg-ev-placeholder-light object-cover"
-									/>
-								</li>
-							))}
-							{moreHref && (
+				{hasRecap(event) && (
+					<>
+						<div className="mt-6">
+							<p className="text-xs font-bold uppercase tracking-[0.08em] text-ev-muted">
+								From the album
+							</p>
+							<ul className="mt-2 grid grid-cols-4 gap-2">
+								{thumbs.map((photo) => (
+									<li key={photo.src}>
+										{/* biome-ignore lint/nursery/noImgElement: static export */}
+										<img
+											src={photo.thumb ?? photo.src}
+											alt={photo.alt}
+											width={photo.width}
+											height={photo.height}
+											loading="lazy"
+											className="aspect-square w-full rounded-lg bg-ev-placeholder-light object-cover"
+										/>
+									</li>
+								))}
+
 								<li>
 									<a
 										href={moreHref}
@@ -136,31 +127,26 @@ function QuickViewBody({
 										</span>
 									</a>
 								</li>
-							)}
-						</ul>
-					</div>
-				)}
+							</ul>
+						</div>
 
-				{/* Recap buttons only for events with an album/photos. (Their cards
-				    link straight to the detail page, so this shows only when the
-				    modal is opened from an old ?event= link.) */}
-				{hasRecap(event) && (
-					<div className="mt-auto flex flex-wrap gap-3 pt-6">
-						<Link href={recapHref} className={buttonStyles.darkFilled}>
-							Full recap
-						</Link>
-						{event.albumUrl && (
-							<a
-								href={event.albumUrl}
-								target="_blank"
-								rel="noopener noreferrer"
-								className={buttonStyles.outlineLight}
-							>
-								<ExternalLinkIcon className="size-4" aria-hidden />
-								Open Google Photos album
-							</a>
-						)}
-					</div>
+						<div className="mt-auto flex flex-wrap gap-3 pt-6">
+							<Link href={recapHref} className={buttonStyles.darkFilled}>
+								Full recap
+							</Link>
+							{event.albumUrl && (
+								<a
+									href={event.albumUrl}
+									target="_blank"
+									rel="noopener noreferrer"
+									className={buttonStyles.outlineLight}
+								>
+									<ExternalLinkIcon className="size-4" aria-hidden />
+									Open Google Photos album
+								</a>
+							)}
+						</div>
+					</>
 				)}
 			</div>
 		</>

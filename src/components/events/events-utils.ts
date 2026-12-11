@@ -64,16 +64,12 @@ export function quarterToParam(quarter: string) {
 	return quarter.toLowerCase().replace(/\s+/g, "-");
 }
 
-export function hasPhotos(event: ClubEvent) {
-	return (event.photos?.length ?? 0) > 0;
-}
-
 /**
  * Events with an album (or curated photos) have a recap worth visiting:
  * their cards link straight to /events/<slug> instead of opening the modal.
  */
 export function hasRecap(event: ClubEvent) {
-	return Boolean(event.albumUrl) || hasPhotos(event);
+	return Boolean(event.albumUrl || event.photos?.length);
 }
 
 export function getSummary(event: ClubEvent, max = 160) {
