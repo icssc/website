@@ -1,36 +1,12 @@
-import { NAV_DATA } from "@/components/header/nav-data";
-import { useNavNotifyDismissed } from "@/components/header/use-nav-notify";
+import { NavLinks, type NavProps } from "./nav-links";
 import { Button } from "@/components/ui/button";
-import {
-	Dialog,
-	DialogContent,
-	DialogDescription,
-	DialogHeader,
-	DialogTitle,
-	DialogTrigger,
-} from "@/components/ui/dialog";
-import { cn } from "@/lib/utils";
-import { ChevronDown, MenuIcon, XIcon } from "lucide-react";
-import { usePathname } from "next/navigation";
+import * as Dialog from "@radix-ui/react-dialog";
+import { MenuIcon, XIcon } from "lucide-react";
 import { useEffect, useState } from "react";
 
-export function MobileNav() {
-	const pathname = usePathname();
+export function MobileNav(props: NavProps) {
 	const [open, setOpen] = useState(false);
-	const [expandedItems, setExpandedItems] = useState<string[]>([]);
-	const boardNotifyDismissed = useNavNotifyDismissed("/board");
-
-	const toggleMenu = () => {
-		setOpen((prev) => !prev);
-	};
-
-	const toggleExpand = (name: string) => {
-		setExpandedItems((prev) =>
-			prev.includes(name)
-				? prev.filter((item) => item !== name)
-				: [...prev, name],
-		);
-	};
+	const Icon = open ? XIcon : MenuIcon;
 
 	useEffect(() => {
 		function handleResize() {
@@ -39,8 +15,6 @@ export function MobileNav() {
 			}
 		}
 
-		handleResize();
-
 		window.addEventListener("resize", handleResize);
 		return () => {
 			window.removeEventListener("resize", handleResize);
@@ -48,104 +22,36 @@ export function MobileNav() {
 	}, []);
 
 	return (
-		<Dialog open={open} onOpenChange={toggleMenu}>
-			<DialogTrigger className="flex md:hidden" asChild>
+		<Dialog.Root open={open} onOpenChange={setOpen}>
+			<Dialog.Trigger className="flex md:hidden" asChild>
 				<Button
 					className="size-10 p-0 hover:bg-ic-muted/10"
 					variant="ghost"
 					aria-label={open ? "Close menu" : "Open menu"}
 				>
-					{open ? (
-						<XIcon className="aspect-square min-h-8 min-w-8 stroke-ic-pink" />
-					) : (
-						<MenuIcon className="aspect-square min-h-8 min-w-8 stroke-ic-pink" />
-					)}
+					<Icon className="aspect-square min-h-8 min-w-8 stroke-ic-pink" />
 				</Button>
-			</DialogTrigger>
+			</Dialog.Trigger>
 
-			<DialogContent
-				className="fixed flex h-full w-full min-w-full items-center overflow-y-auto rounded-none border-none bg-ic-black sm:rounded-none"
-				xClassname="size-8 stroke-ic-pink"
-			>
-				<DialogHeader className="hidden">
-					<DialogTitle>Mobile Nav</DialogTitle>
-					<DialogDescription>Navigate</DialogDescription>
-				</DialogHeader>
-				<nav
-					aria-label="Mobile navigation"
-					className="flex w-full flex-col items-center gap-y-4"
-				>
-					{NAV_DATA.map((item) =>
-						item.children ? (
-							<div key={item.name} className="flex flex-col items-center">
-								<button
-									type="button"
-									onClick={() => toggleExpand(item.name)}
-									className={cn(
-										"relative flex items-center space-x-1 text-ic-white no-underline transition-all hover:text-ic-pink",
-										pathname.startsWith("/sponsors") &&
-											"font-medium text-ic-pink",
-									)}
-								>
-									<span className="text-center text-2xl">{item.name}</span>
-									<ChevronDown
-										className={cn(
-											"size-5 transition-transform",
-											expandedItems.includes(item.name) ? "rotate-180" : "",
-										)}
-									/>
-								</button>
-								{expandedItems.includes(item.name) && (
-									<div className="mt-2 flex flex-col items-center gap-y-2">
-										{item.children.map((child) => (
-											<a
-												key={child.link}
-												href={child.link}
-												className={cn(
-													"relative flex items-center space-x-2 text-neutral-400 no-underline transition-all hover:text-ic-pink",
-													pathname === child.link && "font-medium text-ic-pink",
-												)}
-												onClick={toggleMenu}
-											>
-												<span className="text-center text-xl">
-													{child.name}
-												</span>
-											</a>
-										))}
-									</div>
-								)}
-							</div>
-						) : (
-						<a
-							key={item.link}
-							href={item.link}
-							target={item.link?.startsWith("http") ? "_blank" : undefined}
-							rel={item.link?.startsWith("http") ? "noopener noreferrer" : undefined}
-							className={cn(
-								"relative flex flex-col items-center text-ic-white no-underline transition-all hover:text-ic-pink",
-								pathname === item.link && "font-medium text-ic-pink",
-							)}
-							onClick={toggleMenu}
-						>
-								<span className="relative text-center text-2xl">
-									{item.name}
-									{item.notify && !boardNotifyDismissed && (
-										<span className="absolute -right-3 -top-0.5 flex size-2.5">
-											<span className="absolute size-full animate-ping rounded-full bg-red-400 opacity-75" />
-											<span className="relative size-2.5 rounded-full bg-red-500" />
-										</span>
-									)}
-								</span>
-								{item.notify && !boardNotifyDismissed && (
-									<span className="mt-1 text-xs font-medium text-red-400">
-										{item.notify}
-									</span>
-								)}
-							</a>
-						),
-					)}
-				</nav>
-			</DialogContent>
-		</Dialog>
+			<Dialog.Portal>
+				<Dialog.Overlay className="fixed inset-0 z-50 bg-black/80 data-[state=open]:animate-in data-[state=closed]:animate-out data-[state=closed]:fade-out-0 data-[state=open]:fade-in-0" />
+				<Dialog.Content className="left-[50%] top-[50%] z-50 max-w-lg translate-x-[-50%] translate-y-[-50%] gap-4 border p-6 shadow-lg duration-200 data-[state=open]:animate-in data-[state=closed]:animate-out data-[state=closed]:fade-out-0 data-[state=open]:fade-in-0 data-[state=closed]:zoom-out-95 data-[state=open]:zoom-in-95 data-[state=closed]:slide-out-to-left-1/2 data-[state=closed]:slide-out-to-top-[48%] data-[state=open]:slide-in-from-left-1/2 data-[state=open]:slide-in-from-top-[48%] fixed flex h-full w-full min-w-full items-center overflow-y-auto rounded-none border-none bg-ic-black sm:rounded-none">
+					<div className="hidden">
+						<Dialog.Title>Mobile Nav</Dialog.Title>
+						<Dialog.Description>Navigate</Dialog.Description>
+					</div>
+					<nav
+						aria-label="Mobile navigation"
+						className="flex w-full flex-col items-center gap-y-4"
+					>
+						<NavLinks {...props} onNavigate={() => setOpen(false)} />
+					</nav>
+					<Dialog.Close className="absolute right-4 top-4 rounded-sm opacity-70 ring-offset-background transition-opacity hover:opacity-100 focus:outline-none focus:ring-2 focus:ring-ring focus:ring-offset-2 disabled:pointer-events-none data-[state=open]:bg-accent data-[state=open]:text-muted-foreground">
+						<XIcon className="size-8 stroke-ic-pink" />
+						<span className="sr-only">Close</span>
+					</Dialog.Close>
+				</Dialog.Content>
+			</Dialog.Portal>
+		</Dialog.Root>
 	);
 }

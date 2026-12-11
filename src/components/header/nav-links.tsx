@@ -1,0 +1,98 @@
+import { cn } from "@/lib/utils";
+
+const NAV_DATA = [
+	{
+		link: "/about",
+		name: "About",
+	},
+	{
+		link: "/bits-and-bytes",
+		name: "Bits & Bytes",
+		notify: "Join Bits & Bytes!",
+	},
+	{
+		link: "/board",
+		name: "Board",
+	},
+	{
+		link: "/events",
+		name: "Events",
+	},
+	{
+		link: "/projects",
+		name: "Projects",
+	},
+	{
+		link: "https://icssc.link/newsletter",
+		name: "Newsletter",
+	},
+	{
+		link: "/contact",
+		name: "Contact",
+	},
+];
+
+export type NavProps = { pathname: string; showNotice: boolean };
+
+export function NavLinks({
+	pathname,
+	showNotice,
+	onNavigate,
+}: NavProps & {
+	onNavigate?: () => void;
+}) {
+	const mobile = Boolean(onNavigate);
+	return NAV_DATA.map(({ name, link, notify }) => {
+		const external = link.startsWith("https://");
+		const notice = showNotice && notify;
+		const dot = notice && (
+			<span
+				className={
+					mobile
+						? "absolute -right-3 -top-0.5 flex size-2.5"
+						: "absolute -right-2.5 -top-0.5 flex size-2"
+				}
+			>
+				<span className="absolute size-full animate-ping rounded-full bg-red-400 opacity-75" />
+				<span
+					className={cn(
+						"relative rounded-full bg-red-500",
+						mobile ? "size-2.5" : "size-2",
+					)}
+				/>
+			</span>
+		);
+
+		return (
+			<a
+				key={link}
+				href={link}
+				target={external ? "_blank" : undefined}
+				rel={external ? "noopener noreferrer" : undefined}
+				onClick={onNavigate}
+				className={cn(
+					"relative flex items-center no-underline transition-all hover:text-ic-pink",
+					mobile ? "flex-col text-ic-white" : "group",
+					pathname === link && "font-medium text-ic-pink",
+				)}
+			>
+				<span className={mobile ? "relative text-center text-2xl" : "text-lg"}>
+					{name}
+					{mobile && dot}
+				</span>
+				{!mobile && dot}
+				{notice && (
+					<span
+						className={
+							mobile
+								? "mt-1 text-xs font-medium text-red-400"
+								: "pointer-events-none absolute left-1/2 top-full mt-2 -translate-x-1/2 whitespace-nowrap rounded-md bg-ic-black px-3 py-1.5 text-xs font-medium text-white opacity-0 transition-opacity group-hover:opacity-100"
+						}
+					>
+						{notice}
+					</span>
+				)}
+			</a>
+		);
+	});
+}
