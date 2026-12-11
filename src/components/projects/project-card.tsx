@@ -9,32 +9,33 @@ export function ProjectCard({
 	project,
 	featured = false,
 }: { project: Project; featured?: boolean }) {
-	const image = {
-		src: `/assets${project.image}`,
-		alt: project.name,
-		width: 800,
-		height: 800,
-		className: "h-full w-full object-cover object-top",
-	};
+	const href = featured ? "/projects" : project.projectLink;
+	const image = (
+		<Image
+			src={`/assets${project.image}`}
+			alt={href ? project.name : ""}
+			width={800}
+			height={800}
+			className="h-full w-full object-cover object-top"
+		/>
+	);
 
 	return (
 		<>
 			<div
 				className={`group aspect-video overflow-hidden bg-neutral-800 ${featured ? "rounded-t-sm" : "rounded-t-md"}`}
 			>
-				{featured ? (
-					<a href="/projects" className="flex h-full">
-						<Image {...image} />
+				{href ? (
+					<a
+						href={href}
+						className="block h-full"
+						target={featured ? undefined : "_blank"}
+						rel={featured ? undefined : "noopener noreferrer"}
+					>
+						{image}
 					</a>
 				) : (
-					<a
-						href={project.projectLink ?? ""}
-						className={`flex h-full ${project.projectLink ? "peer cursor-pointer" : "pointer-events-none"}`}
-						target="_blank"
-						rel="noopener noreferrer"
-					>
-						<Image {...image} loading="eager" />
-					</a>
+					image
 				)}
 			</div>
 			<div>
@@ -43,11 +44,13 @@ export function ProjectCard({
 					{!featured && (
 						<a
 							href={project.githubLink}
+							aria-label={`${project.name} on GitHub`}
+							className="inline-flex size-11 items-center justify-center"
 							target="_blank"
 							rel="noopener noreferrer"
 							referrerPolicy="no-referrer"
 						>
-							<SiGithub className="size-5" />
+							<SiGithub aria-hidden className="size-5" />
 						</a>
 					)}
 				</div>
