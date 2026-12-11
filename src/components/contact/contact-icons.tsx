@@ -7,7 +7,7 @@ interface ContactIconsProps {
 
 export function ContactIcons({ className }: ContactIconsProps) {
 	return (
-		<div className={cn("flex flex-wrap justify-center gap-x-8", className)}>
+		<div className={cn("flex flex-wrap justify-center gap-x-6 gap-y-3 sm:gap-x-8", className)}>
 			{CONTACT_DATA.map(({ label, href, icon: Icon }) => (
 				<a
 					key={label}
