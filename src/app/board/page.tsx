@@ -1,3 +1,4 @@
+import Image from "next/image";
 import { BOARD_INFO } from "@/components/board/board-info";
 import { PastBoard } from "@/components/board/past-board";
 import { SiLinkedin } from "@icons-pack/react-simple-icons";
@@ -17,13 +18,13 @@ export default function Page() {
 			<SectionContainer className="space-y-8 px-0 lg:px-0">
 				<SectionHeading title="2026-2027" />
 				<div className="flex flex-wrap justify-center gap-12">
-					{BOARD_INFO.filter((item) => !!item.image).map(
-						({ name, position, image, linkedin }) => (
+					{BOARD_INFO.map(
+						({ name, position, image, linkedin }) => image ? (
 							<div
 								className="flex w-50 flex-col items-center space-y-4 lg:w-60"
 								key={name + position}
 							>
-								<img
+								<Image
 									src={image}
 									alt={name}
 									width={500}
@@ -53,7 +54,7 @@ export default function Page() {
 									)}
 								</div>
 							</div>
-						),
+						) : null,
 					)}
 				</div>
 				<div className="flex flex-wrap justify-center gap-8">
