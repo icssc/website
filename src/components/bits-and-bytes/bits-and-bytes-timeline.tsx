@@ -1,6 +1,6 @@
 "use client";
 
-import { motion } from "framer-motion";
+import { motion, type Variants } from "motion/react";
 import { ClockIcon, MapPinIcon } from "lucide-react";
 import { SectionHeading } from "../shared/section-heading";
 import {
@@ -8,7 +8,7 @@ import {
 	type BitsAndBytesEvent,
 } from "./bits-and-bytes-event-data";
 
-const itemVariants = {
+const itemVariants: Variants = {
 	hidden: { opacity: 0, y: 16 },
 	show: { opacity: 1, y: 0, transition: { duration: 0.45, ease: "easeOut" } },
 };

@@ -6,7 +6,7 @@ import { useEffect, useRef, useState } from "react";
 
 export function EventShareButton({ title }: { title: string }) {
 	const [message, setMessage] = useState("");
-	const timer = useRef<ReturnType<typeof setTimeout>>();
+	const timer = useRef<ReturnType<typeof setTimeout> | undefined>(undefined);
 
 	useEffect(() => () => clearTimeout(timer.current), []);
 

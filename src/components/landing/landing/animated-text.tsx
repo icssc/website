@@ -1,7 +1,7 @@
-import { motion } from "framer-motion";
+import { motion, type Variants } from "motion/react";
 import { useInView } from "react-intersection-observer";
 
-const characterAnimation = {
+const characterAnimation: Variants = {
 	hidden: {
 		opacity: 0,
 		y: "25%",

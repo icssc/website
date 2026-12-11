@@ -8,17 +8,14 @@ import {
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 
-type Props = { params: { slug: string } };
+type Props = { params: Promise<{ slug: string }> };
 
-// One static page per event. With `output: "export"` unknown slugs have no
-// HTML file, so the host serves the 404 page. (Don't add `dynamicParams =
-// false`: Next 14.2's dev server rejects it alongside static export.)
 export function generateStaticParams() {
 	return EVENTS_DATA.map((event) => ({ slug: event.slug }));
 }
 
-export function generateMetadata({ params }: Props): Metadata {
-	const event = getEventBySlug(params.slug);
+export async function generateMetadata({ params }: Props): Promise<Metadata> {
+	const event = getEventBySlug((await params).slug);
 	if (!event) return {};
 
 	const title = `${event.title} · ICS Student Council`;
@@ -40,8 +37,8 @@ export function generateMetadata({ params }: Props): Metadata {
 	};
 }
 
-export default function Page({ params }: Props) {
-	const event = getEventBySlug(params.slug);
+export default async function Page({ params }: Props) {
+	const event = getEventBySlug((await params).slug);
 	if (!event) notFound();
 
 	const { prev, next } = getAdjacentEvents(event);
