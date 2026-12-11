@@ -1,6 +1,6 @@
 export default function Page() {
 	return (
-		<div className="prose max-w-4xl mx-auto p-6 space-y-4">
+		<div className="legal-document">
 			<h1>Terms of Service</h1>
 
 			<p>

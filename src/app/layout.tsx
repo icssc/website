@@ -22,7 +22,7 @@ export const metadata: Metadata = {
 	},
 };
 
-const font = Inter({ subsets: ["latin"], variable: "--font-inter" });
+const font = Inter({ subsets: ["latin"], variable: "--site-font-inter" });
 
 export default function RootLayout({
 	children,

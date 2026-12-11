@@ -36,7 +36,7 @@ function FeatureCard({
 				/>
 			</div>
 
-			<div className="space-y-2 text-center">
+			<div className="text-center">
 				<Link
 					href={href}
 					target="_blank"
@@ -56,7 +56,7 @@ function FeatureCard({
 					/>
 				</Link>
 
-				<p className="text-pretty">{description}</p>
+				<p className="mt-2 text-pretty">{description}</p>
 			</div>
 		</motion.div>
 	);

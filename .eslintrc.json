@@ -17,6 +17,5 @@
 				"caughtErrorsIgnorePattern": "^_"
 			}
 		]
-	},
-	"ignorePatterns": ["tailwind.config.ts"]
+	}
 }

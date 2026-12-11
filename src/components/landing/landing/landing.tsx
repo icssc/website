@@ -18,7 +18,7 @@ export function Landing() {
 							className="h-full w-full rounded-md object-cover"
 							priority
 						/>
-						<div className="absolute inset-0 w-full rounded-md border-black bg-neutral-800 bg-opacity-50" />
+						<div className="absolute inset-0 w-full rounded-md border-black bg-neutral-800/50" />
 					</div>
 
 					<ScreenFitText className="flex w-full items-end justify-center font-inter font-bold leading-[0.85] text-ic-pink">
