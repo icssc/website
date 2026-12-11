@@ -35,11 +35,10 @@ export function LandingAbout() {
 					</div>
 				</div>
 
-				<a href="/about">
-					<Button className="bg-ic-pink px-6 py-2 text-base hover:bg-ic-pink-hover">
-						Learn More
-					</Button>
-				</a>
+				<Button
+					render={<a href="/about">Learn More</a>}
+					className="w-fit bg-ic-pink px-6 py-2 text-base no-underline hover:bg-ic-pink-hover"
+				/>
 			</div>
 
 			<div className="flex max-h-60 w-full shrink-0 rounded-md shadow-md lg:max-h-[500px] lg:max-w-[50%]">

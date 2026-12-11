@@ -1,5 +1,6 @@
 "use client";
 
+import { Button } from "@ui-sdk/react/button";
 import { buttonStyles } from "@/components/events/events-styles";
 import { Share2Icon } from "lucide-react";
 import { useEffect, useRef, useState } from "react";
@@ -38,14 +39,14 @@ export function EventShareButton({ title }: { title: string }) {
 
 	return (
 		<>
-			<button
+			<Button
 				type="button"
-				onClick={handleShare}
-				className={buttonStyles.outlineDark}
+				onClick={() => void handleShare()}
+				className={`site-control ${buttonStyles.outlineDark}`}
 			>
 				<Share2Icon className="size-4" aria-hidden />
 				Share event
-			</button>
+			</Button>
 
 			{/* Live region is always mounted so screen readers announce changes */}
 			<output

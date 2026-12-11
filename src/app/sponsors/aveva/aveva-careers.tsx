@@ -40,17 +40,19 @@ export function AvevaCareers() {
 			</FadeUp>
 
 			<FadeUp className="flex justify-center" delay={0.2}>
-				<a
-					href="https://www.aveva.com/en/about/careers/early-careers/"
-					target="_blank"
-					rel="noopener noreferrer"
-					className="no-underline"
-				>
-					<Button className="h-12 gap-2 bg-ic-pink px-8 text-lg hover:bg-ic-pink-hover">
-						Early Career Opportunities
-						<ExternalLinkIcon className="size-5" />
-					</Button>
-				</a>
+				<Button
+					render={
+						<a
+							href="https://www.aveva.com/en/about/careers/early-careers/"
+							target="_blank"
+							rel="noopener noreferrer"
+						>
+							Early Career Opportunities
+							<ExternalLinkIcon className="size-5" />
+						</a>
+					}
+					className="h-12 gap-2 bg-ic-pink px-8 text-lg no-underline hover:bg-ic-pink-hover"
+				/>
 			</FadeUp>
 		</AvevaSection>
 	);

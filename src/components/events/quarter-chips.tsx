@@ -1,5 +1,7 @@
 "use client";
 
+import { Toggle } from "@ui-sdk/react/toggle";
+import { Button } from "@ui-sdk/react/button";
 import { cn } from "@/lib/utils";
 import { MinusIcon, PlusIcon } from "lucide-react";
 import { useState } from "react";
@@ -10,7 +12,7 @@ export const ALL_QUARTERS = "All";
 const COLLAPSED_COUNT = 3;
 
 const chipBase =
-	"inline-flex min-h-11 items-center gap-1.5 rounded-pill border px-[18px] text-[15px] font-semibold transition-colors focus-visible:outline focus-visible:outline-[3px] focus-visible:outline-offset-[3px] focus-visible:outline-ev-accent";
+	"site-control inline-flex min-h-11 items-center gap-1.5 rounded-pill border px-[18px] text-[15px] font-semibold transition-colors focus-visible:outline focus-visible:outline-[3px] focus-visible:outline-offset-[3px] focus-visible:outline-ev-accent";
 const chipIdle =
 	"border-ev-border-dark bg-transparent text-[#e6e6e6] hover:border-[#888]";
 
@@ -41,11 +43,10 @@ export function QuarterChips({
 			{[ALL_QUARTERS, ...visible].map((quarter) => {
 				const isSelected = quarter === selected;
 				return (
-					<button
+					<Toggle
 						key={quarter}
-						type="button"
-						aria-pressed={isSelected}
-						onClick={() => onSelect(quarter)}
+						pressed={isSelected}
+						onPressedChange={() => onSelect(quarter)}
 						className={cn(
 							chipBase,
 							isSelected
@@ -54,12 +55,12 @@ export function QuarterChips({
 						)}
 					>
 						{quarter}
-					</button>
+					</Toggle>
 				);
 			})}
 
 			{(expanded || hiddenCount > 0) && (
-				<button
+				<Button
 					type="button"
 					aria-expanded={expanded}
 					onClick={() => setExpanded((e) => !e)}
@@ -77,7 +78,7 @@ export function QuarterChips({
 							<span className="sr-only"> quarters</span>
 						</>
 					)}
-				</button>
+				</Button>
 			)}
 		</fieldset>
 	);

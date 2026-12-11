@@ -35,9 +35,11 @@ export default function Page() {
 				<p className="text-balance text-center text-5xl font-semibold tracking-tight">
 					Page Not Found
 				</p>
-				<a href="/">
-					<Button variant="link">Return Home</Button>
-				</a>
+				<Button
+					variant="link"
+					className="no-underline"
+					render={<a href="/">Return Home</a>}
+				/>
 			</div>
 		</PageContainer>
 	);
