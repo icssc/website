@@ -1,13 +1,13 @@
 import { Button } from "@/components/ui/button";
 import { ExternalLinkIcon } from "lucide-react";
-import { AvevaSection, FadeUp } from "./aveva-section";
+import { AvevaSection } from "./aveva-section";
 
 export function AvevaCareers() {
 	return (
 		<AvevaSection title="Early-Career Opportunities">
-			<FadeUp className="grid gap-12 lg:grid-cols-3 lg:gap-8" delay={0.1}>
+			<div className="grid gap-12 lg:grid-cols-3 lg:gap-8">
 				<div className="space-y-3">
-					<p className="text-2xl font-semibold">Entry-Level Positions</p>
+					<h3 className="text-2xl font-semibold">Entry-Level Positions</h3>
 					<p className="text-pretty leading-relaxed text-ic-muted">
 						AVEVA has joined the 5% club, a group that commits to having 5% of
 						its workforce in early career positions. This means many
@@ -18,7 +18,7 @@ export function AvevaCareers() {
 				</div>
 
 				<div className="space-y-3">
-					<p className="text-2xl font-semibold">Graduate Programs</p>
+					<h3 className="text-2xl font-semibold">Graduate Programs</h3>
 					<p className="text-pretty leading-relaxed text-ic-muted">
 						Rotational programs lasting 12-24 months where high-potential
 						university graduates rotate through different teams within one
@@ -29,7 +29,7 @@ export function AvevaCareers() {
 				</div>
 
 				<div className="space-y-3">
-					<p className="text-2xl font-semibold">Internships</p>
+					<h3 className="text-2xl font-semibold">Internships</h3>
 					<p className="text-pretty leading-relaxed text-ic-muted">
 						Paid, 12-week internships between academic years. 85% of internships
 						are for software developers; others are in Tech Support, Services,
@@ -37,9 +37,9 @@ export function AvevaCareers() {
 						common for interns to be offered a full-time position.
 					</p>
 				</div>
-			</FadeUp>
+			</div>
 
-			<FadeUp className="flex justify-center" delay={0.2}>
+			<div className="flex justify-center">
 				<Button
 					render={
 						<a
@@ -53,7 +53,7 @@ export function AvevaCareers() {
 					}
 					className="h-12 gap-2 bg-ic-pink px-8 text-lg no-underline hover:bg-ic-pink-hover"
 				/>
-			</FadeUp>
+			</div>
 		</AvevaSection>
 	);
 }

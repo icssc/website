@@ -1,5 +1,5 @@
 import { Separator } from "@/components/ui/separator";
-import { AvevaSection, FadeUp } from "./aveva-section";
+import { AvevaSection } from "./aveva-section";
 import Image from "next/image";
 
 const BENEFITS = [
@@ -17,10 +17,10 @@ const BENEFITS = [
 export function AvevaBenefits() {
 	return (
 		<AvevaSection title="Working at AVEVA">
-			<FadeUp className="grid gap-12 lg:grid-cols-2 lg:gap-16" delay={0.1}>
+			<div className="grid gap-12 lg:grid-cols-2 lg:gap-16">
 				<div className="space-y-6">
 					<div className="space-y-1">
-						<p className="text-2xl font-semibold">Benefits</p>
+						<h3 className="text-2xl font-semibold">Benefits</h3>
 						<p className="text-ic-muted">
 							AVEVA has a strong benefits team who every year re-evaluate the
 							benefits they offer.
@@ -39,7 +39,7 @@ export function AvevaBenefits() {
 
 				<div className="flex flex-col gap-6">
 					<div className="space-y-3">
-						<p className="text-2xl font-semibold">Flexible Working</p>
+						<h3 className="text-2xl font-semibold">Flexible Working</h3>
 						<p className="text-pretty leading-relaxed text-ic-muted">
 							AVEVA&apos;s flexible working policy is called{" "}
 							<span className="font-medium text-ic-black">Dynamic Work</span>.
@@ -50,7 +50,7 @@ export function AvevaBenefits() {
 					</div>
 
 					<div className="flex flex-1 flex-col gap-3">
-						<p className="text-2xl font-semibold">Values & Culture Code</p>
+						<h3 className="text-2xl font-semibold">Values & Culture Code</h3>
 						<div className="flex flex-1 items-center justify-center overflow-hidden rounded-lg">
 							<Image
 								src="/assets/sponsors/aveva-culture.jpg"
@@ -62,7 +62,7 @@ export function AvevaBenefits() {
 						</div>
 					</div>
 				</div>
-			</FadeUp>
+			</div>
 		</AvevaSection>
 	);
 }
