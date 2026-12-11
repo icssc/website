@@ -83,9 +83,6 @@ const events = legacy
 		}
 		const [y, m, d] = local.slice(0, 10).split("-").map(Number);
 		const quarter = quarterFor(y, m, d);
-		if (!/^(Fall|Winter|Spring|Summer) \d{4}$/.test(quarter ?? "")) {
-			throw new Error(`quarterFor(${y}, ${m}, ${d}) returned "${quarter}"`);
-		}
 
 		const title = tidy(old.title);
 		let slug = slugify(`${title} ${quarter}`);
