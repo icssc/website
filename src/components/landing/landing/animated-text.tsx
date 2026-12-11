@@ -1,88 +1,44 @@
-import { cn } from "@/lib/utils";
-import { motion, useAnimation } from "framer-motion";
-import { useEffect } from "react";
+import { motion } from "framer-motion";
 import { useInView } from "react-intersection-observer";
 
-interface AnimatedNameProps {
-	text: string;
-	className?: string;
-}
-
-export function AnimatedText({ text, className }: AnimatedNameProps) {
-	const ctrls = useAnimation();
-
-	const { ref, inView } = useInView({
-		threshold: 0.5,
-		triggerOnce: true,
-	});
-
-	useEffect(() => {
-		if (inView) {
-			ctrls.start("visible");
-		}
-		if (!inView) {
-			ctrls.start("hidden");
-		}
-	}, [ctrls, inView]);
-
-	const wordAnimation = {
-		hidden: {},
-		visible: {},
-	};
-
-	const characterAnimation = {
-		hidden: {
-			opacity: 0,
-			y: "25%",
+const characterAnimation = {
+	hidden: {
+		opacity: 0,
+		y: "25%",
+	},
+	visible: {
+		opacity: 1,
+		y: 0,
+		transition: {
+			duration: 0.5,
+			ease: [0.2, 0.65, 0.3, 0.9],
 		},
-		visible: {
-			opacity: 1,
-			y: 0,
-			transition: {
-				duration: 0.5,
-				ease: [0.2, 0.65, 0.3, 0.9],
-			},
-		},
-		animated: {
-			opacity: 1,
-			y: 0,
-		},
-	};
+	},
+};
 
+export function AnimatedText({ text }: { text: string }) {
+	const { ref, inView } = useInView({ threshold: 0.5, triggerOnce: true });
 	return (
-		<div className={cn(className)}>
-			{text.split(" ").map((word, index) => {
-				return (
+		<div>
+			<motion.div
+				aria-hidden="true"
+				initial="hidden"
+				ref={ref}
+				animate={inView ? "visible" : "hidden"}
+				transition={{ staggerChildren: 0.1 }}
+				className="inline-block whitespace-nowrap"
+			>
+				{text.split("").map((character, index) => (
 					<motion.div
-						ref={ref}
-						aria-hidden="true"
-						// biome-ignore lint/suspicious/noArrayIndexKey: text array should never change order.
+						// biome-ignore lint/suspicious/noArrayIndexKey: the letters in this label never change order.
 						key={index}
-						initial="hidden"
-						animate={ctrls}
-						variants={wordAnimation}
-						transition={{
-							delayChildren: index * 0.25 + 0,
-							staggerChildren: 0.1,
-						}}
-						className="inline-block whitespace-nowrap"
+						variants={characterAnimation}
+						className="inline-block"
 					>
-						{word.split("").map((character, index) => {
-							return (
-								<motion.div
-									aria-hidden="true"
-									// biome-ignore lint/suspicious/noArrayIndexKey: text array should never change order.
-									key={index}
-									variants={characterAnimation}
-									className="inline-block"
-								>
-									{character}
-								</motion.div>
-							);
-						})}
+						{character}
 					</motion.div>
-				);
-			})}
+				))}
+			</motion.div>
 		</div>
 	);
 }

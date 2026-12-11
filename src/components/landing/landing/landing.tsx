@@ -1,8 +1,7 @@
 "use client";
 
-import { AnimatedText } from "@/components/landing/landing/animated-text";
-import { ScreenFitText } from "@/components/landing/landing/screen-fit-text";
-import { cn } from "@/lib/utils";
+import { AnimatedText } from "./animated-text";
+import { ScreenFitText } from "./screen-fit-text";
 import Image from "next/image";
 
 export function Landing() {
@@ -16,14 +15,10 @@ export function Landing() {
 							alt="Students gathered around a bonfire at an ICSSC event"
 							width={1500}
 							height={500}
-							className={cn("h-full w-full rounded-md object-cover")}
+							className="h-full w-full rounded-md object-cover"
 							priority
 						/>
-						<div
-							className={cn(
-								"absolute inset-0 w-full rounded-md border-black bg-neutral-800 bg-opacity-50",
-							)}
-						/>
+						<div className="absolute inset-0 w-full rounded-md border-black bg-neutral-800 bg-opacity-50" />
 					</div>
 
 					<ScreenFitText className="flex w-full items-end justify-center font-inter font-bold leading-[0.85] text-ic-pink">
