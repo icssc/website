@@ -18,7 +18,7 @@ export function BitsAndBytes() {
 						students transition to life at UCI through organized socials! Group
 						leaders, aka Bytes, will guide and provide a tight-knit community at
 						UCI for incoming freshmen and transfers, aka Bits.{" "}
-						<Link href="/bits-and-bytes" aria-label="learn more">
+						<Link href="/bits-and-bytes" aria-label="Learn more about the Bits and Bytes program">
 							Learn more!
 						</Link>
 					</>
@@ -27,7 +27,7 @@ export function BitsAndBytes() {
 			/>
 
 			<div className="flex flex-col items-start gap-x-16 gap-y-8 lg:flex-row">
-				{PROGRAM_FEATURES.map(({ title, description, src }) => (
+				{PROGRAM_FEATURES.map(({ title, description, src, href }) => (
 					<div
 						key={title}
 						className="flex flex-col items-center justify-center space-y-8 lg:w-1/2"
@@ -35,7 +35,7 @@ export function BitsAndBytes() {
 						<div className="flex max-h-48 items-center justify-center overflow-hidden">
 							<Image
 								src={src}
-								alt="Become a Byte"
+								alt=""
 								width={500}
 								height={200}
 								className="object-contain"
@@ -43,9 +43,9 @@ export function BitsAndBytes() {
 						</div>
 
 						<div className="space-y-2 text-center">
-							<Link href="https://icssc.link/bytes-apps">
-								<p className="text-3xl font-semibold">{title}</p>
-							</Link>
+							<h3 className="text-3xl font-semibold">
+								<Link href={href}>{title}</Link>
+							</h3>
 							<p className="text-pretty">{description}</p>
 						</div>
 					</div>
