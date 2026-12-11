@@ -30,7 +30,7 @@ export function EventDetail({ event, prev, next }: EventDetailProps) {
 								quarter={event.quarter}
 							/>
 
-							<h1 className="mt-4 text-balance text-[40px] font-extrabold leading-none sm:text-[60px]">
+							<h1 className="mt-4 wrap-anywhere text-balance text-[40px] font-extrabold leading-none sm:text-[60px]">
 								{event.title}
 							</h1>
 
@@ -39,7 +39,7 @@ export function EventDetail({ event, prev, next }: EventDetailProps) {
 								<InfoTile label="Where" value={event.location} />
 							</dl>
 
-							<p className="mt-8 max-w-[640px] whitespace-pre-line text-[17px]">
+							<p className="mt-8 max-w-[640px] wrap-anywhere whitespace-pre-line text-[17px]">
 								{event.description}
 							</p>
 
