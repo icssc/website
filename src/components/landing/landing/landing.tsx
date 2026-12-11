@@ -1,41 +1,28 @@
-"use client";
-
-import { AnimatedText } from "./animated-text";
-import { ScreenFitText } from "./screen-fit-text";
 import Image from "next/image";
 
 export function Landing() {
 	return (
-		<div className="mx-auto flex h-[100svh] w-full items-center overflow-hidden">
-			<div className="relative h-full w-full overflow-hidden p-3">
-				<div className="relative flex h-full min-h-full w-full flex-col justify-end rounded-md bg-black">
-					<div className="relative flex h-full min-h-full w-full max-w-full">
-						<Image
-							src="/assets/landing/bonfire.jpg"
-							alt="Students gathered around a bonfire at an ICSSC event"
-							width={1500}
-							height={500}
-							className="h-full w-full rounded-md object-cover"
-							priority
-						/>
-						<div className="absolute inset-0 w-full rounded-md border-black bg-neutral-800/50" />
-					</div>
-
-					<ScreenFitText className="flex w-full items-end justify-center font-inter font-bold leading-[0.85] text-ic-pink">
-						<div className="flex flex-col justify-center pb-4 text-left lg:px-8">
-							<div className="hidden flex-col md:flex">
-								<AnimatedText text="ICS" />
-
-								<AnimatedText text="Student&nbsp;Council" />
-							</div>
-
-							<div className="md:hidden">
-								<AnimatedText text="ICSSC" />
-							</div>
-						</div>
-					</ScreenFitText>
-					<h1 className="sr-only">ICS Student Council</h1>
-				</div>
+		<div className="h-svh p-3">
+			<div className="relative h-full overflow-hidden rounded-md bg-black">
+				<Image
+					src="/assets/landing/bonfire.jpg"
+					alt="Students gathered around a bonfire at an ICSSC event"
+					fill
+					className="object-cover"
+					priority
+				/>
+				<div className="absolute inset-0 bg-neutral-800/50" />
+				<h1
+					aria-label="ICS Student Council"
+					className="absolute inset-x-0 bottom-8 mx-auto w-fit font-bold leading-[0.85] tracking-tight text-ic-pink text-[min(260px,calc((100vw-3rem)/2.95))] md:text-[min(260px,calc((100vw-3rem)/7.46))] lg:text-[min(260px,calc((100vw-7rem)/7.46))]"
+				>
+					<span className="md:hidden">
+						ICSSC
+					</span>
+					<span className="hidden md:block">
+						ICS<br />Student Council
+					</span>
+				</h1>
 			</div>
 		</div>
 	);
