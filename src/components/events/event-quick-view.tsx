@@ -37,7 +37,7 @@ export function EventQuickView({
 
 	return (
 		<Dialog open={Boolean(event)} onOpenChange={onClose}>
-			<DialogBackdrop className="fixed inset-0 bg-black/[.72] transition-opacity duration-[160ms] data-starting-style:opacity-0 data-ending-style:opacity-0" />
+			<DialogBackdrop className="fixed inset-0 bg-black/[.72] transition-opacity duration-[160ms] starting:opacity-0 data-ending-style:opacity-0" />
 			<DialogViewport className="grid place-items-center overflow-y-auto p-3 sm:p-6">
 				{shown && (
 					<DialogContent
@@ -47,7 +47,7 @@ export function EventQuickView({
 								`[data-event-card="${CSS.escape(shown.slug)}"]`,
 							) ?? document.getElementById("past-events-heading")
 						}
-						className="ev-motion relative m-0 block w-full max-w-[920px] overflow-hidden rounded-2xl border-0 bg-ev-bg-light p-0 text-base text-ev-text shadow-2xl transition duration-[160ms] ease-out data-starting-style:scale-[.96] data-ending-style:scale-[.96] data-starting-style:opacity-0 data-ending-style:opacity-0"
+						className="ev-motion relative m-0 block w-full max-w-[920px] overflow-hidden rounded-2xl border-0 bg-ev-bg-light p-0 text-base text-ev-text shadow-2xl transition duration-[160ms] ease-out starting:scale-[.96] data-ending-style:scale-[.96] starting:opacity-0 data-ending-style:opacity-0"
 					>
 						<div className="flex max-h-[calc(100dvh-1.5rem)] flex-wrap overflow-y-auto overscroll-contain sm:max-h-[90dvh]">
 							<QuickViewBody event={shown} recapHref={recapHref(shown)} />
