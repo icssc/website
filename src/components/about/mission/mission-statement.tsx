@@ -28,7 +28,7 @@ export function MissionStatement() {
 				rel="noopener noreferrer"
 				className="no-underline"
 			>
-				<div className="flex h-12 w-fit items-center justify-center space-x-2 rounded-md bg-ic-pink px-8 text-lg font-medium text-ic-white shadow-md transition hover:bg-ic-pink-hover md:text-xl">
+				<div className="flex h-12 w-fit items-center justify-center space-x-2 rounded-md bg-ic-pink text-ic-black px-8 text-lg font-medium shadow-md transition hover:bg-ic-pink-hover md:text-xl">
 					<span>See our Constitution</span>{" "}
 					<ExternalLinkIcon className="size-[18px] md:size-auto" />
 				</div>

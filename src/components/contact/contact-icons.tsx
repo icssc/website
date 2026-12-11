@@ -18,7 +18,7 @@ export function ContactIcons({ className }: ContactIconsProps) {
 					aria-label={label}
 				>
 					<Icon
-						className="hover:text-ic-pink-hover size-12 transition duration-300"
+						className="hover:text-ic-pink-strong size-12 transition duration-300"
 						aria-hidden="true"
 					/>
 				</a>

@@ -14,13 +14,9 @@ export default function Page() {
 			<div className="flex flex-wrap items-center justify-center gap-x-8 gap-y-8">
 				<a
 					href={`mailto:${CONTACT_EMAIL}`}
-					target="_blank"
-					rel="noopener noreferrer"
-					className="no-underline"
+					className="inline-flex min-h-12 max-w-full items-center justify-center rounded-full bg-ic-pink px-6 text-xl font-medium text-ic-black no-underline shadow-md transition hover:bg-ic-pink-hover sm:px-8 sm:text-2xl"
 				>
-					<div className="hover:bg-ic-pink-hover mx-auto flex h-12 w-fit items-center justify-center rounded-full bg-ic-pink px-8 text-2xl font-medium text-ic-white shadow-md transition">
-						<p>{CONTACT_EMAIL}</p>
-					</div>
+					{CONTACT_EMAIL}
 				</a>
 
 				<ContactIcons />

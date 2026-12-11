@@ -31,7 +31,7 @@ function FeatureCard({
 					href={href}
 					target="_blank"
 					aria-label={`${title} - learn more`}
-					className="text-3xl font-semibold transition-colors hover:text-ic-pink focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ic-pink/60 focus-visible:ring-offset-2"
+					className="text-3xl font-semibold transition-colors hover:text-ic-pink-strong focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ic-pink-strong focus-visible:ring-offset-2"
 				>
 					{title}
 					<LinkIcon

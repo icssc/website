@@ -33,7 +33,7 @@ export default function Page() {
 								/>
 
 								<div className="space-y-1 text-center">
-									<p className="text-pretty font-medium leading-none text-ic-pink">
+									<p className="text-pretty font-medium leading-none text-ic-pink-strong">
 										{position}
 									</p>
 
@@ -63,7 +63,7 @@ export default function Page() {
 							key={item.name + item.position}
 							className="flex w-40 flex-col items-center space-y-1 text-center"
 						>
-							<p className="font-medium leading-none text-ic-pink">
+							<p className="font-medium leading-none text-ic-pink-strong">
 								{item.position}
 							</p>
 							<p className="text-lg font-semibold leading-none">{item.name}</p>

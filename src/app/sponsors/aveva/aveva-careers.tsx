@@ -51,7 +51,7 @@ export function AvevaCareers() {
 							<ExternalLinkIcon className="size-5" />
 						</a>
 					}
-					className="h-12 gap-2 bg-ic-pink px-8 text-lg no-underline hover:bg-ic-pink-hover"
+					className="min-h-12 h-auto max-w-full whitespace-normal gap-2 bg-ic-pink text-ic-black px-8 text-lg no-underline hover:bg-ic-pink-hover"
 				/>
 			</div>
 		</AvevaSection>
