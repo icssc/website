@@ -22,7 +22,7 @@ export function EventPoster({ event, priority }: EventPosterProps) {
 	return (
 		// biome-ignore lint/nursery/noImgElement: site uses static export with unoptimized images
 		<img
-			src={event.poster.src}
+			src={event.poster.preview ?? event.poster.src}
 			alt={event.poster.alt}
 			loading={priority ? "eager" : "lazy"}
 			decoding="async"

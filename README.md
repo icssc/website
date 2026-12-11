@@ -41,6 +41,8 @@ Add an entry to `EVENTS_DATA`:
 },
 ```
 
+Large posters can supply a smaller WebP in `poster.preview` for display. Link previews use the original `poster.src`.
+
 Events move from "Upcoming" to "Past events" on their own once they're over.
 
 ### Adding photos after an event
