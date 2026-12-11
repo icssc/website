@@ -1,17 +1,9 @@
-"use client";
-
-import { motion, type Variants } from "motion/react";
 import { ClockIcon, MapPinIcon } from "lucide-react";
 import { SectionHeading } from "../shared/section-heading";
 import {
 	BIT_AND_BYTES_EVENTS,
 	type BitsAndBytesEvent,
 } from "./bits-and-bytes-event-data";
-
-const itemVariants: Variants = {
-	hidden: { opacity: 0, y: 16 },
-	show: { opacity: 1, y: 0, transition: { duration: 0.45, ease: "easeOut" } },
-};
 
 const dateFormat = new Intl.DateTimeFormat("en-US", {
 	month: "long",
@@ -27,13 +19,7 @@ const timeFormat = new Intl.DateTimeFormat("en-US", {
 function TimelineItem({ event }: { event: BitsAndBytesEvent }) {
 	const date = new Date(event.time);
 	return (
-		<motion.li
-			className="grid items-start gap-x-3 md:gap-x-6 pb-12"
-			variants={itemVariants}
-			initial="hidden"
-			whileInView="show"
-			viewport={{ once: true, amount: 0.25 }}
-		>
+		<li className="grid items-start gap-x-3 pb-12 md:gap-x-6">
 			<div className="col-start-2 col-end-3 row-start-1 row-end-1 flex size-4 items-center justify-center rounded-full bg-ic-pink border-2 border-white shadow-lg z-10 mt-10" />
 			<div
 				className="col-start-2 col-end-3 row-start-1 row-end-2 mx-auto w-0.5 bg-ic-pink -z-10"
@@ -42,7 +28,7 @@ function TimelineItem({ event }: { event: BitsAndBytesEvent }) {
 			<div className="col-start-3 col-end-4 row-start-1 row-end-1">
 				<div className="grid grid-cols-1 gap-8 border-t-2 py-4 pt-8 md:grid-cols-3 w-full">
 					<div className="flex flex-col items-start space-y-4 md:col-span-1 text-left">
-						<p className="text-nowrap text-xl font-bold">
+						<p className="text-xl font-bold">
 							{dateFormat.format(date)}
 						</p>
 						<div className="flex flex-wrap items-center gap-3 text-sm">
@@ -62,14 +48,14 @@ function TimelineItem({ event }: { event: BitsAndBytesEvent }) {
 						</h3>
 
 						{event.description && (
-							<p className="text-pretty text-left text-gray-700 line-clamp-6">
+							<p className="text-pretty text-left text-gray-700">
 								{event.description}
 							</p>
 						)}
 					</div>
 				</div>
 			</div>
-		</motion.li>
+		</li>
 	);
 }
 
@@ -78,7 +64,7 @@ export function BitsAndBytesTimeline() {
 		<div className="flex flex-col items-start gap-y-12">
 			<SectionHeading title="Program Events" />
 			<div className="relative w-full">
-				<ul className="grid [&>li]:grid-cols-[0_min-content_1fr] w-full [mask-image:linear-gradient(to_bottom,transparent_0%,black_3rem,black_calc(100%-3rem),transparent_100%)]">
+				<ul className="grid [&>li]:grid-cols-[0_min-content_1fr] w-full">
 					{BIT_AND_BYTES_EVENTS.map((event) => (
 						<TimelineItem key={event.title + event.time} event={event} />
 					))}
