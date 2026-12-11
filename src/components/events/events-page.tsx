@@ -1,67 +1,57 @@
 "use client";
 
-import { EventCard } from "@/components/events/event-card";
-import { EventQuickView } from "@/components/events/event-quick-view";
-import type { ClubEvent } from "@/components/events/events-types";
-import { EventsUpcoming } from "@/components/events/events-upcoming";
+import { EventCard } from "./event-card";
+import { EventQuickView } from "./event-quick-view";
+import type { ClubEvent } from "./events-types";
+import { EventsUpcoming } from "./events-upcoming";
 import {
 	getEventBySlug,
-	getPastEvents,
-	getQuarters,
-	getUpcomingEvents,
+	getEventsByStatus,
 	quarterToParam,
-} from "@/components/events/events-utils";
-import { ALL_QUARTERS, QuarterChips } from "@/components/events/quarter-chips";
-import { usePathname, useSearchParams } from "next/navigation";
+} from "./events-utils";
+import { ALL_QUARTERS, QuarterChips } from "./quarter-chips";
+import { useSearchParams } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
 
-/** `?q=all` shows every quarter; no `?q` means "most recent quarter". */
-const ALL_PARAM = "all";
-
-/**
- * Shallow URL update. Next 14.1+ syncs native history calls with
- * useSearchParams, so this re-renders without a navigation or fetch.
- */
-function setSearchParams(
-	pathname: string,
-	updates: Record<string, string | null>,
-	mode: "push" | "replace",
+// Native history updates keep Next's useSearchParams in sync.
+function setSearchParam(
+	key: string,
+	value: string | null,
+	mode: "pushState" | "replaceState",
 ) {
 	const params = new URLSearchParams(window.location.search);
-	for (const [key, value] of Object.entries(updates)) {
-		if (value === null) params.delete(key);
-		else params.set(key, value);
-	}
-	const qs = params.toString();
-	const url = `${pathname}${qs ? `?${qs}` : ""}`;
-	if (mode === "push") window.history.pushState(null, "", url);
-	else window.history.replaceState(null, "", url);
+	if (value === null) params.delete(key);
+	else params.set(key, value);
+	const query = params.toString();
+	window.history[mode](
+		null,
+		"",
+		window.location.pathname + (query ? `?${query}` : ""),
+	);
 }
 
 export function EventsPage() {
-	const pathname = usePathname();
 	const searchParams = useSearchParams();
 	const qParam = searchParams.get("q");
 	const eventParam = searchParams.get("event");
 
 	// Upcoming/past depends on the viewer's clock, not build time.
-	const [now, setNow] = useState<number | null>(null);
-	useEffect(() => setNow(Date.now()), []);
+	const [events, setEvents] = useState<ReturnType<typeof getEventsByStatus>>();
+	useEffect(() => setEvents(getEventsByStatus(Date.now())), []);
 
 	// Whether the open modal was pushed onto history by a click here (vs. a
 	// deep link), so closing can pop that entry instead of adding another.
 	const openedHere = useRef(false);
 
-	if (now === null) {
+	if (!events) {
 		return <div className="min-h-[100svh]" aria-busy="true" />;
 	}
 
-	const upcoming = getUpcomingEvents(now);
-	const past = getPastEvents(now);
-	const quarters = getQuarters(past);
+	const { upcoming, past } = events;
+	const quarters = Array.from(new Set(past.map((event) => event.quarter)));
 
 	const selected =
-		qParam === ALL_PARAM
+		qParam === quarterToParam(ALL_QUARTERS)
 			? ALL_QUARTERS
 			: (quarters.find((q) => quarterToParam(q) === qParam) ??
 				quarters[0] ??
@@ -73,17 +63,9 @@ export function EventsPage() {
 
 	const openEvent = eventParam ? getEventBySlug(eventParam) : undefined;
 
-	const handleSelectQuarter = (quarter: string) => {
-		setSearchParams(
-			pathname,
-			{ q: quarter === ALL_QUARTERS ? ALL_PARAM : quarterToParam(quarter) },
-			"replace",
-		);
-	};
-
 	const handleOpen = (event: ClubEvent) => {
 		openedHere.current = true;
-		setSearchParams(pathname, { event: event.slug }, "push");
+		setSearchParam("event", event.slug, "pushState");
 	};
 
 	const handleClose = () => {
@@ -91,7 +73,7 @@ export function EventsPage() {
 			openedHere.current = false;
 			window.history.back();
 		} else {
-			setSearchParams(pathname, { event: null }, "replace");
+			setSearchParam("event", null, "replaceState");
 		}
 	};
 
@@ -121,7 +103,9 @@ export function EventsPage() {
 						<QuarterChips
 							quarters={quarters}
 							selected={selected}
-							onSelect={handleSelectQuarter}
+							onSelect={(quarter) =>
+								setSearchParam("q", quarterToParam(quarter), "replaceState")
+							}
 						/>
 					</div>
 

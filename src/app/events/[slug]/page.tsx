@@ -44,6 +44,6 @@ export default function Page({ params }: Props) {
 	const event = getEventBySlug(params.slug);
 	if (!event) notFound();
 
-	const { prev, next } = getAdjacentEvents(event.slug);
+	const { prev, next } = getAdjacentEvents(event);
 	return <EventDetail event={event} prev={prev} next={next} />;
 }

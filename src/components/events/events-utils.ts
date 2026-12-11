@@ -4,8 +4,6 @@ import type { ClubEvent } from "@/components/events/events-types";
 /** All dates are shown in campus time, regardless of the viewer's timezone. */
 const TZ = "America/Los_Angeles";
 
-const ms = (iso: string) => new Date(iso).getTime();
-
 const laDateFormat = new Intl.DateTimeFormat("en-CA", {
 	timeZone: TZ,
 	year: "numeric",
@@ -18,45 +16,36 @@ const laDateFormat = new Intl.DateTimeFormat("en-CA", {
  * they happen on (campus time), matching the previous site behaviour.
  */
 export function eventEndMs(event: ClubEvent) {
-	if (event.end) return ms(event.end);
+	if (event.end) return Date.parse(event.end);
 	const day = laDateFormat.format(new Date(event.start)); // YYYY-MM-DD
 	const offset = event.start.slice(-6); // e.g. -08:00
-	return ms(`${day}T23:59:59.999${offset}`);
+	return Date.parse(`${day}T23:59:59.999${offset}`);
 }
 
-export function isUpcoming(event: ClubEvent, now: number) {
-	return now < eventEndMs(event);
-}
+const byStart = (a: ClubEvent, b: ClubEvent) =>
+	Date.parse(a.start) - Date.parse(b.start);
 
-export function getUpcomingEvents(now: number) {
-	return EVENTS_DATA.filter((e) => isUpcoming(e, now)).sort(
-		(a, b) => ms(a.start) - ms(b.start),
-	);
-}
-
-export function getPastEvents(now: number) {
-	return EVENTS_DATA.filter((e) => !isUpcoming(e, now)).sort(
-		(a, b) => ms(b.start) - ms(a.start),
-	);
-}
-
-export function getEventBySlug(slug: string) {
-	return EVENTS_DATA.find((e) => e.slug === slug);
-}
-
-/** Older event (prev) and newer event (next) in chronological order. */
-export function getAdjacentEvents(slug: string) {
-	const sorted = [...EVENTS_DATA].sort((a, b) => ms(a.start) - ms(b.start));
-	const i = sorted.findIndex((e) => e.slug === slug);
+export function getEventsByStatus(now: number) {
+	const upcoming: ClubEvent[] = [];
+	const past: ClubEvent[] = [];
+	for (const event of EVENTS_DATA) {
+		if (now < eventEndMs(event)) upcoming.push(event);
+		else past.push(event);
+	}
 	return {
-		prev: i > 0 ? sorted[i - 1] : undefined,
-		next: i >= 0 && i < sorted.length - 1 ? sorted[i + 1] : undefined,
+		upcoming: upcoming.sort(byStart),
+		past: past.sort((a, b) => byStart(b, a)),
 	};
 }
 
-/** Unique quarters, newest first (expects events sorted newest first). */
-export function getQuarters(eventsNewestFirst: ClubEvent[]) {
-	return Array.from(new Set(eventsNewestFirst.map((e) => e.quarter)));
+export function getEventBySlug(slug: string) {
+	return EVENTS_DATA.find((event) => event.slug === slug);
+}
+
+export function getAdjacentEvents(event: ClubEvent) {
+	const sorted = [...EVENTS_DATA].sort(byStart);
+	const index = sorted.indexOf(event);
+	return { prev: sorted[index - 1], next: sorted[index + 1] };
 }
 
 /** "Fall 2026" -> "fall-2026" (used for ?q=) */

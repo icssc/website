@@ -34,7 +34,6 @@ export function QuarterChips({
 		? quarters
 		: quarters.filter((q, i) => i < COLLAPSED_COUNT || q === selected);
 	const hiddenCount = quarters.length - visible.length;
-	const canToggle = quarters.length > COLLAPSED_COUNT;
 
 	return (
 		<fieldset className="flex flex-wrap gap-2.5">
@@ -59,7 +58,7 @@ export function QuarterChips({
 				);
 			})}
 
-			{canToggle && (expanded || hiddenCount > 0) && (
+			{(expanded || hiddenCount > 0) && (
 				<button
 					type="button"
 					aria-expanded={expanded}
