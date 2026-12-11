@@ -1,4 +1,4 @@
-type Project = {
+export type Project = {
 	name: string;
 	githubLink: string;
 	projectLink?: string;
@@ -28,16 +28,6 @@ export const PROJECTS_DATA: Project[] = [
 		description: "API providing easy access to public data from UC Irvine",
 		image: "/projects/aapi.jpg",
 	},
-
-	/*
-	{
-		name: "Zotistics",
-		githubLink: "https://www.github.com/icssc/Zotistics-beta-23",
-		projectLink: "https://beta.zotistics.com/",
-		description: "UCI's premier grade distribution analysis tool",
-		image: "/projects/zotistics.jpg",
-	},
-	*/
 	{
 		name: "PeterPlate",
 		githubLink: "https://github.com/icssc/peterplate",
@@ -52,15 +42,6 @@ export const PROJECTS_DATA: Project[] = [
 		description: "Time Sync & Study Room Scheduler",
 		image: "/projects/zotmeet.jpg",
 	},
-	/*
-	{
-		name: "ZotNFound",
-		githubLink: "https://github.com/icssc/ZotNFound",
-		projectLink: "https://zotnfound.com/",
-		description: "Lost and Found for UCI students",
-		image: "/projects/zotnfound.jpg",
-	},
-	*/
 	{
 		name: "ICSSC Fellowship",
 		githubLink: "https://github.com/icssc/fellowship",
