@@ -1,5 +1,6 @@
 "use client";
 
+import type { Committee as CommitteeInfo } from "./committee-data";
 import { Button } from "@/components/ui/button";
 import { cn } from "@/lib/utils";
 import { useEffect, useRef, useState } from "react";
@@ -7,22 +8,13 @@ import { useEffect, useRef, useState } from "react";
 export function Committee({
 	name,
 	description,
-	image,
+	image = "/landing/general.jpg",
 	imagePosition = "object-center",
 	imageFit = "cover",
 	members,
 	chairs,
-	leads,
-}: {
-	name: string;
-	description: string;
-	image: string;
-	imagePosition?: string;
-	imageFit?: "cover" | "contain";
-	members: string[];
-	chairs: string[];
-	leads?: string[];
-}) {
+	leads = [],
+}: CommitteeInfo) {
 	const [showMore, setShowMore] = useState(false);
 	const [isOverflowing, setIsOverflowing] = useState(false);
 	const contentRef = useRef<HTMLDivElement>(null);
@@ -31,7 +23,6 @@ export function Committee({
 		const checkOverflow = () => {
 			const el = contentRef.current;
 			if (el) {
-				// Compare scrollHeight to offsetHeight to detect overflow
 				setIsOverflowing(el.scrollHeight > el.offsetHeight);
 			}
 		};
@@ -61,7 +52,7 @@ export function Committee({
 								: "bg-ic-black object-cover",
 							imagePosition,
 						)}
-						src={image}
+						src={`/assets${image}`}
 						width={800}
 						height={450}
 						alt={`${name} committee`}
@@ -73,9 +64,9 @@ export function Committee({
 						<span className="font-semibold">
 							{chairs.length > 1 ? "Chairs" : "Chair"}:{" "}
 						</span>
-						{chairs?.join(", ")}
+						{chairs.join(", ")}
 					</div>
-					{leads && leads.length > 0 && (
+					{leads.length > 0 && (
 						<div>
 							<span className="font-semibold">
 								{leads.length > 1 ? "Leads" : "Lead"}:{" "}
@@ -85,7 +76,7 @@ export function Committee({
 					)}
 					<div
 						ref={contentRef}
-						className={cn("transition-all", showMore ? "" : "line-clamp-2")}
+						className={cn("transition-all", !showMore && "line-clamp-2")}
 					>
 						<span className="font-semibold">Members: </span>
 						{members.join(", ")}

@@ -1,5 +1,5 @@
-import { Committee } from "@/components/about/committees/committee";
-import { COMMITTEE_DATA } from "@/components/about/committees/committee-data";
+import { Committee } from "./committee";
+import { COMMITTEE_DATA } from "./committee-data";
 import { SectionContainer } from "@/components/shared/section-container";
 import { SectionHeading } from "@/components/shared/section-heading";
 
@@ -12,30 +12,9 @@ export function Committees() {
 			/>
 
 			<div className="mx-auto grid max-w-6xl grid-cols-1 gap-x-12 gap-y-8 md:gap-y-16">
-				{COMMITTEE_DATA.map(
-					({
-						name,
-						description,
-						image = "/landing/general.jpg",
-						imagePosition,
-						imageFit,
-						members,
-						chairs,
-						leads,
-					}) => (
-						<Committee
-							key={name}
-							name={name}
-							description={description}
-							image={`/assets${image}`}
-							imagePosition={imagePosition}
-							imageFit={imageFit}
-							members={members}
-							chairs={chairs}
-							leads={leads}
-						/>
-					),
-				)}
+				{COMMITTEE_DATA.map((committee) => (
+					<Committee key={committee.name} {...committee} />
+				))}
 			</div>
 		</SectionContainer>
 	);
