@@ -17,13 +17,6 @@ export const metadata: Metadata = {
 		title: "ICS Student Council",
 		description: "",
 		url: "https://www.icssc.club",
-		// images: [
-		//     {
-		//         url: "/ograph.png",
-		//         width: 1728,
-		//         height: 934,
-		//     },
-		// ],
 		locale: "en_US",
 		type: "website",
 	},
