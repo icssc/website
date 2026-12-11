@@ -75,6 +75,7 @@ export function EventCard({
 	return (
 		<Button
 			type="button"
+			aria-haspopup="dialog"
 			data-event-card={event.slug}
 			onClick={() => onOpen(event)}
 			className={`site-control ${cardClassName}`}

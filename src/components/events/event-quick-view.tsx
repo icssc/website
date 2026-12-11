@@ -45,11 +45,13 @@ export function EventQuickView({
 						finalFocus={() =>
 							document.querySelector<HTMLElement>(
 								`[data-event-card="${CSS.escape(shown.slug)}"]`,
-							)
+							) ?? document.getElementById("past-events-heading")
 						}
-						className="ev-motion relative m-0 flex max-h-[90vh] w-full max-w-[920px] flex-row flex-wrap gap-0 overflow-y-auto rounded-2xl border-0 bg-ev-bg-light p-0 text-base text-ev-text shadow-2xl transition duration-[160ms] ease-out data-starting-style:scale-[.96] data-ending-style:scale-[.96] data-starting-style:opacity-0 data-ending-style:opacity-0"
+						className="ev-motion relative m-0 block w-full max-w-[920px] overflow-hidden rounded-2xl border-0 bg-ev-bg-light p-0 text-base text-ev-text shadow-2xl transition duration-[160ms] ease-out data-starting-style:scale-[.96] data-ending-style:scale-[.96] data-starting-style:opacity-0 data-ending-style:opacity-0"
 					>
-						<QuickViewBody event={shown} recapHref={recapHref(shown)} />
+						<div className="flex max-h-[calc(100dvh-1.5rem)] flex-wrap overflow-y-auto overscroll-contain sm:max-h-[90dvh]">
+							<QuickViewBody event={shown} recapHref={recapHref(shown)} />
+						</div>
 
 						<DialogClose
 							aria-label="Close"
@@ -89,7 +91,7 @@ function QuickViewBody({
 				</DialogTitle>
 				<p className="mt-1 text-[15px] text-ev-muted">{event.location}</p>
 
-				<DialogDescription className="mt-4 text-inherit line-clamp-6 whitespace-pre-line text-base leading-[1.55]">
+				<DialogDescription className="mt-4 text-inherit wrap-anywhere whitespace-pre-line text-base leading-[1.55]">
 					{event.description}
 				</DialogDescription>
 

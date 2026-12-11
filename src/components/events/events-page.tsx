@@ -102,6 +102,7 @@ export function EventsPage({ buildTime }: { buildTime: number }) {
 					<div className="mb-8 flex flex-wrap items-end justify-between gap-x-8 gap-y-5">
 						<h2
 							id="past-events-heading"
+							tabIndex={-1}
 							className="text-[36px] font-bold leading-none sm:text-[44px]"
 						>
 							Past events
