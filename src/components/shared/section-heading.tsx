@@ -1,26 +1,19 @@
-// import { SectionApplicationDetails } from "@/components/shared/section-application-details";
 import { cn } from "@/lib/utils";
 import type React from "react";
 
 interface SectionHeadingProps {
-	title: string | React.ReactNode;
-	subtitle?: string | React.ReactNode;
-	details?: string | React.ReactNode;
-	containerClassName?: string;
+	title: React.ReactNode;
+	subtitle?: React.ReactNode;
 	subtitleClassName?: string;
-	detailsClassName?: string;
 }
 
 export function SectionHeading({
 	title,
 	subtitle,
-	details: _details,
-	containerClassName,
 	subtitleClassName,
-	detailsClassName: _detailsClassName,
 }: SectionHeadingProps) {
 	return (
-		<div className={cn("space-y-2", containerClassName)}>
+		<div className="space-y-2">
 			<h2 className="text-4xl font-semibold leading-none lg:text-5xl">
 				{title}
 			</h2>
@@ -35,11 +28,6 @@ export function SectionHeading({
 					{subtitle}
 				</p>
 			) : null}
-
-			{/* <SectionApplicationDetails
-                details={details}
-                className={detailsClassName}
-            /> */}
 		</div>
 	);
 }

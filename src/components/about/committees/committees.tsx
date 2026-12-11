@@ -9,8 +9,6 @@ export function Committees() {
 			<SectionHeading
 				title="Committees"
 				subtitle="ICS Student Council has six committees to provide different ways for students to build experience and contribute to the community."
-				details="Applications are currently closed. Check back in the Fall for application details."
-				detailsClassName="text-center"
 			/>
 
 			<div className="mx-auto grid max-w-6xl grid-cols-1 gap-x-12 gap-y-8 md:gap-y-16">

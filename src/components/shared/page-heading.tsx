@@ -1,19 +1,13 @@
-import { cn } from "@/lib/utils";
 import type React from "react";
 
 interface PageHeadingProps {
-	title: string | React.ReactNode;
-	subtitle?: string | React.ReactNode;
-	containerClassName?: string;
+	title: React.ReactNode;
+	subtitle: React.ReactNode;
 }
 
-export function PageHeading({
-	title,
-	subtitle,
-	containerClassName,
-}: PageHeadingProps) {
+export function PageHeading({ title, subtitle }: PageHeadingProps) {
 	return (
-		<div className={cn("space-y-2", containerClassName)}>
+		<div className="space-y-2">
 			<h1 className="text-5xl font-semibold leading-none lg:text-6xl">
 				{title}
 			</h1>

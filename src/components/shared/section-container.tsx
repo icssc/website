@@ -14,7 +14,7 @@ export function SectionContainer({
 	children,
 }: SectionContainerProps) {
 	return (
-		<section id={id} className={cn("", containerClassName)}>
+		<section id={id} className={containerClassName}>
 			<div
 				className={cn(
 					"mx-auto max-w-screen-3xl space-y-16 px-8 lg:px-16",

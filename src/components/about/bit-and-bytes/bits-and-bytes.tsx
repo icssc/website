@@ -23,8 +23,6 @@ export function BitsAndBytes() {
 					</>
 				}
 				subtitleClassName="text-ic-muted-dark"
-				details="Applications are currently closed. Check back in the Fall for application details."
-				detailsClassName="text-center text-ic-muted-dark"
 			/>
 
 			<div className="flex flex-col items-start gap-x-16 gap-y-8 lg:flex-row">

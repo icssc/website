@@ -7,8 +7,6 @@ export function AboutBoard() {
 			<SectionHeading
 				title="Apply to Our Board"
 				subtitle="ICSSC board members help make our events and initiatives possible. Executive members are elected democratically."
-				details="Applications are currently closed. Check back in the Spring for application details."
-				detailsClassName="text-center"
 			/>
 
 			<div className="text-lg">
