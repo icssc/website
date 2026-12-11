@@ -4,6 +4,8 @@ import { BitsAndBytesTimeline } from "@/components/bits-and-bytes/bits-and-bytes
 import { PageContainer } from "@/components/shared/page-container";
 import { PageHeading } from "@/components/shared/page-heading";
 
+export const metadata = { title: "Bits and Bytes Program · ICS Student Council" };
+
 export default function Page() {
 	return (
 		<PageContainer>

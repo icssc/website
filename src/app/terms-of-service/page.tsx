@@ -1,3 +1,5 @@
+export const metadata = { title: "Terms of Service · ICS Student Council" };
+
 export default function Page() {
 	return (
 		<div className="legal-document">

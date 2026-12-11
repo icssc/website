@@ -7,6 +7,8 @@ import { MissionStatement } from "@/components/about/mission/mission-statement";
 import { HeroPhoto } from "@/components/shared/hero-photo";
 import { PageContainer } from "@/components/shared/page-container";
 
+export const metadata = { title: "About · ICS Student Council" };
+
 export default function Page() {
 	return (
 		<PageContainer className="max-w-none px-0 py-0 lg:px-0">

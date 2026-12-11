@@ -3,6 +3,8 @@ import { ContactIcons } from "@/components/contact/contact-icons";
 import { PageContainer } from "@/components/shared/page-container";
 import { PageHeading } from "@/components/shared/page-heading";
 
+export const metadata = { title: "Contact Us · ICS Student Council" };
+
 export default function Page() {
 	return (
 		<PageContainer>

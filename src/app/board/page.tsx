@@ -7,6 +7,8 @@ import { PageHeading } from "@/components/shared/page-heading";
 import { SectionContainer } from "@/components/shared/section-container";
 import { SectionHeading } from "@/components/shared/section-heading";
 
+export const metadata = { title: "Our Board · ICS Student Council" };
+
 export default function Page() {
 	return (
 		<PageContainer className="space-y-12">

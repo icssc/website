@@ -3,6 +3,8 @@ import { PageHeading } from "@/components/shared/page-heading";
 import { AvevaBenefits } from "./aveva-benefits";
 import { AvevaCareers } from "./aveva-careers";
 
+export const metadata = { title: "AVEVA · ICS Student Council" };
+
 export default function Page() {
 	return (
 		<PageContainer className="space-y-12">

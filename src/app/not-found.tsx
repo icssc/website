@@ -27,14 +27,14 @@ export default function Page() {
 				height={300}
 				className={cn(
 					flipped ? "scale-x-[-1]" : "scale-x-[1]",
-					"transition-all delay-75 duration-300",
+					"motion-safe:transition-transform motion-safe:delay-75 motion-safe:duration-300 motion-reduce:scale-100",
 				)}
 			/>
 
 			<div className="flex flex-col items-center">
-				<p className="text-balance text-center text-5xl font-semibold tracking-tight">
+				<h1 className="text-balance text-center text-5xl font-semibold tracking-tight">
 					Page Not Found
-				</p>
+				</h1>
 				<Button
 					variant="link"
 					className="no-underline"

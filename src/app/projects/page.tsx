@@ -3,6 +3,8 @@ import { ProjectsInfo } from "@/components/projects/projects-info";
 import { PageContainer } from "@/components/shared/page-container";
 import { PageHeading } from "@/components/shared/page-heading";
 
+export const metadata = { title: "Projects · ICS Student Council" };
+
 export default function Page() {
 	return (
 		<PageContainer>
