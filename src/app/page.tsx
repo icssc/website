@@ -1,4 +1,4 @@
-import { WhereWeGo } from "@/components/about/where-we-go/where-we-go";
+import { WhereWeGo } from "@/components/landing/where-we-go/where-we-go";
 import { LandingAbout } from "@/components/landing/about/landing-about";
 import { LandingEvents } from "@/components/landing/events/landing-events";
 import { Landing } from "@/components/landing/landing/landing";
