@@ -2,11 +2,13 @@ import { PAST_BOARD_INFO } from "./past-board-info";
 import { SectionContainer } from "@/components/shared/section-container";
 import { SectionHeading } from "@/components/shared/section-heading";
 import {
-	Accordion,
-	AccordionContent,
+	AccordionPanel,
+	AccordionHeader,
 	AccordionItem,
 	AccordionTrigger,
-} from "@/components/ui/accordion";
+} from "@ui-sdk/react/accordion";
+import { BoardAccordion } from "./board-accordion";
+import { ChevronDown } from "lucide-react";
 import Image from "next/image";
 
 export function PastBoard() {
@@ -14,12 +16,21 @@ export function PastBoard() {
 		<SectionContainer className="space-y-8 px-0 lg:px-0">
 			<SectionHeading title="Past Board" />
 
-			<div>
-				<Accordion type="single" collapsible>
-					{PAST_BOARD_INFO.map(({ year, positions }) => (
-						<AccordionItem value={year} key={year}>
-							<AccordionTrigger className="text-2xl">{year}</AccordionTrigger>
-							<AccordionContent className="flex flex-wrap justify-center gap-8">
+			<BoardAccordion>
+				{PAST_BOARD_INFO.map(({ year, positions }) => (
+					<AccordionItem
+						className="border-b border-border"
+						value={year}
+						key={year}
+					>
+						<AccordionHeader className="flex">
+							<AccordionTrigger className="flex flex-1 items-center justify-between py-4 text-2xl font-medium text-inherit transition-all hover:underline [&[data-open]>svg]:rotate-180">
+								{year}
+								<ChevronDown className="size-4 shrink-0 transition-transform duration-200" />
+							</AccordionTrigger>
+						</AccordionHeader>
+						<AccordionPanel className="h-(--accordion-panel-height) overflow-hidden pb-0 text-sm text-inherit transition-[height] duration-200 ease-out data-starting-style:h-0 data-ending-style:h-0">
+							<div className="flex flex-wrap justify-center gap-8 pb-4">
 								{positions.map((item) => (
 									<div
 										key={item.name + item.title}
@@ -40,11 +51,11 @@ export function PastBoard() {
 										</p>
 									</div>
 								))}
-							</AccordionContent>
-						</AccordionItem>
-					))}
-				</Accordion>
-			</div>
+							</div>
+						</AccordionPanel>
+					</AccordionItem>
+				))}
+			</BoardAccordion>
 		</SectionContainer>
 	);
 }
