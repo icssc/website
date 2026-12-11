@@ -33,10 +33,10 @@ export function MobileNav(props: NavProps) {
 				<MenuIcon className="size-8 stroke-(--nav-accent)" />
 			</DialogTrigger>
 
-			<DialogBackdrop className="fixed inset-0 z-50 bg-black/80 transition-opacity duration-[160ms] data-starting-style:opacity-0 data-ending-style:opacity-0" />
+			<DialogBackdrop className="fixed inset-0 z-50 bg-black/80 transition-opacity duration-150 starting:opacity-0 data-ending-style:opacity-0" />
 			<DialogContent
 				initialFocus="[data-slot=dialog-close]"
-				className="fixed inset-0 z-50 m-0 flex h-dvh max-h-none w-full max-w-none flex-col gap-4 overflow-y-auto rounded-none border-0 bg-ic-black px-6 py-16 [--nav-accent:var(--color-ic-pink)] shadow-lg transition duration-200 data-starting-style:-translate-y-[2%] data-ending-style:-translate-y-[2%] data-starting-style:scale-95 data-ending-style:scale-95 data-starting-style:opacity-0 data-ending-style:opacity-0"
+				className="fixed inset-0 z-50 m-0 flex h-dvh max-h-none w-full max-w-none flex-col gap-4 overflow-y-auto rounded-none border-0 bg-ic-black px-6 py-16 [--nav-accent:var(--color-ic-pink)] shadow-lg transition duration-150 starting:-translate-y-[2%] data-ending-style:-translate-y-[2%] starting:scale-95 data-ending-style:scale-95 starting:opacity-0 data-ending-style:opacity-0"
 			>
 				<div className="sr-only">
 					<DialogTitle>Site navigation</DialogTitle>
