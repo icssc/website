@@ -21,7 +21,7 @@ export default function Page() {
 	return (
 		<PageContainer className="mt-32 flex h-full flex-col items-center justify-center space-y-8">
 			<Image
-				src="/assets/anteater-laptop.png"
+				src="/assets/anteater-laptop.webp"
 				alt="UCI Anteater mascot with laptop"
 				width={300}
 				height={300}

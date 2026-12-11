@@ -1,5 +1,6 @@
 "use client";
 
+import Image from "next/image";
 import type { Committee as CommitteeInfo } from "./committee-data";
 import { Button } from "@/components/ui/button";
 import { cn } from "@/lib/utils";
@@ -44,7 +45,7 @@ export function Committee({
 
 			<div className="flex flex-col space-y-4">
 				<div>
-					<img
+					<Image
 						className={cn(
 							"aspect-video max-h-96 w-full rounded-md shadow-md",
 							// "contain" leaves empty space beside the photo, so give it a soft matte instead of black
