@@ -48,11 +48,11 @@ export function AvevaBenefits() {
 					<div className="flex flex-col">
 						{BENEFITS.map((benefit) => (
 							<div key={benefit}>
-								<Separator className="bg-ic-muted/50" />
+								<Separator />
 								<p className="my-3 text-lg">{benefit}</p>
 							</div>
 						))}
-						<Separator className="bg-ic-muted/50" />
+						<Separator />
 					</div>
 				</div>
 
