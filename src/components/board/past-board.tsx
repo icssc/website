@@ -1,4 +1,4 @@
-import { PAST_BOARD_INFO } from "@/components/board/past-board-info";
+import { PAST_BOARD_INFO } from "./past-board-info";
 import { SectionContainer } from "@/components/shared/section-container";
 import { SectionHeading } from "@/components/shared/section-heading";
 import {

@@ -1,4 +1,4 @@
-import { AWARDS_DATA } from "@/components/about/awards/awards-data";
+import { AWARDS_DATA } from "./awards-data";
 import { SectionContainer } from "@/components/shared/section-container";
 import { SectionHeading } from "@/components/shared/section-heading";
 

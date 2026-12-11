@@ -1,4 +1,4 @@
-import { CONTACT_DATA } from "@/components/contact/contact-data";
+import { CONTACT_DATA } from "./contact-data";
 import { cn } from "@/lib/utils";
 
 interface ContactIconsProps {

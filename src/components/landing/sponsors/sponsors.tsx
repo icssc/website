@@ -1,4 +1,4 @@
-import { SPONSORS } from "@/components/landing/sponsors/sponsors-data";
+import { SPONSORS } from "./sponsors-data";
 import { SectionContainer } from "@/components/shared/section-container";
 import { SectionHeading } from "@/components/shared/section-heading";
 import Image from "next/image";
