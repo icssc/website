@@ -3,26 +3,16 @@
 import { motion } from "framer-motion";
 import { Link as LinkIcon } from "lucide-react";
 import Link from "next/link";
-import { useState } from "react";
 
-type FeatureCardProps = {
-	src: string;
-	alt: string;
-	title: string;
-	description: string;
-	imageClassName?: string;
-	href?: string;
-};
+import { PROGRAM_FEATURES } from "./program-features";
 
 function FeatureCard({
 	src,
-	alt,
 	title,
 	description,
 	imageClassName,
 	href,
-}: FeatureCardProps) {
-	const [titleHovered, setTitleHovered] = useState(false);
+}: (typeof PROGRAM_FEATURES)[number]) {
 	return (
 		<motion.div
 			className="relative flex flex-col items-center justify-center space-y-8 lg:w-1/2"
@@ -37,69 +27,45 @@ function FeatureCard({
 
 				<motion.img
 					src={src}
-					alt={alt}
+					alt={title}
 					width={500}
 					height={200}
-					className={`object-contain ${imageClassName ?? ""}`}
+					className={`object-contain ${imageClassName}`}
 					whileHover={{ scale: 1.02 }}
 					whileTap={{ scale: 0.98 }}
 				/>
 			</div>
 
 			<div className="space-y-2 text-center">
-				{href ? (
-					<Link
-						href={href}
-						target="_blank"
-						aria-label={`${title} - learn more`}
-						className="text-3xl font-semibold transition-colors hover:text-ic-pink focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ic-pink/60 focus-visible:ring-offset-2"
+				<Link
+					href={href}
+					target="_blank"
+					aria-label={`${title} - learn more`}
+					className="text-3xl font-semibold transition-colors hover:text-ic-pink focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ic-pink/60 focus-visible:ring-offset-2"
+				>
+					<motion.span
+						whileHover={{ scale: 1.025 }}
+						transition={{ duration: 0.2, ease: "easeOut" }}
+						className="inline-block underline underline-offset-4"
 					>
-						<motion.span
-							whileHover={{ scale: 1.025 }}
-							transition={{ duration: 0.2, ease: "easeOut" }}
-							className="inline-block underline underline-offset-4"
-						>
-							{title}
-						</motion.span>
-						<LinkIcon
-							aria-hidden
-							className="ml-2 inline-block align-middle size-5 md:hidden"
-						/>
-					</Link>
-				) : (
-					<p className="text-3xl font-semibold">{title}</p>
-				)}
+						{title}
+					</motion.span>
+					<LinkIcon
+						aria-hidden
+						className="ml-2 inline-block align-middle size-5 md:hidden"
+					/>
+				</Link>
+
 				<p className="text-pretty">{description}</p>
 			</div>
 		</motion.div>
 	);
 }
 
-const FEATURES: FeatureCardProps[] = [
-	{
-		src: "/assets/bits-and-bytes/become-a-byte.png",
-		alt: "Become a Byte",
-		title: "Become a Byte",
-		description:
-			"Bytes have the opportunity to give back by being mentors, role models, and friends to their bits. Bytes are encouraged to share their professional experiences, academic advice, and social know-how!",
-		imageClassName: "-mt-8",
-		href: "https://icssc.link/bytes-apps",
-	},
-	{
-		src: "/assets/bits-and-bytes/join-a-family.png",
-		alt: "Join a Family",
-		title: "Join a Family",
-		description:
-			"In a Bits & Byte Fam, there are 2-3 bytes with 2-6 bits each! Bytes focus on creating a great experience, Bits focus on having fun!",
-		imageClassName: "-mt-14",
-		href: "https://icssc.link/bits-app",
-	},
-];
-
 export function BitsAndBytesBody() {
 	return (
 		<div className="flex flex-col items-start gap-x-16 lg:flex-row">
-			{FEATURES.map((feature) => (
+			{PROGRAM_FEATURES.map((feature) => (
 				<FeatureCard key={feature.title} {...feature} />
 			))}
 		</div>
