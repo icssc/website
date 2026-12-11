@@ -13,45 +13,19 @@ const itemVariants = {
 	show: { opacity: 1, y: 0, transition: { duration: 0.45, ease: "easeOut" } },
 };
 
-function formatEventDate(dateIsoString: string): string {
-	const eventDate = new Date(dateIsoString);
-	return eventDate.toLocaleDateString("en-US", {
-		month: "long",
-		day: "numeric",
-		weekday: "long",
-	});
-}
+const dateFormat = new Intl.DateTimeFormat("en-US", {
+	month: "long",
+	day: "numeric",
+	weekday: "long",
+});
+const timeFormat = new Intl.DateTimeFormat("en-US", {
+	hour: "numeric",
+	minute: "2-digit",
+	hour12: true,
+});
 
-function formatEventTime(dateIsoString: string): string {
-	const eventDate = new Date(dateIsoString);
-	return eventDate.toLocaleTimeString("en-US", {
-		hour: "numeric",
-		minute: "2-digit",
-		hour12: true,
-	});
-}
-
-type TimelineListProps = {
-	events: BitsAndBytesEvent[];
-};
-
-function TimelineList({ events }: TimelineListProps) {
-	return (
-		<div className="relative w-full">
-			<ul className="grid [&>li]:grid-cols-[0_min-content_1fr] w-full [mask-image:linear-gradient(to_bottom,transparent_0%,black_3rem,black_calc(100%-3rem),transparent_100%)]">
-				{events.map((event) => (
-					<TimelineItem key={event.title + event.time} event={event} />
-				))}
-			</ul>
-		</div>
-	);
-}
-
-type TimelineItemProps = {
-	event: BitsAndBytesEvent;
-};
-
-function TimelineItem({ event }: TimelineItemProps) {
+function TimelineItem({ event }: { event: BitsAndBytesEvent }) {
+	const date = new Date(event.time);
 	return (
 		<motion.li
 			className="grid items-start gap-x-3 md:gap-x-6 pb-12"
@@ -67,54 +41,35 @@ function TimelineItem({ event }: TimelineItemProps) {
 			/>
 			<div className="col-start-3 col-end-4 row-start-1 row-end-1">
 				<div className="grid grid-cols-1 gap-8 border-t-2 py-4 pt-8 md:grid-cols-3 w-full">
-					<EventMeta timeIso={event.time} location={event.location} />
-					<EventContent title={event.title} description={event.description} />
+					<div className="flex flex-col items-start space-y-4 md:col-span-1 text-left">
+						<p className="text-nowrap text-xl font-bold">
+							{dateFormat.format(date)}
+						</p>
+						<div className="flex flex-wrap items-center gap-3 text-sm">
+							<span className="flex items-center gap-1">
+								<ClockIcon className="size-5" />
+								{timeFormat.format(date)}
+							</span>
+							<span className="flex items-center gap-1">
+								<MapPinIcon className="size-5" />
+								{event.location}
+							</span>
+						</div>
+					</div>
+					<div className="col-span-1 flex flex-col items-start space-y-3 md:col-span-2">
+						<h3 className="text-pretty text-left text-3xl font-semibold">
+							{event.title}
+						</h3>
+
+						{event.description && (
+							<p className="text-pretty text-left text-gray-700 line-clamp-6">
+								{event.description}
+							</p>
+						)}
+					</div>
 				</div>
 			</div>
 		</motion.li>
-	);
-}
-
-type EventMetaProps = {
-	timeIso: string;
-	location: string;
-};
-
-function EventMeta({ timeIso, location }: EventMetaProps) {
-	return (
-		<div className="flex flex-col items-start space-y-4 md:col-span-1 text-left">
-			<p className="text-nowrap text-xl font-bold">
-				{formatEventDate(timeIso)}
-			</p>
-			<div className="flex flex-wrap items-center gap-3 text-sm">
-				<span className="flex items-center gap-1">
-					<ClockIcon className="size-5" />
-					{formatEventTime(timeIso)}
-				</span>
-				<span className="flex items-center gap-1">
-					<MapPinIcon className="size-5" />
-					{location}
-				</span>
-			</div>
-		</div>
-	);
-}
-
-type EventContentProps = {
-	title: string;
-	description?: string;
-};
-
-function EventContent({ title, description }: EventContentProps) {
-	return (
-		<div className="col-span-1 flex flex-col items-start space-y-3 md:col-span-2">
-			<h3 className="text-pretty text-left text-3xl font-semibold">{title}</h3>
-			{description && (
-				<p className="text-pretty text-left text-gray-700 line-clamp-6">
-					{description}
-				</p>
-			)}
-		</div>
 	);
 }
 
@@ -122,7 +77,13 @@ export function BitsAndBytesTimeline() {
 	return (
 		<div className="flex flex-col items-start gap-y-12">
 			<SectionHeading title="Program Events" />
-			<TimelineList events={BIT_AND_BYTES_EVENTS} />
+			<div className="relative w-full">
+				<ul className="grid [&>li]:grid-cols-[0_min-content_1fr] w-full [mask-image:linear-gradient(to_bottom,transparent_0%,black_3rem,black_calc(100%-3rem),transparent_100%)]">
+					{BIT_AND_BYTES_EVENTS.map((event) => (
+						<TimelineItem key={event.title + event.time} event={event} />
+					))}
+				</ul>
+			</div>
 		</div>
 	);
 }

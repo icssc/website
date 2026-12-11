@@ -20,14 +20,6 @@ export const BIT_AND_BYTES_EVENTS: BitsAndBytesEvent[] = [
 		description:
 			"Come meet all the byte pairs in one place! This event is for new ICS students interested in joining the program to see who the mentors are, ask questions, and get a feel for the community before sign-ups close.",
 	},
-	/*{
-		title: "Bits & Bytes Mixer",
-		time: "2025-10-12T14:00",
-		location: "William R. Mason Regional Park",
-		description:
-			"Join us for an afternoon at the park with games, food, and plenty of time to hang out. It’s a casual way for potential bits to meet bytes and other students outside of campus before the official group reveal.",
-	},
-	*/
 	{
 		title: "Bits & Bytes Group Reveal",
 		time: "2026-10-21T19:00",
