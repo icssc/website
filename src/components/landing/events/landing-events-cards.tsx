@@ -1,38 +1,33 @@
-"use client";
-
 import { LANDING_EVENTS_DATA } from "./landing-events-data";
 import Image from "next/image";
-import { useEffect, useState } from "react";
 
 export function LandingEventsCards() {
-	const [scrolling, setScrolling] = useState(false);
-	useEffect(() => setScrolling(true), []);
-
-	const cards = LANDING_EVENTS_DATA.map((item) => (
-		<li key={item.title} className="relative list-none">
-			<Image
-				src={`/assets/landing/${item.src}`}
-				alt={item.title}
-				width={450}
-				height={300}
-				className="aspect-video w-[350px] rounded-md object-cover lg:w-[450px]"
-			/>
-
-			<div className="absolute inset-0 flex flex-col items-center justify-center bg-ic-black/50 opacity-0 transition-opacity hover:opacity-100">
-				<p className="text-xl font-medium">{item.title}</p>
-				<p className="text-sm">{item.year}</p>
-			</div>
-		</li>
-	));
-
 	return (
-		<div className="scroller relative z-10 overflow-hidden [mask-image:linear-gradient(to_right,transparent,white_20%,white_80%,transparent)]">
-			<ul
-				className={`flex w-max min-w-full shrink-0 flex-nowrap gap-4 py-4 hover:[animation-play-state:paused] ${scrolling ? "animate-scroll" : ""}`}
-			>
-				{cards}
-				{scrolling && cards}
+		<section
+			aria-label="Event photos"
+			// biome-ignore lint/a11y/noNoninteractiveTabindex: keyboard users scroll the photo strip with the arrow keys.
+			tabIndex={0}
+			className="snap-x snap-proximity overflow-x-auto rounded-md focus-visible:outline-2 focus-visible:outline-offset-4"
+		>
+			<ul className="flex gap-4 pb-3">
+				{LANDING_EVENTS_DATA.map(({ src, title, year }) => (
+					<li
+						key={title}
+						className="relative w-[85%] max-w-[450px] shrink-0 snap-start overflow-hidden rounded-md sm:w-[350px] lg:w-[450px]"
+					>
+						<Image
+							src={`/assets/landing/${src}`}
+							alt=""
+							width={450}
+							height={253}
+							className="aspect-video w-full object-cover"
+						/>
+						<p className="absolute inset-x-0 bottom-0 bg-black/75 px-3 py-2 text-sm">
+							{title} · {year}
+						</p>
+					</li>
+				))}
 			</ul>
-		</div>
+		</section>
 	);
 }
