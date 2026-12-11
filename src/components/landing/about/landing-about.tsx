@@ -19,27 +19,19 @@ export function LandingAbout() {
 					/>
 
 					<div className="grid grid-cols-1 grid-rows-3 space-y-0 text-pretty text-lg">
-						<div>
-							<Separator />
-							<div className="my-2 flex space-x-4">
-								<LibraryBigIcon className="stroke-[1.5]" />
-								<p className="text-semibold">Academic Support</p>
+						{[
+							{ label: "Academic Support", Icon: LibraryBigIcon },
+							{ label: "Social Events", Icon: SunIcon },
+							{ label: "Professional Development", Icon: HandshakeIcon },
+						].map(({ label, Icon }) => (
+							<div key={label}>
+								<Separator />
+								<div className="my-2 flex space-x-4">
+									<Icon className="stroke-[1.5]" />
+									<p className="text-semibold">{label}</p>
+								</div>
 							</div>
-						</div>
-						<div>
-							<Separator />
-							<div className="my-2 flex space-x-4">
-								<SunIcon className="stroke-[1.5]" />
-								<p className="text-semibold">Social Events</p>
-							</div>
-						</div>
-						<div>
-							<Separator />
-							<div className="my-2 flex space-x-4">
-								<HandshakeIcon className="stroke-[1.5]" />
-								<p className="text-semibold">Professional Development</p>
-							</div>
-						</div>
+						))}
 					</div>
 				</div>
 
