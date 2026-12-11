@@ -8,7 +8,7 @@ interface PageHeadingProps {
 export function PageHeading({ title, subtitle }: PageHeadingProps) {
 	return (
 		<div className="space-y-2">
-			<h1 className="text-5xl font-semibold leading-none lg:text-6xl">
+			<h1 className="text-4xl font-semibold leading-none sm:text-5xl lg:text-6xl">
 				{title}
 			</h1>
 

@@ -9,7 +9,7 @@ export function PageContainer({ className, children }: PageContainerProps) {
 	return (
 		<div
 			className={cn(
-				"mx-auto max-w-screen-3xl space-y-24 px-8 py-8 lg:px-16",
+				"mx-auto max-w-screen-3xl space-y-24 px-[clamp(1.25rem,5vw,2rem)] py-8 lg:px-16",
 				className,
 			)}
 		>

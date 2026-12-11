@@ -17,11 +17,11 @@ export default function Page() {
 
 			<SectionContainer className="space-y-8 px-0 lg:px-0">
 				<SectionHeading title="2026-2027" />
-				<div className="flex flex-wrap justify-center gap-12">
-					{BOARD_INFO.map(
-						({ name, position, image, linkedin }) => image ? (
+				<div className="grid grid-cols-2 gap-x-4 gap-y-8 sm:flex sm:flex-wrap sm:justify-center sm:gap-12">
+					{BOARD_INFO.map(({ name, position, image, linkedin }) =>
+						image ? (
 							<div
-								className="flex w-50 flex-col items-center space-y-4 lg:w-60"
+								className="flex flex-col sm:w-50 items-center space-y-4 lg:w-60"
 								key={name + position}
 							>
 								<Image
@@ -47,7 +47,7 @@ export default function Page() {
 											target="_blank"
 											rel="noopener noreferrer"
 											aria-label={`${name} on LinkedIn`}
-											className="inline-flex pt-2 text-ic-muted transition-colors hover:text-[#0A66C2]"
+											className="inline-flex size-11 items-center justify-center text-ic-muted transition-colors hover:text-[#0A66C2]"
 										>
 											<SiLinkedin size={20} />
 										</a>

@@ -153,6 +153,7 @@
 @layer components {
 	.legal-document {
 		@apply prose mx-auto max-w-4xl p-6;
+		overflow-wrap: anywhere;
 		--tw-prose-body: #374151;
 		--tw-prose-headings: #111827;
 		--tw-prose-links: #111827;
