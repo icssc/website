@@ -22,7 +22,7 @@ export function EventsUpcoming({
 						<h1 className="ev-eyebrow">Upcoming</h1>
 						{/* Poster on the left, details on the right; stacks on mobile */}
 						<ul className="mt-5 flex flex-col gap-10">
-							{events.map((event) => (
+							{events.map((event, index) => (
 								<li
 									key={event.slug}
 									className="flex flex-col gap-6 md:flex-row md:items-center md:gap-10"
@@ -32,7 +32,7 @@ export function EventsUpcoming({
 											event={event}
 											onOpen={onOpen}
 											recapHref={recapHref}
-											priority
+											priority={index === 0}
 										/>
 									</div>
 									<div className="space-y-4">

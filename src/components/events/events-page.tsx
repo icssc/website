@@ -11,7 +11,7 @@ import {
 } from "./events-utils";
 import { ALL_QUARTERS, QuarterChips } from "./quarter-chips";
 import { useSearchParams } from "next/navigation";
-import { useEffect, useRef, useState } from "react";
+import { Suspense, useEffect, useRef, useState } from "react";
 
 // Native history updates keep Next's useSearchParams in sync.
 function setSearchParam(
@@ -30,22 +30,25 @@ function setSearchParam(
 	);
 }
 
-export function EventsPage() {
-	const searchParams = useSearchParams();
-	const qParam = searchParams.get("q");
-	const eventParam = searchParams.get("event");
+// Only the URL reader needs to wait for the client during static export.
+function EventQuery({ onChange }: { onChange: (search: string) => void }) {
+	const params = useSearchParams();
+	useEffect(() => onChange(params.toString()), [params, onChange]);
+	return null;
+}
 
-	// Upcoming/past depends on the viewer's clock, not build time.
-	const [events, setEvents] = useState<ReturnType<typeof getEventsByStatus>>();
+export function EventsPage({ buildTime }: { buildTime: number }) {
+	const [search, setSearch] = useState("");
+	const params = new URLSearchParams(search);
+	const qParam = params.get("q");
+	const eventParam = params.get("event");
+
+	const [events, setEvents] = useState(() => getEventsByStatus(buildTime));
 	useEffect(() => setEvents(getEventsByStatus(Date.now())), []);
 
 	// Whether the open modal was pushed onto history by a click here (vs. a
 	// deep link), so closing can pop that entry instead of adding another.
 	const openedHere = useRef(false);
-
-	if (!events) {
-		return <div className="min-h-[100svh]" aria-busy="true" />;
-	}
 
 	const { upcoming, past } = events;
 	const quarters = Array.from(new Set(past.map((event) => event.quarter)));
@@ -82,6 +85,9 @@ export function EventsPage() {
 
 	return (
 		<>
+			<Suspense fallback={null}>
+				<EventQuery onChange={setSearch} />
+			</Suspense>
 			<EventsUpcoming
 				events={upcoming}
 				onOpen={handleOpen}
@@ -117,7 +123,7 @@ export function EventsPage() {
 										event={event}
 										onOpen={handleOpen}
 										recapHref={recapHref}
-										priority={i < 4}
+										priority={upcoming.length === 0 && i === 0}
 									/>
 								</li>
 							))}

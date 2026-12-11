@@ -63,6 +63,7 @@ export function EventCard({
 		return (
 			<Link
 				href={recapHref(event)}
+				prefetch={false}
 				data-event-card={event.slug}
 				className={cardClassName}
 			>
