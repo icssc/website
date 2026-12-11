@@ -4,7 +4,15 @@ import { EventPoster } from "./event-poster";
 import { buttonStyles } from "./events-styles";
 import type { ClubEvent } from "./events-types";
 import { formatEventWhen, hasRecap } from "./events-utils";
-import * as DialogPrimitive from "@radix-ui/react-dialog";
+import {
+	Dialog,
+	DialogBackdrop,
+	DialogClose,
+	DialogContent,
+	DialogDescription,
+	DialogTitle,
+	DialogViewport,
+} from "@ui-sdk/react/dialog";
 import { ExternalLinkIcon, XIcon } from "lucide-react";
 import Link from "next/link";
 import { useRef } from "react";
@@ -28,36 +36,31 @@ export function EventQuickView({
 	const shown = event ?? lastEvent.current;
 
 	return (
-		<DialogPrimitive.Root open={Boolean(event)} onOpenChange={onClose}>
-			<DialogPrimitive.Portal>
-				<DialogPrimitive.Overlay className="fixed inset-0 z-50 grid place-items-center overflow-y-auto bg-black/[.72] p-3 [animation-duration:160ms] data-[state=open]:animate-in data-[state=closed]:animate-out data-[state=closed]:fade-out-0 data-[state=open]:fade-in-0 sm:p-6">
-					{shown && (
-						<DialogPrimitive.Content
-							onCloseAutoFocus={(e) => {
-								// Return focus to the card that opened the dialog (also
-								// works when the dialog was opened from a ?event= link).
-								e.preventDefault();
-								document
-									.querySelector<HTMLElement>(
-										`[data-event-card="${CSS.escape(shown.slug)}"]`,
-									)
-									?.focus();
-							}}
-							className="ev-motion relative flex max-h-[90vh] w-full max-w-[920px] flex-wrap overflow-y-auto rounded-2xl bg-ev-bg-light text-ev-text shadow-2xl [animation-duration:160ms] ease-out data-[state=open]:animate-in data-[state=closed]:animate-out data-[state=closed]:fade-out-0 data-[state=open]:fade-in-0 data-[state=closed]:zoom-out-[.96] data-[state=open]:zoom-in-[.96]"
-						>
-							<QuickViewBody event={shown} recapHref={recapHref(shown)} />
+		<Dialog open={Boolean(event)} onOpenChange={onClose}>
+			<DialogBackdrop className="fixed inset-0 bg-black/[.72] transition-opacity duration-[160ms] data-starting-style:opacity-0 data-ending-style:opacity-0" />
+			<DialogViewport className="grid place-items-center overflow-y-auto p-3 sm:p-6">
+				{shown && (
+					<DialogContent
+						initialFocus="[data-slot=dialog-close]"
+						finalFocus={() =>
+							document.querySelector<HTMLElement>(
+								`[data-event-card="${CSS.escape(shown.slug)}"]`,
+							)
+						}
+						className="ev-motion relative m-0 flex max-h-[90vh] w-full max-w-[920px] flex-row flex-wrap gap-0 overflow-y-auto rounded-2xl border-0 bg-ev-bg-light p-0 text-base text-ev-text shadow-2xl transition duration-[160ms] ease-out data-starting-style:scale-[.96] data-ending-style:scale-[.96] data-starting-style:opacity-0 data-ending-style:opacity-0"
+					>
+						<QuickViewBody event={shown} recapHref={recapHref(shown)} />
 
-							<DialogPrimitive.Close
-								aria-label="Close"
-								className="absolute right-3 top-3 z-10 flex size-11 items-center justify-center rounded-full bg-white/90 text-ev-text shadow-md transition-colors hover:bg-white focus-visible:outline focus-visible:outline-[3px] focus-visible:outline-offset-2 focus-visible:outline-ev-accent-strong"
-							>
-								<XIcon className="size-5" aria-hidden />
-							</DialogPrimitive.Close>
-						</DialogPrimitive.Content>
-					)}
-				</DialogPrimitive.Overlay>
-			</DialogPrimitive.Portal>
-		</DialogPrimitive.Root>
+						<DialogClose
+							aria-label="Close"
+							className="site-control absolute right-3 top-3 z-10 flex size-11 items-center justify-center rounded-full bg-white/90 text-ev-text shadow-md transition-colors hover:bg-white focus-visible:outline focus-visible:outline-[3px] focus-visible:outline-offset-2 focus-visible:outline-ev-accent-strong"
+						>
+							<XIcon className="size-5" aria-hidden />
+						</DialogClose>
+					</DialogContent>
+				)}
+			</DialogViewport>
+		</Dialog>
 	);
 }
 
@@ -81,14 +84,14 @@ function QuickViewBody({
 				<p className="pr-12 text-sm font-semibold text-ev-accent-strong">
 					{formatEventWhen(event)}
 				</p>
-				<DialogPrimitive.Title className="mt-2 pr-12 text-[30px] font-bold leading-tight">
+				<DialogTitle className="mt-2 pr-12 text-inherit text-[30px] font-bold leading-tight">
 					{event.title}
-				</DialogPrimitive.Title>
+				</DialogTitle>
 				<p className="mt-1 text-[15px] text-ev-muted">{event.location}</p>
 
-				<DialogPrimitive.Description className="mt-4 line-clamp-6 whitespace-pre-line text-base leading-[1.55]">
+				<DialogDescription className="mt-4 text-inherit line-clamp-6 whitespace-pre-line text-base leading-[1.55]">
 					{event.description}
-				</DialogPrimitive.Description>
+				</DialogDescription>
 
 				{hasRecap(event) && (
 					<>

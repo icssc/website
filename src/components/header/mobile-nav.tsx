@@ -1,6 +1,13 @@
 import { NavLinks, type NavProps } from "./nav-links";
-import { Button } from "@/components/ui/button";
-import * as Dialog from "@radix-ui/react-dialog";
+import {
+	Dialog,
+	DialogBackdrop,
+	DialogClose,
+	DialogContent,
+	DialogDescription,
+	DialogTitle,
+	DialogTrigger,
+} from "@ui-sdk/react/dialog";
 import { MenuIcon, XIcon } from "lucide-react";
 import { useEffect, useState } from "react";
 
@@ -22,36 +29,34 @@ export function MobileNav(props: NavProps) {
 	}, []);
 
 	return (
-		<Dialog.Root open={open} onOpenChange={setOpen}>
-			<Dialog.Trigger className="flex md:hidden" asChild>
-				<Button
-					className="size-10 p-0 hover:bg-ic-muted/10"
-					variant="ghost"
-					aria-label={open ? "Close menu" : "Open menu"}
-				>
-					<Icon className="aspect-square min-h-8 min-w-8 stroke-ic-pink" />
-				</Button>
-			</Dialog.Trigger>
+		<Dialog open={open} onOpenChange={setOpen}>
+			<DialogTrigger
+				className="site-control flex size-10 items-center justify-center rounded-md p-0 transition-colors hover:bg-ic-muted/10 focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 md:hidden"
+				aria-label={open ? "Close menu" : "Open menu"}
+			>
+				<Icon className="size-8 stroke-ic-pink" />
+			</DialogTrigger>
 
-			<Dialog.Portal>
-				<Dialog.Overlay className="fixed inset-0 z-50 bg-black/80 data-[state=open]:animate-in data-[state=closed]:animate-out data-[state=closed]:fade-out-0 data-[state=open]:fade-in-0" />
-				<Dialog.Content className="left-[50%] top-[50%] z-50 max-w-lg translate-x-[-50%] translate-y-[-50%] gap-4 border p-6 shadow-lg duration-200 data-[state=open]:animate-in data-[state=closed]:animate-out data-[state=closed]:fade-out-0 data-[state=open]:fade-in-0 data-[state=closed]:zoom-out-95 data-[state=open]:zoom-in-95 data-[state=closed]:slide-out-to-left-1/2 data-[state=closed]:slide-out-to-top-[48%] data-[state=open]:slide-in-from-left-1/2 data-[state=open]:slide-in-from-top-[48%] fixed flex h-full w-full min-w-full items-center overflow-y-auto rounded-none border-none bg-ic-black sm:rounded-none">
-					<div className="hidden">
-						<Dialog.Title>Mobile Nav</Dialog.Title>
-						<Dialog.Description>Navigate</Dialog.Description>
-					</div>
-					<nav
-						aria-label="Mobile navigation"
-						className="flex w-full flex-col items-center gap-y-4"
-					>
-						<NavLinks {...props} onNavigate={() => setOpen(false)} />
-					</nav>
-					<Dialog.Close className="absolute right-4 top-4 rounded-sm opacity-70 ring-offset-background transition-opacity hover:opacity-100 focus:outline-none focus:ring-2 focus:ring-ring focus:ring-offset-2 disabled:pointer-events-none data-[state=open]:bg-accent data-[state=open]:text-muted-foreground">
-						<XIcon className="size-8 stroke-ic-pink" />
-						<span className="sr-only">Close</span>
-					</Dialog.Close>
-				</Dialog.Content>
-			</Dialog.Portal>
-		</Dialog.Root>
+			<DialogBackdrop className="fixed inset-0 z-50 bg-black/80 transition-opacity duration-[160ms] data-starting-style:opacity-0 data-ending-style:opacity-0" />
+			<DialogContent
+				initialFocus="[data-slot=dialog-close]"
+				className="fixed inset-0 z-50 m-0 flex h-full max-h-none w-full max-w-none flex-row items-center gap-4 overflow-y-auto rounded-none border-0 bg-ic-black p-6 shadow-lg transition duration-200 data-starting-style:-translate-y-[2%] data-ending-style:-translate-y-[2%] data-starting-style:scale-95 data-ending-style:scale-95 data-starting-style:opacity-0 data-ending-style:opacity-0"
+			>
+				<div className="hidden">
+					<DialogTitle>Mobile Nav</DialogTitle>
+					<DialogDescription>Navigate</DialogDescription>
+				</div>
+				<nav
+					aria-label="Mobile navigation"
+					className="flex w-full flex-col items-center gap-y-4"
+				>
+					<NavLinks {...props} onNavigate={() => setOpen(false)} />
+				</nav>
+				<DialogClose className="site-control absolute right-4 top-4 rounded-sm opacity-70 ring-offset-background transition-opacity hover:opacity-100 focus:outline-none focus:ring-2 focus:ring-ring focus:ring-offset-2 disabled:pointer-events-none data-open:bg-accent data-open:text-muted-foreground">
+					<XIcon className="size-8 stroke-ic-pink" />
+					<span className="sr-only">Close</span>
+				</DialogClose>
+			</DialogContent>
+		</Dialog>
 	);
 }

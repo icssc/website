@@ -1,8 +1,16 @@
 "use client";
 
+import { Button } from "@ui-sdk/react/button";
 import { buttonStyles } from "@/components/events/events-styles";
 import type { ClubEvent } from "@/components/events/events-types";
-import * as DialogPrimitive from "@radix-ui/react-dialog";
+import {
+	Dialog,
+	DialogBackdrop,
+	DialogClose,
+	DialogContent,
+	DialogDescription,
+	DialogTitle,
+} from "@ui-sdk/react/dialog";
 import {
 	ChevronLeftIcon,
 	ChevronRightIcon,
@@ -15,7 +23,7 @@ import { useRef, useState } from "react";
 const SWIPE_THRESHOLD_PX = 50;
 
 const iconButton =
-	"flex size-11 items-center justify-center rounded-full bg-white/10 text-white transition-colors hover:bg-white/20 focus-visible:outline focus-visible:outline-[3px] focus-visible:outline-offset-2 focus-visible:outline-ev-accent";
+	"site-control flex size-11 items-center justify-center rounded-full bg-white/10 text-white transition-colors hover:bg-white/20 focus-visible:outline focus-visible:outline-[3px] focus-visible:outline-offset-2 focus-visible:outline-ev-accent";
 
 export function EventGallery({ event }: { event: ClubEvent }) {
 	const photos = event.photos ?? [];
@@ -101,13 +109,13 @@ export function EventGallery({ event }: { event: ClubEvent }) {
 					<ul className="[column-gap:14px] [columns:3_260px]">
 						{photos.map((photo, i) => (
 							<li key={photo.src} className="mb-3.5 break-inside-avoid">
-								<button
+								<Button
 									type="button"
 									ref={(el) => {
 										triggers.current[i] = el;
 									}}
 									onClick={() => setIndex(i)}
-									className="block w-full overflow-hidden rounded-xl focus-visible:outline focus-visible:outline-[3px] focus-visible:outline-offset-[3px] focus-visible:outline-ev-accent-strong"
+									className="site-control block w-full overflow-hidden rounded-xl focus-visible:outline focus-visible:outline-[3px] focus-visible:outline-offset-[3px] focus-visible:outline-ev-accent-strong"
 								>
 									<span className="sr-only">
 										Open photo {i + 1} of {photos.length}
@@ -122,7 +130,7 @@ export function EventGallery({ event }: { event: ClubEvent }) {
 										decoding="async"
 										className="block h-auto w-full bg-ev-placeholder-light"
 									/>
-								</button>
+								</Button>
 							</li>
 						))}
 					</ul>
@@ -130,95 +138,85 @@ export function EventGallery({ event }: { event: ClubEvent }) {
 			</div>
 
 			{photos.length > 0 && current && (
-				<DialogPrimitive.Root
+				<Dialog
 					open={index !== null}
 					onOpenChange={(open) => {
 						if (!open) setIndex(null);
 					}}
 				>
-					<DialogPrimitive.Portal>
-						<DialogPrimitive.Overlay className="fixed inset-0 z-50 bg-black/90 [animation-duration:160ms] data-[state=open]:animate-in data-[state=closed]:animate-out data-[state=closed]:fade-out-0 data-[state=open]:fade-in-0" />
-						<DialogPrimitive.Content
-							onKeyDown={(e) => {
-								if (e.key === "ArrowLeft") step(-1);
-								if (e.key === "ArrowRight") step(1);
-							}}
-							onTouchStart={(e) => {
-								touchStartX.current = e.touches[0]?.clientX ?? null;
-							}}
-							onTouchEnd={(e) => {
-								const start = touchStartX.current;
-								const end = e.changedTouches[0]?.clientX;
-								touchStartX.current = null;
-								if (start == null || end == null) return;
-								if (end - start > SWIPE_THRESHOLD_PX) step(-1);
-								if (start - end > SWIPE_THRESHOLD_PX) step(1);
-							}}
-							onClick={(e) => {
-								// The content fills the screen, so treat clicks on its
-								// empty backdrop area like an overlay click.
-								if (e.target === e.currentTarget) setIndex(null);
-							}}
-							onCloseAutoFocus={(e) => {
-								e.preventDefault();
-								triggers.current[lastIndex.current]?.focus();
-							}}
-							className="ev-motion fixed inset-0 z-50 flex flex-col items-center justify-center gap-4 p-4 outline-none [animation-duration:160ms] data-[state=open]:animate-in data-[state=closed]:animate-out data-[state=closed]:fade-out-0 data-[state=open]:fade-in-0 data-[state=closed]:zoom-out-[.96] data-[state=open]:zoom-in-[.96] sm:px-20"
+					<DialogBackdrop className="fixed inset-0 z-50 bg-black/90 transition-opacity duration-[160ms] data-starting-style:opacity-0 data-ending-style:opacity-0" />
+					<DialogContent
+						onKeyDown={(e) => {
+							if (e.key === "ArrowLeft") step(-1);
+							if (e.key === "ArrowRight") step(1);
+						}}
+						onTouchStart={(e) => {
+							touchStartX.current = e.touches[0]?.clientX ?? null;
+						}}
+						onTouchEnd={(e) => {
+							const start = touchStartX.current;
+							const end = e.changedTouches[0]?.clientX;
+							touchStartX.current = null;
+							if (start == null || end == null) return;
+							if (end - start > SWIPE_THRESHOLD_PX) step(-1);
+							if (start - end > SWIPE_THRESHOLD_PX) step(1);
+						}}
+						onClick={(e) => {
+							// The content fills the screen, so treat clicks on its
+							// empty backdrop area like an overlay click.
+							if (e.target === e.currentTarget) setIndex(null);
+						}}
+						finalFocus={() => triggers.current[lastIndex.current]}
+						className="ev-motion fixed inset-0 z-50 m-0 flex h-full max-h-none w-full max-w-none flex-col items-center justify-center gap-4 rounded-none border-0 bg-transparent p-4 shadow-none outline-none transition duration-[160ms] data-starting-style:scale-[.96] data-ending-style:scale-[.96] data-starting-style:opacity-0 data-ending-style:opacity-0 sm:px-20"
+					>
+						<DialogTitle className="sr-only">{event.title} photos</DialogTitle>
+						<DialogDescription className="sr-only">
+							Use the left and right arrow keys to move between photos.
+						</DialogDescription>
+
+						{/* biome-ignore lint/nursery/noImgElement: static export */}
+						<img
+							key={current.src}
+							src={current.src}
+							alt={current.alt}
+							width={current.width}
+							height={current.height}
+							className="h-auto max-h-[80vh] w-auto max-w-full rounded-lg object-contain"
+						/>
+
+						<p aria-live="polite" className="text-sm font-semibold text-white">
+							{lastIndex.current + 1} / {photos.length}
+						</p>
+
+						{photos.length > 1 && (
+							<>
+								<Button
+									type="button"
+									aria-label="Previous photo"
+									onClick={() => step(-1)}
+									className={`${iconButton} absolute left-3 top-1/2 -translate-y-1/2 sm:left-6`}
+								>
+									<ChevronLeftIcon className="size-6" aria-hidden />
+								</Button>
+								<Button
+									type="button"
+									aria-label="Next photo"
+									onClick={() => step(1)}
+									className={`${iconButton} absolute right-3 top-1/2 -translate-y-1/2 sm:right-6`}
+								>
+									<ChevronRightIcon className="size-6" aria-hidden />
+								</Button>
+							</>
+						)}
+
+						<DialogClose
+							aria-label="Close"
+							className={`${iconButton} absolute right-3 top-3 sm:right-6 sm:top-6`}
 						>
-							<DialogPrimitive.Title className="sr-only">
-								{event.title} photos
-							</DialogPrimitive.Title>
-							<DialogPrimitive.Description className="sr-only">
-								Use the left and right arrow keys to move between photos.
-							</DialogPrimitive.Description>
-
-							{/* biome-ignore lint/nursery/noImgElement: static export */}
-							<img
-								key={current.src}
-								src={current.src}
-								alt={current.alt}
-								width={current.width}
-								height={current.height}
-								className="h-auto max-h-[80vh] w-auto max-w-full rounded-lg object-contain"
-							/>
-
-							<p
-								aria-live="polite"
-								className="text-sm font-semibold text-white"
-							>
-								{lastIndex.current + 1} / {photos.length}
-							</p>
-
-							{photos.length > 1 && (
-								<>
-									<button
-										type="button"
-										aria-label="Previous photo"
-										onClick={() => step(-1)}
-										className={`${iconButton} absolute left-3 top-1/2 -translate-y-1/2 sm:left-6`}
-									>
-										<ChevronLeftIcon className="size-6" aria-hidden />
-									</button>
-									<button
-										type="button"
-										aria-label="Next photo"
-										onClick={() => step(1)}
-										className={`${iconButton} absolute right-3 top-1/2 -translate-y-1/2 sm:right-6`}
-									>
-										<ChevronRightIcon className="size-6" aria-hidden />
-									</button>
-								</>
-							)}
-
-							<DialogPrimitive.Close
-								aria-label="Close"
-								className={`${iconButton} absolute right-3 top-3 sm:right-6 sm:top-6`}
-							>
-								<XIcon className="size-6" aria-hidden />
-							</DialogPrimitive.Close>
-						</DialogPrimitive.Content>
-					</DialogPrimitive.Portal>
-				</DialogPrimitive.Root>
+							<XIcon className="size-6" aria-hidden />
+						</DialogClose>
+					</DialogContent>
+				</Dialog>
 			)}
 		</section>
 	);
