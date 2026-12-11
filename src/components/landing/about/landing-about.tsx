@@ -43,10 +43,10 @@ export function LandingAbout() {
 
 			<div className="flex max-h-60 w-full shrink-0 rounded-md shadow-md lg:max-h-[500px] lg:max-w-[50%]">
 				<Image
-					src="/assets/landing/week.jpg"
+					src="/assets/landing/week.webp"
 					alt="Students attending an ICSSC general meeting"
-					width={800}
-					height={2000}
+					width={1600}
+					height={1067}
 					className="w-full rounded-md object-cover"
 				/>
 			</div>

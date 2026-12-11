@@ -6,47 +6,47 @@ export type LandingEvent = {
 
 export const LANDING_EVENTS_DATA: LandingEvent[] = [
 	{
-		src: "internship-panel.jpg",
+		src: "internship-panel.webp",
 		title: "Internship Panel",
 		year: 2026,
 	},
 	{
-		src: "brain-games.jpg",
+		src: "brain-games.webp",
 		title: "Brain Games",
 		year: 2026,
 	},
 	{
-		src: "dasuci-workshop.jpg",
+		src: "dasuci-workshop.webp",
 		title: "DASUCI x ICSSC Workshop",
 		year: 2026,
 	},
 	{
-		src: "banquet.jpg",
+		src: "banquet.webp",
 		title: "ICSSC Banquet",
 		year: 2026,
 	},
 	{
-		src: "ics-prom.jpg",
+		src: "ics-prom.webp",
 		title: "ICS Prom",
 		year: 2026,
 	},
 	{
-		src: "general-meeting.jpg",
+		src: "general-meeting.webp",
 		title: "General Meeting",
 		year: 2025,
 	},
 	{
-		src: "bits-and-bytes-mixer.jpg",
+		src: "bits-and-bytes-mixer.webp",
 		title: "Bits & Bytes Mixer",
 		year: 2025,
 	},
 	{
-		src: "la-daytrip.jpg",
+		src: "la-daytrip.webp",
 		title: "LA Day Trip",
 		year: 2025,
 	},
 	{
-		src: "rollerskating.jpg",
+		src: "rollerskating.webp",
 		title: "Roller Skating Fundraiser",
 		year: 2025,
 	},
