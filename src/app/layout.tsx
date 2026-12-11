@@ -39,8 +39,11 @@ export default function RootLayout({
 				)}
 			>
 				<div className="flex min-h-[100svh] flex-col">
+					<a href="#main-content" className="sr-only focus:fixed focus:top-2 focus:left-2 focus:z-[60] focus:not-sr-only focus:rounded-md focus:bg-white focus:px-4 focus:py-3 focus:text-black">
+						Skip to main content
+					</a>
 					<Header />
-					<main className="mb-16">{children}</main>
+					<main id="main-content" tabIndex={-1} className="mb-16">{children}</main>
 					<Footer />
 				</div>
 			</body>

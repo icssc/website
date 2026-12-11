@@ -7,6 +7,7 @@
 
 @theme {
 	--color-ic-pink: #fe87a6;
+	--color-ic-pink-strong: #a4325b;
 	--color-ic-pink-hover: rgb(254 135 166 / 0.9);
 	--color-ic-black: #262626;
 	--color-ic-white: #fafafa;
@@ -80,6 +81,7 @@
 }
 
 :root {
+	scroll-padding-top: 6rem;
 	color-scheme: light;
 }
 

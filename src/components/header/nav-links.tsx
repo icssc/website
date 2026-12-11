@@ -1,3 +1,4 @@
+import Link from "next/link";
 import { cn } from "@/lib/utils";
 
 const NAV_DATA = [
@@ -53,7 +54,7 @@ export function NavLinks({
 						: "absolute -right-2.5 -top-0.5 flex size-2"
 				}
 			>
-				<span className="absolute size-full animate-ping rounded-full bg-red-400 opacity-75" />
+				<span className="absolute size-full motion-safe:animate-ping rounded-full bg-red-400 opacity-75" />
 				<span
 					className={cn(
 						"relative rounded-full bg-red-500",
@@ -64,16 +65,18 @@ export function NavLinks({
 		);
 
 		return (
-			<a
+			<Link
 				key={link}
 				href={link}
+				prefetch={false}
+				aria-current={pathname === link ? "page" : undefined}
 				target={external ? "_blank" : undefined}
 				rel={external ? "noopener noreferrer" : undefined}
 				onClick={onNavigate}
 				className={cn(
-					"relative flex items-center no-underline transition-all hover:text-ic-pink",
-					mobile ? "flex-col text-ic-white" : "group",
-					pathname === link && "font-medium text-ic-pink",
+					"relative flex items-center no-underline transition-colors hover:text-(--nav-accent)",
+					mobile ? "min-h-11 flex-col justify-center text-ic-white" : "group",
+					pathname === link && "font-semibold text-(--nav-accent) underline",
 				)}
 			>
 				<span className={mobile ? "relative text-center text-2xl" : "text-lg"}>
@@ -86,13 +89,13 @@ export function NavLinks({
 						className={
 							mobile
 								? "mt-1 text-xs font-medium text-red-400"
-								: "pointer-events-none absolute left-1/2 top-full mt-2 -translate-x-1/2 whitespace-nowrap rounded-md bg-ic-black px-3 py-1.5 text-xs font-medium text-white opacity-0 transition-opacity group-hover:opacity-100"
+								: "pointer-events-none absolute left-1/2 top-full mt-2 -translate-x-1/2 whitespace-nowrap rounded-md bg-ic-black px-3 py-1.5 text-xs font-medium text-white opacity-0 transition-opacity group-hover:opacity-100 group-focus-visible:opacity-100"
 						}
 					>
 						{notice}
 					</span>
 				)}
-			</a>
+			</Link>
 		);
 	});
 }
