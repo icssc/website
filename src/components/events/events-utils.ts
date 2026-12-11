@@ -17,7 +17,7 @@ const laDateFormat = new Intl.DateTimeFormat("en-CA", {
  * Events with no explicit `end` stay "upcoming" until the end of the day
  * they happen on (campus time), matching the previous site behaviour.
  */
-function eventEndMs(event: ClubEvent) {
+export function eventEndMs(event: ClubEvent) {
 	if (event.end) return ms(event.end);
 	const day = laDateFormat.format(new Date(event.start)); // YYYY-MM-DD
 	const offset = event.start.slice(-6); // e.g. -08:00

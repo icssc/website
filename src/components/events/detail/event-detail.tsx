@@ -1,17 +1,10 @@
-import {
-	EventBackLink,
-	EventBackLinkFallback,
-} from "@/components/events/detail/event-back-link";
-// import { EventGallery } from "@/components/events/detail/event-gallery";
-import { EventShareButton } from "@/components/events/detail/event-share-button";
-import { EventStatusPill } from "@/components/events/detail/event-status-pill";
+import { EventBackLink } from "./event-back-link";
+import { EventShareButton } from "./event-share-button";
+import { EventStatusPill } from "./event-status-pill";
 import { EventPoster } from "@/components/events/event-poster";
-// import { buttonStyles } from "@/components/events/events-styles";
 import type { ClubEvent } from "@/components/events/events-types";
-import { formatEventWhen } from "@/components/events/events-utils";
-// import { hasRecap } from "@/components/events/events-utils";
+import { eventEndMs, formatEventWhen } from "@/components/events/events-utils";
 import Link from "next/link";
-import { Suspense } from "react";
 
 interface EventDetailProps {
 	event: ClubEvent;
@@ -24,9 +17,7 @@ export function EventDetail({ event, prev, next }: EventDetailProps) {
 		<>
 			<section className="bg-ev-bg-dark pb-14 pt-8 text-ev-text-on-dark mt-16">
 				<div className="ev-container">
-					<Suspense fallback={<EventBackLinkFallback />}>
-						<EventBackLink />
-					</Suspense>
+					<EventBackLink />
 
 					<div className="mt-6 flex flex-wrap items-start gap-10">
 						<div className="relative aspect-[4/5] w-full shrink-0 overflow-hidden rounded-card bg-ev-surface-dark-2 sm:w-[340px]">
@@ -34,7 +25,10 @@ export function EventDetail({ event, prev, next }: EventDetailProps) {
 						</div>
 
 						<div className="min-w-[min(100%,360px)] flex-1">
-							<EventStatusPill event={event} />
+							<EventStatusPill
+								end={eventEndMs(event)}
+								quarter={event.quarter}
+							/>
 
 							<h1 className="mt-4 text-balance text-[40px] font-extrabold leading-none sm:text-[60px]">
 								{event.title}
@@ -50,13 +44,6 @@ export function EventDetail({ event, prev, next }: EventDetailProps) {
 							</p>
 
 							<div className="mt-8 flex flex-wrap gap-3">
-								{/* Photos temporarily hidden — restore with <EventGallery> below.
-								{hasRecap(event) && (
-									<a href="#gallery" className={buttonStyles.accentFilled}>
-										See photos
-									</a>
-								)}
-								*/}
 								<EventShareButton title={event.title} />
 							</div>
 						</div>
@@ -64,9 +51,7 @@ export function EventDetail({ event, prev, next }: EventDetailProps) {
 				</div>
 			</section>
 
-			{/* Photo grid + "Open full album" link temporarily hidden.
-			<EventGallery event={event} />
-			*/}
+			{/* The detail gallery and album link are temporarily hidden. */}
 
 			<nav
 				aria-label="More events"
