@@ -1,4 +1,4 @@
-import { LandingEventsCards } from "@/components/landing/events/landing-events-cards";
+import { LandingEventsCards } from "./landing-events-cards";
 import { SectionContainer } from "@/components/shared/section-container";
 import { SectionHeading } from "@/components/shared/section-heading";
 
@@ -6,7 +6,7 @@ export function LandingEvents() {
 	return (
 		<SectionContainer
 			className="py-16 text-ic-white"
-			containerClassName=" bg-ic-black"
+			containerClassName="bg-ic-black"
 		>
 			<SectionHeading
 				title="Our Events"
@@ -14,7 +14,7 @@ export function LandingEvents() {
 				subtitleClassName="text-ic-muted-dark"
 			/>
 
-			<LandingEventsCards speed="slow" />
+			<LandingEventsCards />
 
 			<div className="text-center">
 				<a href="/events">
