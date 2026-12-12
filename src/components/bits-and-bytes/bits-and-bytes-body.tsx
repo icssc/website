@@ -1,4 +1,4 @@
-import Image from "next/image";
+import { Picture } from "@/components/shared/picture";
 import { Link as LinkIcon } from "lucide-react";
 import Link from "next/link";
 
@@ -17,7 +17,8 @@ function FeatureCard({
 				<div className="absolute inset-0 -z-10 [background-size:20px_20px] [background-image:linear-gradient(to_right,#e4e4e7_1px,transparent_1px),linear-gradient(to_bottom,#e4e4e7_1px,transparent_1px)]" />
 				<div className="pointer-events-none absolute inset-0 -z-10 bg-ic-white [mask-image:radial-gradient(circle_at_center,transparent_30%,black_70%)]" />
 
-				<Image
+				<Picture
+					sizes="min(500px, 100vw - 40px)"
 					src={src}
 					alt=""
 					width={500}

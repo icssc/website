@@ -1,7 +1,7 @@
 import { PROGRAM_FEATURES } from "@/components/bits-and-bytes/program-features";
 import { SectionContainer } from "@/components/shared/section-container";
 import { SectionHeading } from "@/components/shared/section-heading";
-import Image from "next/image";
+import { Picture } from "@/components/shared/picture";
 import Link from "next/link";
 
 export function BitsAndBytes() {
@@ -33,7 +33,8 @@ export function BitsAndBytes() {
 						className="flex flex-col items-center justify-center space-y-8 lg:w-1/2"
 					>
 						<div className="flex max-h-48 items-center justify-center overflow-hidden">
-							<Image
+							<Picture
+								sizes="min(500px, 100vw - 40px)"
 								src={src}
 								alt=""
 								width={500}

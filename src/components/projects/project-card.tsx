@@ -1,5 +1,5 @@
 import { SiGithub } from "@icons-pack/react-simple-icons";
-import Image from "next/image";
+import { Picture } from "@/components/shared/picture";
 import type { Project } from "./projects-data";
 
 export const projectGridClass =
@@ -11,7 +11,8 @@ export function ProjectCard({
 }: { project: Project; featured?: boolean }) {
 	const href = featured ? "/projects" : project.projectLink;
 	const image = (
-		<Image
+		<Picture
+			sizes="(min-width: 1280px) min(33.33vw - 59px, 518px), (min-width: 1024px) calc(50vw - 76px), (min-width: 640px) calc(50vw - 44px), calc(100vw - clamp(40px, 10vw, 64px))"
 			src={`/assets${project.image}`}
 			alt={href ? project.name : ""}
 			width={800}

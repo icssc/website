@@ -9,7 +9,7 @@ import {
 } from "@ui-sdk/react/accordion";
 import { BoardAccordion } from "./board-accordion";
 import { ChevronDown } from "lucide-react";
-import Image from "next/image";
+import { Picture } from "@/components/shared/picture";
 
 export function PastBoard() {
 	return (
@@ -34,10 +34,11 @@ export function PastBoard() {
 								{positions.map((item) => (
 									<div
 										key={item.name + item.title}
-										className="flex w-40 flex-col items-center space-y-1 text-center"
+										className="flex w-40 flex-col items-center gap-1 text-center"
 									>
 										{item.image && (
-											<Image
+											<Picture
+												sizes="112px"
 												src={item.image}
 												alt={item.name}
 												width={128}

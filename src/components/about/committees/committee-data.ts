@@ -27,7 +27,7 @@ export const COMMITTEE_DATA: Committee[] = [
 			"Neha Subramani",
 			"Steve Yang",
 		],
-		image: "/committees/aaa.webp",
+		image: "/committees/aaa.jpg",
 		imagePosition: "object-[center_35%]",
 	},
 	{
@@ -51,7 +51,7 @@ export const COMMITTEE_DATA: Committee[] = [
 			"Sophia Raldugina-Zhu",
 			"Sritha Sthothrabhashyam",
 		],
-		image: "/committees/corporate.webp",
+		image: "/committees/corporate.jpg",
 		imagePosition: "object-[center_30%]",
 	},
 	{
@@ -78,7 +78,7 @@ export const COMMITTEE_DATA: Committee[] = [
 			"Ryan Wong",
 			"Sanjana Mohan",
 		],
-		image: "/committees/events.webp",
+		image: "/committees/events.jpg",
 		imagePosition: "object-[center_40%]",
 	},
 	{
@@ -96,7 +96,7 @@ export const COMMITTEE_DATA: Committee[] = [
 			"Narin Park",
 			"Reneem Saadeh",
 		],
-		image: "/committees/graphics.webp",
+		image: "/committees/graphics.jpg",
 		imageFit: "contain",
 	},
 	{
@@ -188,7 +188,7 @@ export const COMMITTEE_DATA: Committee[] = [
 			"Yixin Lee",
 			"Zoey Chen",
 		],
-		image: "/committees/projects.webp",
+		image: "/committees/projects.jpg",
 		imagePosition: "object-[center_65%]",
 	},
 	{
@@ -206,7 +206,7 @@ export const COMMITTEE_DATA: Committee[] = [
 			"Natania Jim Rakesh",
 			"Neil Godse",
 		],
-		image: "/committees/pr.webp",
+		image: "/committees/pr.jpg",
 		imagePosition: "object-[center_40%]",
 	},
 ];

@@ -1,4 +1,4 @@
-import Image from "next/image";
+import { Picture } from "@/components/shared/picture";
 import { BOARD_INFO } from "@/components/board/board-info";
 import { PastBoard } from "@/components/board/past-board";
 import { SiLinkedin } from "@icons-pack/react-simple-icons";
@@ -23,10 +23,11 @@ export default function Page() {
 					{BOARD_INFO.map(({ name, position, image, linkedin }) =>
 						image ? (
 							<div
-								className="flex flex-col sm:w-50 items-center space-y-4 lg:w-60"
+								className="flex flex-col items-center gap-4 sm:w-50 lg:w-60"
 								key={name + position}
 							>
-								<Image
+								<Picture
+									sizes="(min-width: 1024px) 240px, (min-width: 640px) 200px, calc((100vw - clamp(40px, 10vw, 64px) - 16px) / 2)"
 									src={image}
 									alt={name}
 									width={500}

@@ -1,6 +1,6 @@
 import { Separator } from "@/components/ui/separator";
 import { AvevaSection } from "./aveva-section";
-import Image from "next/image";
+import { Picture } from "@/components/shared/picture";
 
 const BENEFITS = [
 	"Competitive salary",
@@ -52,7 +52,8 @@ export function AvevaBenefits() {
 					<div className="flex flex-1 flex-col gap-3">
 						<h3 className="text-2xl font-semibold">Values & Culture Code</h3>
 						<div className="flex flex-1 items-center justify-center overflow-hidden rounded-lg">
-							<Image
+							<Picture
+								sizes="(min-width: 1024px) min(50vw - 96px, 768px), min(100vw - 40px, 800px)"
 								src="/assets/sponsors/aveva-culture.jpg"
 								alt="AVEVA Culture Code - Impact, Aspiration, Curiosity, Trust"
 								width={800}

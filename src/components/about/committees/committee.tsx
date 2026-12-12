@@ -1,6 +1,6 @@
 "use client";
 
-import Image from "next/image";
+import { Picture } from "@/components/shared/picture";
 import type { Committee as CommitteeInfo } from "./committee-data";
 import { Button } from "@/components/ui/button";
 import { cn } from "@/lib/utils";
@@ -9,7 +9,7 @@ import { useEffect, useId, useRef, useState } from "react";
 export function Committee({
 	name,
 	description,
-	image = "/landing/general.jpg",
+	image = "/about/general.jpg",
 	imagePosition = "object-center",
 	imageFit = "cover",
 	members,
@@ -45,7 +45,8 @@ export function Committee({
 
 			<div className="flex flex-col space-y-4">
 				<div>
-					<Image
+					<Picture
+						sizes="(min-width: 1024px) min(1152px, 100vw - 128px), calc(100vw - clamp(40px, 10vw, 64px))"
 						className={cn(
 							"aspect-video max-h-96 w-full rounded-md shadow-md",
 							// "contain" leaves empty space beside the photo, so give it a soft matte instead of black
@@ -55,8 +56,6 @@ export function Committee({
 							imagePosition,
 						)}
 						src={`/assets${image}`}
-						loading="lazy"
-						decoding="async"
 						width={800}
 						height={450}
 						alt={`${name} committee`}

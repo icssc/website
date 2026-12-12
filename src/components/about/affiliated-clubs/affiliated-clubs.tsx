@@ -1,4 +1,4 @@
-import Image from "next/image";
+import { Picture } from "@/components/shared/picture";
 import { AFFILIATED_CLUBS } from "./affiliated-clubs-data";
 import { SectionContainer } from "@/components/shared/section-container";
 import { SectionHeading } from "@/components/shared/section-heading";
@@ -23,10 +23,9 @@ export function AffiliatedClubs() {
 						key={club.name}
 					>
 						<a href={club.website} target="_blank" rel="noopener noreferrer">
-							<Image
+							<Picture
+								sizes="(min-width: 1024px) 160px, 80px"
 								src={club.logo}
-								loading="lazy"
-								decoding="async"
 								alt={club.name}
 								width={200}
 								height={200}

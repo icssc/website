@@ -1,5 +1,5 @@
 import { LANDING_EVENTS_DATA } from "./landing-events-data";
-import Image from "next/image";
+import { Picture } from "@/components/shared/picture";
 
 export function LandingEventsCards() {
 	return (
@@ -15,7 +15,8 @@ export function LandingEventsCards() {
 						key={title}
 						className="relative w-[85%] max-w-[450px] shrink-0 snap-start overflow-hidden rounded-md sm:w-[350px] lg:w-[450px]"
 					>
-						<Image
+						<Picture
+							sizes="(min-width: 1024px) 450px, (min-width: 640px) 350px, min(450px, 85vw - 34px)"
 							src={`/assets/landing/${src}`}
 							alt=""
 							width={450}

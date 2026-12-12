@@ -1,7 +1,7 @@
 import { COMPANIES_DATA } from "./where-we-go-data";
 import { SectionContainer } from "@/components/shared/section-container";
 import { SectionHeading } from "@/components/shared/section-heading";
-import Image from "next/image";
+import { Picture } from "@/components/shared/picture";
 
 export function WhereWeGo() {
 	return (
@@ -15,11 +15,11 @@ export function WhereWeGo() {
 				{COMPANIES_DATA.map(({ name, logo }) => (
 					<div key={name} className="flex h-24 items-center justify-center">
 						<div className="relative h-16 w-64">
-							<Image
+							<Picture
+								sizes="min(256px, 50vw - 32px)"
 								src={`/assets/logos/${logo}`}
 								alt={`${name} logo`}
-								fill
-								className="object-contain"
+								className="absolute inset-0 h-full w-full object-contain"
 							/>
 						</div>
 					</div>

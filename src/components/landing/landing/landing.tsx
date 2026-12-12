@@ -5,7 +5,7 @@ export function Landing() {
 		<div className="h-svh p-3">
 			<div className="relative h-full overflow-hidden rounded-md bg-black">
 				<HeroPhoto
-					src="/assets/landing/bonfire"
+					src="/assets/landing/bonfire.jpg"
 					alt="Students gathered around a bonfire at an ICSSC event"
 				/>
 				<div className="absolute inset-0 bg-neutral-800/50" />

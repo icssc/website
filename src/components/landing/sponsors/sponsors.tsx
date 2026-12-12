@@ -1,7 +1,7 @@
 import { SPONSORS } from "./sponsors-data";
 import { SectionContainer } from "@/components/shared/section-container";
 import { SectionHeading } from "@/components/shared/section-heading";
-import Image from "next/image";
+import { Picture } from "@/components/shared/picture";
 
 export function LandingSponsors() {
 	return (
@@ -19,7 +19,8 @@ export function LandingSponsors() {
 						className="flex w-3/4 max-w-80 items-center justify-center lg:w-1/3"
 						key={sponsor.title}
 					>
-						<Image
+						<Picture
+							sizes="min(300px, 75vw - 30px)"
 							src={`/assets${sponsor.image}`}
 							alt={sponsor.title}
 							width={300}

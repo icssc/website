@@ -14,7 +14,7 @@ export default function Page() {
 		<PageContainer className="max-w-none px-0 py-0 lg:px-0">
 			<div className="mx-auto flex h-[100svh] w-full flex-col items-end overflow-hidden rounded-md p-3">
 				<div className="relative h-full min-h-full w-full min-w-full">
-					<HeroPhoto src="/assets/about/general" alt="" />
+					<HeroPhoto src="/assets/about/general.jpg" alt="" />
 
 					<div className="absolute inset-0 rounded-md border-black bg-neutral-800/50 p-3" />
 

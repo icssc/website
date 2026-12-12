@@ -3,7 +3,7 @@ import { SectionHeading } from "@/components/shared/section-heading";
 import { Button } from "@/components/ui/button";
 import { Separator } from "@/components/ui/separator";
 import { HandshakeIcon, LibraryBigIcon, SunIcon } from "lucide-react";
-import Image from "next/image";
+import { Picture } from "@/components/shared/picture";
 
 export function LandingAbout() {
 	return (
@@ -42,8 +42,9 @@ export function LandingAbout() {
 			</div>
 
 			<div className="flex max-h-60 w-full shrink-0 rounded-md shadow-md lg:max-h-[500px] lg:max-w-[50%]">
-				<Image
-					src="/assets/landing/week.webp"
+				<Picture
+					sizes="(min-width: 1024px) min(50vw - 64px, 800px), calc(100vw - clamp(40px, 10vw, 64px))"
+					src="/assets/landing/week.jpg"
 					alt="Students attending an ICSSC general meeting"
 					width={1600}
 					height={1067}
