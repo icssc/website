@@ -11,7 +11,11 @@ import Picture from "../Picture.astro";
 		hidden
 		class="fixed inset-0 bg-black/[.72] transition-opacity duration-[160ms] starting:opacity-0 data-ending-style:opacity-0"
 	></ui-dialog-backdrop>
-	<ui-dialog-viewport hidden class="grid place-items-center overflow-y-auto p-3 sm:p-6">
+	<ui-dialog-viewport
+		keep-mounted
+		hidden
+		class="grid place-items-center overflow-y-auto p-3 sm:p-6"
+	>
 		<ui-dialog-content
 			hidden
 			initial-focus="#close-preview"
@@ -24,7 +28,9 @@ import Picture from "../Picture.astro";
 				></div>
 				<div class="flex flex-[1_1_360px] flex-col p-6 sm:p-8">
 					<p data-when class="pr-12 text-sm font-semibold text-ev-accent-strong"></p>
-					<ui-dialog-title class="mt-2 block pr-12 text-inherit text-[30px] font-bold leading-tight"></ui-dialog-title>
+					<ui-dialog-title class="mt-2 block pr-12 text-inherit text-[30px] font-bold leading-tight">
+						Events
+					</ui-dialog-title>
 					<p data-location class="mt-1 text-[15px] text-ev-muted"></p>
 					<ui-dialog-description class="mt-4 block text-inherit wrap-anywhere whitespace-pre-line text-base leading-[1.6]"></ui-dialog-description>
 					<div data-album class="contents"></div>

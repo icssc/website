@@ -7,6 +7,7 @@ interface Props {
 	preview?: boolean;
 }
 const { preview } = Astro.props;
+const Heading = preview ? "h3" : "h2";
 ---
 
 <div class="flex flex-col items-start gap-x-16 gap-y-8 lg:flex-row">
@@ -29,7 +30,7 @@ const { preview } = Astro.props;
 				/>
 			</div>
 			<div class="space-y-2 text-center">
-				<h3 class="text-3xl font-semibold">
+				<Heading class="text-3xl font-semibold">
 					<a
 						href={href}
 						target={preview ? undefined : "_blank"}
@@ -45,7 +46,7 @@ const { preview } = Astro.props;
 							<Link aria-hidden="true" class="ml-2 inline-block align-middle size-5 md:hidden" />
 						)}
 					</a>
-				</h3>
+				</Heading>
 				<p class="text-pretty">{description}</p>
 			</div>
 		</div>

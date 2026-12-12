@@ -54,13 +54,13 @@ import { COMMITTEE_DATA } from "@/data/committees";
 								<button
 									type="button"
 									hidden
-									data-committee={name}
+									data-committee
 									aria-controls={id}
 									aria-expanded="false"
-									aria-label={`Show more ${name} committee members`}
 									class="site-control h-10 text-sm font-medium leading-none text-neutral-950 underline underline-offset-2"
 								>
-									Show More
+									<span>Show More</span>
+									<span class="sr-only">{` ${name} committee members`}</span>
 								</button>
 							</ui-button>
 						</div>
@@ -88,12 +88,11 @@ import { COMMITTEE_DATA } from "@/data/committees";
 			button.hidden =
 				button.ariaExpanded !== "true" && members.scrollHeight <= members.clientHeight;
 		}).observe(members);
-		button.addEventListener("click", () => {
+		button.closest("ui-button")!.addEventListener("action", () => {
 			const expanded = button.ariaExpanded !== "true";
 			members.classList.toggle("line-clamp-2", !expanded);
 			button.ariaExpanded = String(expanded);
-			button.ariaLabel = `Show ${expanded ? "fewer" : "more"} ${button.dataset.committee} committee members`;
-			button.textContent = expanded ? "Show Less" : "Show More";
+			button.querySelector("span")!.textContent = expanded ? "Show Less" : "Show More";
 		});
 	}
 </script>
