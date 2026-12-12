@@ -1,0 +1,98 @@
+---
+import { getImage } from "astro:assets";
+import type { HTMLAttributes } from "astro/types";
+
+interface Props extends HTMLAttributes<"img"> {
+	src: string;
+	alt: string;
+	sizes: string;
+	hero?: boolean;
+	widths?: number[];
+}
+
+const {
+	src,
+	alt,
+	width,
+	height,
+	sizes,
+	hero = false,
+	widths = [320, 480, 640, 800, 960, 1280, 1600, 2048, 2560],
+	loading = "lazy",
+	decoding = "async",
+	...attributes
+} = Astro.props;
+
+// Import the sources explicitly so their original public URLs also keep working.
+const images = import.meta.glob<ImageMetadata>(
+	"/public/assets/**/*.{jpg,jpeg,png,webp,avif,tif,tiff,JPG,JPEG,PNG}",
+	{ import: "default" },
+);
+const image = await images[`/public${src}`]?.();
+
+async function variants(image: ImageMetadata, widths: number[], portrait = false) {
+	const width = Math.min(image.width, widths.at(-1)!);
+	const fallback = image.format === "png" || image.format === "webp" ? "png" : "jpg";
+	const options = { src: image, width, height: portrait ? Math.round((width * 4) / 3) : undefined };
+	const [avif, webp, original] = await Promise.all([
+		getImage({ ...options, widths, format: "avif" }),
+		getImage({ ...options, widths, format: "webp" }),
+		getImage({ ...options, widths: [widths[0], width], format: fallback }),
+	]);
+	return { avif, webp, original, type: fallback === "jpg" ? "image/jpeg" : "image/png" };
+}
+
+const full = image && (await variants(image, widths));
+const portrait =
+	image && hero && (await variants(image, [384, 480, 640, 768, 960, 1200, 1440], true));
+---
+
+{full ? (
+	<picture class="contents [&>source]:hidden">
+		{portrait && (
+			<>
+				<source
+					media="(max-width: 900px) and (orientation: portrait)"
+					type="image/avif"
+					srcset={portrait.avif.srcSet.attribute}
+					sizes={sizes}
+				/>
+				<source
+					media="(max-width: 900px) and (orientation: portrait)"
+					type="image/webp"
+					srcset={portrait.webp.srcSet.attribute}
+					sizes={sizes}
+				/>
+				<source
+					media="(max-width: 900px) and (orientation: portrait)"
+					type={portrait.type}
+					srcset={portrait.original.srcSet.attribute}
+					sizes={sizes}
+				/>
+			</>
+		)}
+		<source type="image/avif" srcset={full.avif.srcSet.attribute} sizes={sizes} />
+		<source type="image/webp" srcset={full.webp.srcSet.attribute} sizes={sizes} />
+		<img
+			src={full.original.src}
+			srcset={full.original.srcSet.attribute}
+			sizes={sizes}
+			width={width ?? image.width}
+			height={height ?? image.height}
+			loading={loading}
+			decoding={decoding}
+			alt={alt}
+			{...attributes}
+		/>
+	</picture>
+) : (
+	<img
+		src={src}
+		alt={alt}
+		width={width}
+		height={height}
+		loading={loading}
+		decoding={decoding}
+		{...attributes}
+	/>
+)}
