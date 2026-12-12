@@ -8,6 +8,7 @@ export default defineConfig({
 	build: { format: "file" },
 	trailingSlash: "never",
 	server: { port: 3000 },
+	devToolbar: { enabled: false },
 	integrations: [sitemap()],
 	vite: { plugins: [tailwindcss()] },
 	image: {
