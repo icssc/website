@@ -21,7 +21,7 @@ export function Picture({
 	const image = images[src];
 	if (!image) {
 		return (
-			// biome-ignore lint/nursery/noImgElement: SVGs and animated images use their original files.
+			// biome-ignore lint/performance/noImgElement: SVGs and animated images use their original files.
 			<img
 				{...props}
 				src={src}

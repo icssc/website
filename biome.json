@@ -1,5 +1,5 @@
 {
-	"$schema": "https://biomejs.dev/schemas/1.9.4/schema.json",
+	"$schema": "https://biomejs.dev/schemas/2.6.10/schema.json",
 	"vcs": {
 		"enabled": false,
 		"clientKind": "git",
@@ -7,30 +7,41 @@
 	},
 	"files": {
 		"ignoreUnknown": false,
-		"ignore": [
-			".next",
-			".open-next",
-			".wrangler",
-			"out",
-			"src/components/shared/images.generated.js"
+		"includes": [
+			"**",
+			"!!**/.next",
+			"!!**/.open-next",
+			"!!**/.wrangler",
+			"!!**/out",
+			"!!**/public",
+			"!!**/.pnpm-store",
+			"!src/components/shared/images.generated.js"
 		]
 	},
 	"formatter": {
 		"enabled": true,
 		"indentStyle": "tab"
 	},
-	"organizeImports": {
-		"enabled": true
+	"assist": {
+		"actions": {
+			"source": {
+				"organizeImports": "on"
+			}
+		}
 	},
 	"linter": {
 		"enabled": true,
 		"rules": {
-			"recommended": true,
-			"nursery": {
+			"preset": "recommended",
+			"suspicious": {
 				"useGoogleFontDisplay": "error",
 				"noDocumentImportInPage": "error",
-				"noHeadElement": "error",
-				"noHeadImportInDocument": "error",
+				"noHeadImportInDocument": "error"
+			},
+			"style": {
+				"noHeadElement": "error"
+			},
+			"performance": {
 				"noImgElement": "warn"
 			}
 		}
@@ -38,6 +49,11 @@
 	"javascript": {
 		"formatter": {
 			"quoteStyle": "double"
+		}
+	},
+	"css": {
+		"parser": {
+			"tailwindDirectives": true
 		}
 	}
 }

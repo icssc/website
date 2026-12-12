@@ -26,21 +26,18 @@
 		"tailwind-merge": "^3.7.3"
 	},
 	"devDependencies": {
-		"@biomejs/biome": "1.9.4",
+		"@biomejs/biome": "2.6.10",
 		"@opennextjs/aws": "^3.4.2",
 		"@opennextjs/cloudflare": "^0.5.4",
 		"@tailwindcss/postcss": "^4.3.5",
 		"@tailwindcss/typography": "^0.5.19",
-		"@types/eslint__js": "^8.42.3",
 		"@types/node": "^20",
 		"@types/react": "^19.3.3",
 		"@types/react-dom": "^19.3.0",
 		"postcss": "^8",
-		"prettier": "^3.5.3",
 		"sharp": "0.33.5",
 		"tailwindcss": "^4.3.5",
 		"typescript": "^5.6.3",
-		"typescript-eslint": "^8.11.0",
 		"wrangler": "^3.110.0"
 	},
 	"pnpm": {

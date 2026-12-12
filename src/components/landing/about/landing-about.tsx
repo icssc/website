@@ -36,7 +36,11 @@ export function LandingAbout() {
 				</div>
 
 				<Button
-					render={<a href="/about">Learn More</a>}
+					render={
+						<a href="/about" aria-label="Learn more about ICSSC">
+							Learn More
+						</a>
+					}
 					className="w-fit bg-ic-pink text-ic-black px-6 py-2 text-base no-underline hover:bg-ic-pink-hover"
 				/>
 			</div>
