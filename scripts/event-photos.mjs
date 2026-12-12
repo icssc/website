@@ -3,7 +3,7 @@ import path from "node:path";
 import sharp from "sharp";
 
 const root = path.resolve(import.meta.dirname, "..");
-export const dataFile = path.join(root, "src/components/events/events-data.ts");
+export const dataFile = path.join(root, "src/data/events.ts");
 
 const extensions = {
 	jpeg: "jpg",

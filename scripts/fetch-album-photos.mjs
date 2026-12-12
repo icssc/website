@@ -1,22 +1,11 @@
 #!/usr/bin/env node
-/**
- * Pull a curated set of photos from each event's public Google Photos album
- * into the repo, so the event page gallery can show them.
- *
- *   pnpm photos:fetch                      # every event with an albumUrl and no photos yet
- *   pnpm photos:fetch brain-games-fall-2026 # just these slugs (replaces existing photos)
- *   pnpm photos:fetch --count 9 ...        # how many photos to take (default 12)
- *
- * Sample the public album page, save the downloads in public/assets/events/<slug>/
- * and update events-data.ts. Use pnpm photos:optimize if the album markup changes.
- */
 import fs from "node:fs/promises";
+import { EVENTS_DATA } from "../src/data/events.ts";
 import { dataFile, importPhotos } from "./event-photos.mjs";
 // A plain UA gets the server-rendered album page; full browser UAs get a
 // JavaScript redirect with no photo data in it.
 const USER_AGENT = "Mozilla/5.0";
 
-// --- Args -------------------------------------------------------------------
 const args = process.argv.slice(2);
 let count = 12;
 const countAt = args.indexOf("--count");
@@ -24,35 +13,19 @@ if (countAt !== -1) {
 	count = Number(args[countAt + 1]);
 	args.splice(countAt, 2);
 }
-const requestedSlugs = args;
-
-// --- Find events -------------------------------------------------------------
 let data = await fs.readFile(dataFile, "utf8");
-const entries = [...data.matchAll(/\t\{\n([\s\S]*?)\n\t\},?\n/g)].map((m) => {
-	const body = m[1];
-	const field = (name) =>
-		body.match(new RegExp(`\\t\\t${name}: "([^"]*)"`))?.[1];
-	return {
-		slug: field("slug"),
-		title: field("title"),
-		albumUrl: field("albumUrl"),
-		hasPhotos: /\n\t\tphotos: /.test(`\n${body}`),
-	};
-});
-
-const targets = entries.filter((e) =>
-	requestedSlugs.length
-		? requestedSlugs.includes(e.slug)
-		: e.albumUrl && !e.hasPhotos,
-);
-for (const slug of requestedSlugs) {
-	const e = entries.find((x) => x.slug === slug);
-	if (!e) console.warn(`⚠️  No event with slug "${slug}"`);
-	else if (!e.albumUrl) console.warn(`⚠️  "${slug}" has no albumUrl`);
+for (const slug of args) {
+	const event = EVENTS_DATA.find((item) => item.slug === slug);
+	if (!event) console.warn(`⚠️  No event with slug "${slug}"`);
+	else if (!event.albumUrl) console.warn(`⚠️  "${slug}" has no albumUrl`);
 }
 
-// --- Process -----------------------------------------------------------------
-for (const event of targets.filter((e) => e.albumUrl)) {
+for (const event of EVENTS_DATA) {
+	if (
+		!event.albumUrl ||
+		(args.length ? !args.includes(event.slug) : event.photos?.length)
+	)
+		continue;
 	console.log(`\n${event.title} (${event.slug})`);
 	try {
 		const photos = await fetchEventPhotos(event);
@@ -102,10 +75,11 @@ async function fetchEventPhotos(event) {
 	});
 }
 
-/** Insert or replace the event's `photos: [...]` in events-data.ts. */
 function writePhotos(source, slug, photos) {
 	const start = source.indexOf(`\t\tslug: "${slug}",`);
 	const end = source.indexOf("\n\t},", start);
+	if (start < 0 || end < 0)
+		throw new Error(`Cannot locate "${slug}" in ${dataFile}`);
 	let body = source.slice(start, end);
 
 	body = body.replace(/\n\t\tphotos: \[[\s\S]*?\n\t\t\],/, "");
