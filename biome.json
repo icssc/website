@@ -2,7 +2,7 @@
 	"$schema": "https://biomejs.dev/schemas/2.6.10/schema.json",
 	"files": {
 		"includes": [
-			"astro.config.ts",
+			"*.config.ts",
 			"*.json",
 			"!skills-lock.json",
 			"src/**",

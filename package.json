@@ -16,7 +16,8 @@
 		"lint": "biome lint",
 		"format": "biome format --write && prettier --write \"src/**/*.astro\"",
 		"photos:optimize": "node scripts/optimize-event-photos.mjs",
-		"photos:fetch": "node scripts/fetch-album-photos.mjs"
+		"photos:fetch": "node scripts/fetch-album-photos.mjs",
+		"test": "astro build --silent && playwright test"
 	},
 	"dependencies": {
 		"@astrojs/sitemap": "3.7.8",
@@ -29,7 +30,9 @@
 	},
 	"devDependencies": {
 		"@astrojs/check": "0.9.12",
+		"@axe-core/playwright": "4.14.1",
 		"@biomejs/biome": "2.6.10",
+		"@playwright/test": "1.66.0",
 		"@tailwindcss/typography": "0.5.20",
 		"@tailwindcss/vite": "4.3.5",
 		"@types/node": "24.19.5",
