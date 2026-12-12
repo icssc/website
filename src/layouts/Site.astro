@@ -13,7 +13,7 @@ interface Props {
 const { title, description, image } = Astro.props;
 const siteName = "ICS Student Council";
 const pageTitle = title ? `${title} · ${siteName}` : siteName;
-const path = Astro.url.pathname.replace(/(?:index)?\.html$/, "");
+const path = Astro.url.pathname.replace(/\/index\.html$/, "/").replace(/\.html$/, "");
 const canonical = new URL(path, Astro.site);
 const imageUrl = image && new URL(image.src, Astro.site);
 ---
@@ -31,9 +31,11 @@ const imageUrl = image && new URL(image.src, Astro.site);
 			<link rel="canonical" href={canonical} />
 		)}
 		<link rel="icon" href="/favicon.ico" />
+		<link rel="icon" href="/assets/brand/logo.svg" type="image/svg+xml" sizes="any" />
 		<link rel="preload" href={inter} as="font" type="font/woff2" crossorigin="anonymous" />
 		<link rel="sitemap" href="/sitemap-index.xml" />
 		<meta property="og:title" content={pageTitle} />
+		<meta property="og:locale" content="en_US" />
 		<meta property="og:site_name" content={siteName} />
 		<meta property="og:type" content={path.startsWith("/events/") ? "article" : "website"} />
 		<meta property="og:url" content={canonical} />
@@ -44,13 +46,21 @@ const imageUrl = image && new URL(image.src, Astro.site);
 				<meta property="og:image:alt" content={image.alt} />
 			</>
 		)}
+		<meta name="twitter:title" content={pageTitle} />
+		{description && <meta name="twitter:description" content={description} />}
+		{image && (
+			<>
+				<meta name="twitter:image" content={imageUrl} />
+				<meta name="twitter:image:alt" content={image.alt} />
+			</>
+		)}
 		<meta name="twitter:card" content={image ? "summary_large_image" : "summary"} />
 		<slot name="head" />
 	</head>
 	<body class="flex min-h-svh flex-col antialiased">
 		<a
 			href="#main-content"
-			class="sr-only focus:fixed focus:top-2 focus:left-2 focus:z-50 focus:bg-ic-white focus:px-4 focus:py-3 focus:text-ic-black focus:not-sr-only"
+			class="sr-only focus:fixed focus:top-2 focus:left-2 focus:z-60 focus:rounded-md focus:bg-white focus:px-4 focus:py-3 focus:text-black focus:not-sr-only"
 		>
 			Skip to main content
 		</a>
