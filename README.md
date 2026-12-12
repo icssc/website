@@ -20,6 +20,27 @@ You can start editing the page by modifying `app/page.tsx`. The page auto-update
 
 This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load Inter.
 
+## Adding images
+
+Commit the original file under `public/assets/`. Use `Picture` with the original URL and a `sizes` value that describes the image's displayed width at each breakpoint.
+
+```tsx
+import { Picture } from "@/components/shared/picture";
+
+<Picture
+	src="/assets/landing/week.jpg"
+	alt="Students attending an ICSSC general meeting"
+	width={1600}
+	height={1067}
+	sizes="(min-width: 640px) 600px, calc(100vw - 40px)"
+	className="w-full max-w-[600px]"
+/>
+```
+
+`pnpm dev` watches the asset directory and `pnpm build` prepares images before static export. [The generator](scripts/images.mjs) uses Sharp to make AVIF, WebP, and JPEG or PNG variants up to the original resolution. The browser picks a format and width based on `sizes` and the device pixel ratio. SVGs and animated images use their original files.
+
+The first run encodes the full collection. Later runs reuse unchanged files in `public/_images/`. Git ignores the generated files and image lookup. Deploy the whole `out/` directory, including `_images/`. No image server is required. Original files in `public/` are also publicly accessible.
+
 ## Webmaster notes: events
 
 All events live in `src/components/events/events-data.ts`, one `ClubEvent` per event (see `events-types.ts`). Each event gets a page at `/events/<slug>` automatically.

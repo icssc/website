@@ -12,6 +12,8 @@
 # next.js
 /.next/
 /out/
+/public/_images/
+/src/components/shared/images.generated.js
 
 # production
 /build

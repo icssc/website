@@ -7,7 +7,13 @@
 	},
 	"files": {
 		"ignoreUnknown": false,
-		"ignore": [".next", ".open-next", ".wrangler", "out"]
+		"ignore": [
+			".next",
+			".open-next",
+			".wrangler",
+			"out",
+			"src/components/shared/images.generated.js"
+		]
 	},
 	"formatter": {
 		"enabled": true,

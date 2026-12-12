@@ -1,9 +1,14 @@
-/** @type {import('next').NextConfig} */
-const nextConfig = {
-	output: "export",
-	images: {
-		unoptimized: true,
-	},
-};
+import {
+	PHASE_DEVELOPMENT_SERVER,
+	PHASE_PRODUCTION_BUILD,
+} from "next/constants.js";
 
-export default nextConfig;
+export default async function nextConfig(phase) {
+	const dev = phase === PHASE_DEVELOPMENT_SERVER;
+	if (dev || phase === PHASE_PRODUCTION_BUILD) {
+		const { prepareImages } = await import("./scripts/images.mjs");
+		await prepareImages(dev);
+	}
+
+	return { output: "export", images: { unoptimized: true } };
+}
