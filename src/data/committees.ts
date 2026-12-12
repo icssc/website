@@ -5,9 +5,7 @@ export type Committee = {
 	leads?: string[];
 	members: string[];
 	image: string;
-	/** Tailwind object-position class for cropping, e.g. "object-top". Defaults to "object-center". */
 	imagePosition?: string;
-	/** "contain" shows the whole photo (e.g. vertical shots) instead of cropping to fill. Defaults to "cover". */
 	imageFit?: "cover" | "contain";
 };
 
