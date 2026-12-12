@@ -134,7 +134,7 @@ test("the site works without scripting at a narrow phone width", async ({
 	await page.close();
 });
 
-for (const route of [
+const pages = [
 	"/",
 	"/about",
 	"/bits-and-bytes",
@@ -145,7 +145,45 @@ for (const route of [
 	"/sponsors/aveva",
 	"/privacy-policy",
 	"/terms-of-service",
-]) {
+];
+
+test("the sitemap lists the canonical, statically rendered routes", async ({
+	request,
+}) => {
+	const origin = "https://studentcouncil.ics.uci.edu";
+	const routes = [
+		...pages,
+		...EVENTS_DATA.map(({ slug }) => `/events/${slug}`),
+	];
+	const robots = await request.get("/robots.txt");
+	expect(await robots.text()).toContain(`${origin}/sitemap-index.xml`);
+	const index = await request.get("/sitemap-index.xml");
+	expect(await index.text()).toContain(`${origin}/sitemap-0.xml`);
+	const sitemap = await request.get("/sitemap-0.xml");
+	const urls = [...(await sitemap.text()).matchAll(/<loc>([^<]+)<\/loc>/g)].map(
+		(match) => match[1],
+	);
+	expect(urls.sort()).toEqual(routes.map((route) => origin + route).sort());
+
+	const titles = new Set<string>();
+	for (const route of routes) {
+		const response = await request.get(route, { maxRedirects: 0 });
+		expect(response.status(), route).toBe(200);
+		const html = await response.text();
+		expect(html, route).toContain(`rel="canonical" href="${origin}${route}"`);
+		expect(html, route).toMatch(/<meta name="description" content="[^"]+"/);
+		expect(html, route).toMatch(/<h1[ >]/);
+		const title = html.match(/<title>(.+?)<\/title>/)?.[1];
+		expect(title, route).toBeTruthy();
+		if (title) titles.add(title);
+	}
+	expect(titles.size).toEqual(routes.length);
+	const missing = await request.get("/events/not-an-event");
+	expect(missing.status()).toBe(404);
+	expect(await missing.text()).toContain('name="robots" content="noindex"');
+});
+
+for (const route of pages) {
 	test(`${route} fits a narrow phone and passes the accessibility scan`, async ({
 		page,
 	}) => {
