@@ -11,7 +11,9 @@ import { EVENTS_DATA } from "@/data/events";
 const now = Date.now();
 const events = [...EVENTS_DATA].sort((a, b) => Date.parse(b.start) - Date.parse(a.start));
 const past = events.filter((event) => eventEndMs(event) <= now);
-const upcoming = events.filter((event) => eventEndMs(event) > now).reverse();
+const upcoming = EVENTS_DATA.filter((event) => eventEndMs(event) > now).sort(
+	(a, b) => Date.parse(a.start) - Date.parse(b.start),
+);
 const quarters = [...new Set(events.map((event) => event.quarter))];
 const pastQuarters = [...new Set(past.map((event) => event.quarter))];
 const eyebrow = "text-sm font-semibold uppercase tracking-[0.08em] text-ev-accent-strong";
@@ -21,13 +23,14 @@ const eyebrow = "text-sm font-semibold uppercase tracking-[0.08em] text-ev-accen
 	title="Events"
 	description="Upcoming and past ICS Student Council events: socials, workshops, panels, and more."
 >
+	<h1 class="sr-only">Events</h1>
 	<section class="border-b border-ev-placeholder-light bg-ev-bg-light pb-12 pt-10">
 		<div class="ev-container">
 			<div id="no-upcoming" hidden={upcoming.length > 0}>
 				<p class={eyebrow}>Upcoming</p>
-				<h1 class="mt-2 text-[36px] font-bold leading-tight text-ev-text">
+				<h2 class="mt-2 text-[36px] font-bold leading-tight text-ev-text">
 					No upcoming events right now
-				</h1>
+				</h2>
 				<p class="mt-3 text-[17px] text-ev-muted">
 					<a href="#social-media" class="font-semibold text-ev-accent-strong hover:opacity-80">
 						Follow our socials
@@ -36,8 +39,11 @@ const eyebrow = "text-sm font-semibold uppercase tracking-[0.08em] text-ev-accen
 				</p>
 			</div>
 			<div hidden={!upcoming.length}>
-				<h1 class={eyebrow}>Upcoming</h1>
-				<ul id="upcoming" class="mt-5 flex flex-col gap-10">
+				<h2 class={eyebrow}>Upcoming</h2>
+				<ul
+					id="upcoming"
+					class="mt-5 flex flex-col gap-10 [&>li]:flex [&>li]:flex-col [&>li]:gap-6 md:[&>li]:flex-row md:[&>li]:items-center md:[&>li]:gap-10"
+				>
 					{upcoming.map((event, i) => (
 						<EventRow event={event} upcoming priority={i === 0} />
 					))}

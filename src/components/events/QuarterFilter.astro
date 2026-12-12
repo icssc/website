@@ -64,22 +64,19 @@ const chip =
 
 	const past = document.getElementById("past")!;
 	const upcoming = document.getElementById("upcoming")!;
-	const rows = Array.from(document.querySelectorAll<HTMLElement>("li[data-end]"));
+	// An event can end between static builds. Keep the original order for equal starts.
 	const now = Date.now();
-	const pastEvents = rows.filter((row) => Number(row.dataset.end) <= now);
-	const upcomingEvents = rows.filter((row) => Number(row.dataset.end) > now);
-	const byStart = (a: HTMLElement, b: HTMLElement) =>
-		Number(a.dataset.start) - Number(b.dataset.start);
-
-	// A static build can outlive the events it lists as upcoming.
-	if (upcoming.childElementCount !== upcomingEvents.length) {
-		upcoming.replaceChildren(...upcomingEvents.sort(byStart));
-		past.replaceChildren(...pastEvents.sort((a, b) => byStart(b, a)));
-		for (const row of upcomingEvents) row.hidden = false;
-		upcoming.parentElement!.hidden = upcomingEvents.length === 0;
-		document.getElementById("no-upcoming")!.hidden = upcomingEvents.length > 0;
-		past.nextElementSibling!.toggleAttribute("hidden", pastEvents.length > 0);
+	for (const row of upcoming.querySelectorAll("li")) {
+		if (now < Number(row.dataset.end)) continue;
+		const next = Array.from(past.querySelectorAll("li")).find(
+			(item) => Number(item.dataset.start) < Number(row.dataset.start),
+		);
+		past.insertBefore(row, next ?? null);
 	}
+	upcoming.parentElement!.hidden = !upcoming.childElementCount;
+	document.getElementById("no-upcoming")!.hidden = Boolean(upcoming.childElementCount);
+	const pastEvents = Array.from(past.querySelectorAll("li"));
+	past.nextElementSibling!.toggleAttribute("hidden", pastEvents.length > 0);
 
 	const quarters = [...new Set(pastEvents.map((row) => row.dataset.quarter!))];
 	const field = document.querySelector("fieldset")!;

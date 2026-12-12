@@ -109,7 +109,9 @@ import Picture from "../Picture.astro";
 	function show(card: HTMLAnchorElement) {
 		const row = card.closest("li")!;
 		const slug = card.dataset.eventCard!;
-		const poster = card.querySelector("span")!.firstElementChild!.cloneNode(true) as HTMLElement;
+		const poster = card
+			.querySelector("[data-art]")!
+			.firstElementChild!.cloneNode(true) as HTMLElement;
 		for (const image of poster.querySelectorAll("img, source")) {
 			image.setAttribute(
 				"sizes",
@@ -117,12 +119,12 @@ import Picture from "../Picture.astro";
 			);
 		}
 		content.querySelector("[data-poster]")!.replaceChildren(poster);
-		content.querySelector("[data-when]")!.textContent = row.querySelector("time")!.textContent;
-		content.querySelector("ui-dialog-title")!.textContent = row.querySelector("h2")!.textContent;
+		content.querySelector("[data-when]")!.textContent = row.dataset.when!;
+		content.querySelector("ui-dialog-title")!.textContent =
+			card.querySelector("[data-title]")!.textContent;
 		content.querySelector("[data-location]")!.textContent =
-			row.querySelector("[data-location]")!.textContent;
-		content.querySelector("ui-dialog-description")!.textContent =
-			row.querySelector("p")!.textContent;
+			card.querySelector("[data-location]")!.textContent;
+		content.querySelector("ui-dialog-description")!.textContent = row.dataset.description!;
 		const album = content.querySelector("[data-album]")!;
 		const template = document.querySelector<HTMLTemplateElement>(`#album-${CSS.escape(slug)}`);
 		album.replaceChildren();
