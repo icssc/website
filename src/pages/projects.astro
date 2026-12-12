@@ -1,0 +1,56 @@
+---
+import { siGithub } from "simple-icons";
+import GraduationCap from "@lucide/astro/icons/graduation-cap";
+import Heart from "@lucide/astro/icons/heart";
+import Site from "@/layouts/Site.astro";
+import BrandIcon from "@/components/BrandIcon.astro";
+import Heading from "@/components/Heading.astro";
+import ProjectGrid from "@/components/ProjectGrid.astro";
+
+const description =
+	"ICSSC actively develops and maintains software projects that benefit the UCI community.";
+const features = [
+	{
+		title: "Open Source",
+		description: "All of our projects are proudly open source and on our Github",
+	},
+	{
+		title: "Loved by Anteaters",
+		description: "Our projects are trusted and used by tens of thousands of UCI students",
+		Icon: Heart,
+	},
+	{
+		title: "Built by Students",
+		description:
+			"ICSSC Projects is student-led; we recruit new designers and developers every year",
+		Icon: GraduationCap,
+	},
+];
+---
+
+<Site title="Projects" description={description}>
+	<div class="page-width space-y-24 py-8">
+		<Heading as="h1" title="Projects">
+			{description} We encourage contributions to our projects via our{" "}
+			<a href="https://www.github.com/icssc" target="_blank" rel="noopener noreferrer">
+				Github
+			</a>
+			{"."}
+		</Heading>
+
+		<div class="grid grid-cols-1 items-start gap-x-4 gap-y-8 sm:grid-cols-2 xl:grid-cols-3">
+			{features.map(({ title, description, Icon }) => (
+				<div class="flex flex-col items-center justify-center space-y-1 last:col-span-1 last:mx-auto sm:last:col-span-2 sm:last:max-w-[75%] xl:last:col-span-1 xl:last:max-w-full">
+					{Icon ? (
+						<Icon class="size-8" fill="black" />
+					) : (
+						<BrandIcon icon={siGithub} class="size-8" />
+					)}
+					<h2 class="text-2xl font-semibold leading-[1.6]">{title}</h2>
+					<p class="w-3/4 text-pretty text-center text-ic-muted">{description}</p>
+				</div>
+			))}
+		</div>
+		<ProjectGrid />
+	</div>
+</Site>

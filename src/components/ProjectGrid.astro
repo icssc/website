@@ -1,0 +1,60 @@
+---
+import { siGithub } from "simple-icons";
+import { PROJECTS_DATA } from "@/data/projects";
+import BrandIcon from "./BrandIcon.astro";
+import Picture from "./Picture.astro";
+
+interface Props {
+	featured?: boolean;
+}
+const { featured } = Astro.props;
+const projects = featured ? PROJECTS_DATA.slice(0, 3) : PROJECTS_DATA;
+const Tag = featured ? "h3" : "h2";
+---
+
+<div class="grid grid-cols-1 gap-x-6 gap-y-12 sm:grid-cols-2 xl:grid-cols-3">
+	{projects.map(({ name, projectLink, image, githubLink, description }) => {
+		const href = featured ? "/projects" : projectLink;
+		const Cover = href ? "a" : "div";
+		return (
+			<article class="space-y-4">
+				<Cover
+					class:list={[
+						"block aspect-video overflow-hidden bg-neutral-800",
+						featured ? "rounded-t-sm" : "rounded-t-md",
+					]}
+					href={href || undefined}
+					target={href && !featured ? "_blank" : undefined}
+					rel={href && !featured ? "noopener noreferrer" : undefined}
+				>
+					<Picture
+						sizes="(min-width: 1280px) min(33.33vw - 59px, 518px), (min-width: 1024px) calc(50vw - 76px), (min-width: 640px) calc(50vw - 44px), calc(100vw - clamp(40px, 10vw, 64px))"
+						widths={[320, 480, 640, 800, 960, 1280, 1600]}
+						src={`/assets${image}`}
+						alt={href ? name : ""}
+						width={800}
+						height={800}
+						class="h-full w-full object-cover object-top"
+					/>
+				</Cover>
+				<div>
+					<div class="flex items-center justify-between text-lg">
+						<Tag class="leading-[1.6]">{name}</Tag>
+						{!featured && (
+							<a
+								href={githubLink}
+								aria-label={`${name} on GitHub`}
+								class="inline-flex size-11 items-center justify-center"
+								target="_blank"
+								rel="noopener noreferrer"
+							>
+								<BrandIcon icon={siGithub} class="size-5" />
+							</a>
+						)}
+					</div>
+					<div class="text-pretty text-ic-muted">{description}</div>
+				</div>
+			</article>
+		);
+	})}
+</div>
