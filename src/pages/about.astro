@@ -1,0 +1,131 @@
+---
+import ExternalLink from "@lucide/astro/icons/external-link";
+import Site from "@/layouts/Site.astro";
+import Heading from "@/components/Heading.astro";
+import Hero from "@/components/Hero.astro";
+import Committees from "@/components/Committees.astro";
+import Picture from "@/components/Picture.astro";
+import ProgramFeatures from "@/components/ProgramFeatures.astro";
+import { AFFILIATED_CLUBS } from "@/data/clubs";
+import { AWARDS_DATA } from "@/data/awards";
+import { PROGRAM_DESCRIPTION, PROGRAM_TITLE } from "@/data/bits-and-bytes";
+
+const description =
+	"ICSSC provides opportunities for students to develop professionally, academically, and socially and aims to improve the quality of student life.";
+const hero = { src: "/assets/about/general.jpg", alt: "" };
+---
+
+<Site title="About" description={description} image={hero}>
+	<div class="space-y-24">
+		<Hero {...hero}>
+			<div class="absolute bottom-0 left-1/2 flex w-full max-w-screen-3xl -translate-x-1/2 px-4 pb-8 lg:px-8">
+				<h1 class="text-pretty text-[clamp(3rem,8vw,8rem)] font-semibold leading-none tracking-tighter text-ic-white md:text-balance">
+					UCI's largest <span class="text-ic-pink">Computer Science</span> community
+				</h1>
+			</div>
+		</Hero>
+
+		<section class="page-width flex flex-col space-y-8 md:items-center md:text-center">
+			<Heading title="Mission Statement" />
+			<blockquote class="flex max-w-[1200px] flex-col gap-x-8 gap-y-2 md:flex-row md:justify-center">
+				<p aria-hidden="true" class="max-h-10 max-w-10 text-7xl text-ic-pink">
+					“
+				</p>
+				<p class="text-pretty text-lg md:pt-4 md:text-2xl">
+					{description} Our events are open to everyone, and we encourage an environment of
+					diversity and inclusion.
+				</p>
+				<p aria-hidden="true" class="ml-auto max-h-10 max-w-10 text-7xl text-ic-pink md:ml-0">
+					”
+				</p>
+			</blockquote>
+			<a
+				href="https://docs.google.com/document/d/e/2PACX-1vSPPEI-zSWtQZ8w_EWMlaGJuTTjg1NC2JvOV_-uZCrAKexLCofAmc81HibsSo-h-YRGQc0tBZcrqf63/pub"
+				target="_blank"
+				rel="noopener noreferrer"
+				class="action-link h-12 w-fit px-8 text-lg shadow-md md:text-xl"
+			>
+				<span>See our Constitution</span>
+				<ExternalLink class="size-[18px] md:size-auto" />
+			</a>
+		</section>
+
+		<Committees />
+
+		<section class="bg-ic-black text-ic-white">
+			<div class="page-width space-y-16 py-16">
+				<Heading title={PROGRAM_TITLE} dark>
+					{PROGRAM_DESCRIPTION}{" "}
+					<a href="/bits-and-bytes" aria-label="Learn more about the Bits and Bytes program">
+						Learn more!
+					</a>
+				</Heading>
+				<ProgramFeatures preview />
+			</div>
+		</section>
+
+		<section class="page-width space-y-16 py-8">
+			<Heading title="Apply to Our Board">
+				ICSSC board members help make our events and initiatives possible. Executive members are
+				elected democratically.
+			</Heading>
+			<div class="text-lg">
+				Elections for ICSSC's executive board are democratically held in each Spring quarter.
+				Candidates will submit declarations, campaign, and give a short speech about their
+				qualifications as described in Article III, Section D of{" "}
+				<a
+					href="https://docs.google.com/document/d/e/2PACX-1vRyMWoGcQdoROu6-NhLiUrv4oAc1Bj-ixiVfBYGGRax6U4XGaAsePzQ4tXyiVoxBFITMM5Na_DeA_74/pub"
+					target="_blank"
+					rel="noopener noreferrer"
+				>
+					our constitution
+				</a>
+				. Other board positions will be filled through application later in the quarter.
+				<br />
+				<br />
+				<span class="italic">
+					Running for President, Internal VP, or External VP, requires that you have already been a
+					full member for Fall, Winter, and Spring Quarter.
+				</span>
+			</div>
+		</section>
+
+		<section class="bg-ic-black text-ic-white">
+			<div class="page-width space-y-16 py-16">
+				<Heading title="Affiliated Clubs" dark>
+					ICS Affiliated Clubs provide additional opportunities to connect with the school of ICS
+					and fellow peers.
+				</Heading>
+				<div class="flex flex-wrap justify-center gap-x-16 gap-y-8">
+					{AFFILIATED_CLUBS.map(({ name, website, logo }) => (
+						<div class="flex aspect-square w-20 items-center lg:w-40">
+							<a href={website} target="_blank" rel="noopener noreferrer">
+								<Picture
+									sizes="(min-width: 1024px) 160px, 80px"
+									src={logo}
+									alt={name}
+									widths={[96, 160, 256, 320, 480]}
+									width={200}
+									height={200}
+									class="rounded-sm object-cover"
+								/>
+							</a>
+						</div>
+					))}
+				</div>
+			</div>
+		</section>
+
+		<section class="page-width space-y-16">
+			<Heading title="Awards & Recognitions" />
+			<div class="grid gap-x-4 gap-y-8 md:grid-cols-2 2xl:grid-cols-4">
+				{AWARDS_DATA.map(({ title, description }) => (
+					<div class="space-y-1 px-8 text-center">
+						<p class="text-balance text-xl font-semibold">{title}</p>
+						<p class="text-balance text-lg">{description}</p>
+					</div>
+				))}
+			</div>
+		</section>
+	</div>
+</Site>
