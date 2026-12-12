@@ -1,23 +1,8 @@
 #!/usr/bin/env node
-/**
- * Resize a folder of event photos for the website.
- *
- *   pnpm photos:optimize <input-folder> <event-slug>
- *
- * For every image in <input-folder> (sorted by filename) this writes, into
- * public/assets/events/<event-slug>/:
- *   01.jpg        max 1600px on the long edge, ~80% quality
- *   01-thumb.jpg  max 480px on the long edge
- * and prints a `photos: [...]` snippet to paste into events-data.ts.
- */
+/** Copy original event photos and print their metadata for events-data.ts. */
 import fs from "node:fs/promises";
 import path from "node:path";
-import {
-	dataFile,
-	root,
-	preparePhotoDirectory,
-	writePhoto,
-} from "./event-photos.mjs";
+import { dataFile, importPhotos } from "./event-photos.mjs";
 
 const IMAGE_EXT = /\.(jpe?g|png|webp|tiff?|avif)$/i;
 
@@ -51,24 +36,16 @@ if (files.length === 0) {
 	process.exit(1);
 }
 
-const outDir = await preparePhotoDirectory(slug);
-const photos = [];
-for (const [i, file] of files.entries()) {
-	const photo = await writePhoto(
-		path.join(inputDir, file),
-		outDir,
-		i + 1,
-		title,
-	);
-	photos.push(photo);
+const photos = await importPhotos({ slug, title }, files, (file) =>
+	fs.readFile(path.join(inputDir, file)),
+);
+
+for (const [index, photo] of photos.entries()) {
 	console.log(
-		`✓ ${file} → ${path.basename(photo.src)} (${photo.width}×${photo.height})`,
+		`✓ ${files[index]} → ${path.basename(photo.src)} (${photo.width}×${photo.height})`,
 	);
 }
-
-console.log(
-	`\nWrote ${photos.length} photos to ${path.relative(root, outDir)}/`,
-);
+console.log(`\nWrote ${photos.length} photos to public/assets/events/${slug}/`);
 console.log(
 	"Paste this into the event in src/components/events/events-data.ts",
 );

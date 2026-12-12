@@ -21,7 +21,11 @@ export function EventDetail({ event, prev, next }: EventDetailProps) {
 
 					<div className="mt-6 flex flex-wrap items-start gap-10">
 						<div className="relative aspect-[4/5] w-full shrink-0 overflow-hidden rounded-card bg-ev-surface-dark-2 sm:w-[340px]">
-							<EventPoster event={event} priority />
+							<EventPoster
+								event={event}
+								priority
+								sizes="(min-width: 640px) 340px, calc(100vw - 40px)"
+							/>
 						</div>
 
 						<div className="min-w-[min(100%,360px)] flex-1">

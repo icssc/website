@@ -1,5 +1,6 @@
 "use client";
 
+import { Picture } from "@/components/shared/picture";
 import { Button } from "@ui-sdk/react/button";
 import { buttonStyles } from "@/components/events/events-styles";
 import type { ClubEvent } from "@/components/events/events-types";
@@ -120,14 +121,13 @@ export function EventGallery({ event }: { event: ClubEvent }) {
 									<span className="sr-only">
 										Open photo {i + 1} of {photos.length}
 									</span>
-									{/* biome-ignore lint/nursery/noImgElement: static export */}
-									<img
-										src={photo.thumb ?? photo.src}
+									<Picture
+										src={photo.src}
+										sizes="(min-width: 848px) min(391px, (100vw - 68px) / 3), (min-width: 574px) calc(50vw - 27px), calc(100vw - 40px)"
 										alt={photo.alt}
 										width={photo.width}
 										height={photo.height}
 										loading={i < 3 ? "eager" : "lazy"}
-										decoding="async"
 										className="block h-auto w-full bg-ev-placeholder-light"
 									/>
 								</Button>
@@ -174,10 +174,11 @@ export function EventGallery({ event }: { event: ClubEvent }) {
 							Use the left and right arrow keys to move between photos.
 						</DialogDescription>
 
-						{/* biome-ignore lint/nursery/noImgElement: static export */}
-						<img
+						<Picture
 							key={current.src}
 							src={current.src}
+							loading="eager"
+							sizes="(min-width: 640px) calc(100vw - 160px), calc(100vw - 32px)"
 							alt={current.alt}
 							width={current.width}
 							height={current.height}

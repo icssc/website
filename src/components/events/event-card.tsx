@@ -12,6 +12,7 @@ interface EventCardProps {
 	/** Builds the detail-page link for events with a recap. */
 	recapHref: (event: ClubEvent) => string;
 	priority?: boolean;
+	sizes: string;
 }
 
 const cardClassName =
@@ -26,6 +27,7 @@ export function EventCard({
 	onOpen,
 	recapHref,
 	priority,
+	sizes,
 }: EventCardProps) {
 	const recap = hasRecap(event);
 	const badge = getDateBadge(event);
@@ -33,7 +35,7 @@ export function EventCard({
 	const content = (
 		<>
 			<span className="relative block aspect-[4/5] w-full bg-ev-surface-dark-2">
-				<EventPoster event={event} priority={priority} />
+				<EventPoster event={event} sizes={sizes} priority={priority} />
 
 				<span className="absolute left-3 top-3 flex min-w-[48px] flex-col items-center rounded-pill bg-ev-bg-light px-3 py-2 text-[13px] font-bold uppercase leading-tight text-ev-text shadow-xs">
 					<span>{badge.month}</span>

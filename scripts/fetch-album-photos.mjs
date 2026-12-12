@@ -7,21 +7,11 @@
  *   pnpm photos:fetch brain-games-fall-2026 # just these slugs (replaces existing photos)
  *   pnpm photos:fetch --count 9 ...        # how many photos to take (default 12)
  *
- * How it works: the album's public share page lists every photo's URL and
- * size. We pick `count` photos spread evenly across the album, download them,
- * resize them (1600px + 480px thumbnail, like photos:optimize), save them to
- * public/assets/events/<slug>/, and write the `photos` list into
- * events-data.ts. This reads the public page, not the Google Photos API, so if
- * Google changes that page the script may stop finding photos; in that case,
- * download photos by hand and use `pnpm photos:optimize`.
+ * Sample the public album page, save the downloads in public/assets/events/<slug>/
+ * and update events-data.ts. Use pnpm photos:optimize if the album markup changes.
  */
 import fs from "node:fs/promises";
-import {
-	dataFile,
-	fullSize,
-	preparePhotoDirectory,
-	writePhoto,
-} from "./event-photos.mjs";
+import { dataFile, importPhotos } from "./event-photos.mjs";
 // A plain UA gets the server-rendered album page; full browser UAs get a
 // JavaScript redirect with no photo data in it.
 const USER_AGENT = "Mozilla/5.0";
@@ -102,25 +92,14 @@ async function fetchEventPhotos(event) {
 	);
 	console.log(`  album has ${all.length} photos, taking ${n}`);
 
-	const outDir = await preparePhotoDirectory(event.slug);
-	const photos = [];
-	for (const [i, url] of picks.entries()) {
-		const num = String(i + 1).padStart(2, "0");
-		// "=w…-h…" asks Google for a version that fits in that box.
-		const img = await fetch(`${url}=w${fullSize}-h${fullSize}`, {
+	return importPhotos(event, picks, async (url) => {
+		// Request Google's full-size image. The build handles resizing.
+		const img = await fetch(`${url}=s0`, {
 			headers: { "User-Agent": USER_AGENT },
 		});
-		if (!img.ok) throw new Error(`photo ${num} returned ${img.status}`);
-		photos.push(
-			await writePhoto(
-				Buffer.from(await img.arrayBuffer()),
-				outDir,
-				i + 1,
-				event.title,
-			),
-		);
-	}
-	return photos;
+		if (!img.ok) throw new Error(`photo download returned ${img.status}`);
+		return Buffer.from(await img.arrayBuffer());
+	});
 }
 
 /** Insert or replace the event's `photos: [...]` in events-data.ts. */
@@ -138,9 +117,6 @@ function writePhotos(source, slug, photos) {
 					.join("\n")}\n\t\t\t},`,
 		)
 		.join("\n");
-	body = body.replace(
-		/(\t\talbumUrl: .*\n)/,
-		`$1\t\tphotos: [\n${list}\n\t\t],\n`,
-	);
+	body = body.replace(/\t\talbumUrl: .*/, `$&\n\t\tphotos: [\n${list}\n\t\t],`);
 	return source.slice(0, start) + body + source.slice(end);
 }

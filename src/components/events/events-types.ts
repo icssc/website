@@ -1,6 +1,5 @@
 export type EventPhoto = {
 	src: string;
-	thumb?: string;
 	alt: string;
 	width: number;
 	height: number;
@@ -19,7 +18,7 @@ export type ClubEvent = {
 	description: string;
 	/** ≤160 chars for card/modal/meta; falls back to a truncated description */
 	summary?: string;
-	poster?: { src: string; preview?: string; alt: string };
+	poster?: { src: string; alt: string };
 	/** Public Google Photos share link */
 	albumUrl?: string;
 	/** Curated, ordered; the first 3 show in the quick-view modal */

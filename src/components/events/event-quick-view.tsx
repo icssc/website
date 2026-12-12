@@ -1,5 +1,6 @@
 "use client";
 
+import { Picture } from "@/components/shared/picture";
 import { EventPoster } from "./event-poster";
 import { buttonStyles } from "./events-styles";
 import type { ClubEvent } from "./events-types";
@@ -79,7 +80,11 @@ function QuickViewBody({
 	return (
 		<>
 			<div className="relative max-h-[50vh] min-h-[min(320px,50vh)] flex-[1_1_280px] overflow-hidden bg-ev-surface-dark-2 sm:max-h-none">
-				<EventPoster event={event} priority />
+				<EventPoster
+					event={event}
+					priority
+					sizes="(min-width: 688px) min(420px, 50vw - 64px), (min-width: 640px) calc(100vw - 48px), calc(100vw - 24px)"
+				/>
 			</div>
 
 			<div className="flex flex-[1_1_360px] flex-col p-6 sm:p-8">
@@ -104,13 +109,12 @@ function QuickViewBody({
 							<ul className="mt-2 grid grid-cols-4 gap-2">
 								{thumbs.map((photo) => (
 									<li key={photo.src}>
-										{/* biome-ignore lint/nursery/noImgElement: static export */}
-										<img
-											src={photo.thumb ?? photo.src}
+										<Picture
+											src={photo.src}
+											sizes="min(160px, 25vw - 24px)"
 											alt={photo.alt}
 											width={photo.width}
 											height={photo.height}
-											loading="lazy"
 											className="aspect-square w-full rounded-lg bg-ev-placeholder-light object-cover"
 										/>
 									</li>

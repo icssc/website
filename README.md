@@ -62,7 +62,7 @@ Add an entry to `EVENTS_DATA`:
 },
 ```
 
-Large posters can supply a smaller WebP in `poster.preview` for display. Link previews use the original `poster.src`.
+Use the original poster in `poster.src`. The build generates responsive image formats and sizes.
 
 Events move from "Upcoming" to "Past events" on their own once they're over.
 
@@ -76,27 +76,27 @@ Photos are a small set (up to 12) committed to the repo, so pages never depend o
 pnpm photos:fetch
 ```
 
-This takes 12 photos spread across the album for every event that has an `albumUrl` but no photos yet, resizes them into `public/assets/events/<slug>/`, and writes the `photos` list into `events-data.ts`. To redo one event, or take a different number: `pnpm photos:fetch brain-games-fall-2026 --count 9`. Swap out any photo you don't like by replacing its file (keep the name).
+For each event with an `albumUrl` and no photos, the script samples 12 photos across the album. It saves the full-size downloads in `public/assets/events/<slug>/` and writes the `photos` list to `events-data.ts`. Run `pnpm photos:fetch brain-games-fall-2026 --count 9` to replace one event's photos with a new selection.
 
 This reads the album's public page, not an official API, so it can break if Google changes that page. If it does, use the manual route:
 
 **Manual:**
 
 1. Pick **4–12** good photos from the event's Google Photos album and download them into any folder.
-2. Run the optimizer with that folder and the event's slug:
+2. Import that folder with the event's slug:
 
    ```bash
    pnpm photos:optimize ~/Downloads/brain-games brain-games-fall-2026
    ```
 
-   This writes resized copies (max 1600px, plus 480px thumbnails) to `public/assets/events/<slug>/` and prints a `photos: [...]` snippet.
+   This copies the original files to `public/assets/events/<slug>/` and prints a `photos: [...]` snippet.
 3. Paste the snippet into the event in `events-data.ts`, improve the `alt` text if you can, and add the album's share link:
 
    ```ts
    albumUrl: "https://photos.app.goo.gl/…",
    ```
 
-The first 3 photos show in the quick-view on `/events`; all of them show in the gallery on the event's page.
+The event detail gallery is currently hidden. The build still prepares the photos for display.
 
 ## Learn More
 

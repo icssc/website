@@ -121,6 +121,7 @@ export function EventsPage({ buildTime }: { buildTime: number }) {
 							{filtered.map((event, i) => (
 								<li key={event.slug}>
 									<EventCard
+										sizes="(min-width: 1164px) min(279px, 25vw - 31px), (min-width: 876px) calc((100vw - 96px) / 3), (min-width: 588px) calc(50vw - 34px), calc(100vw - 40px)"
 										event={event}
 										onOpen={handleOpen}
 										recapHref={recapHref}

@@ -29,6 +29,7 @@ export function EventsUpcoming({
 								>
 									<div className="w-full max-w-[320px] shrink-0">
 										<EventCard
+											sizes="min(320px, 100vw - 40px)"
 											event={event}
 											onOpen={onOpen}
 											recapHref={recapHref}

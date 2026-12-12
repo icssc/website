@@ -16,7 +16,6 @@ export const EVENTS_DATA: ClubEvent[] = [
 			"Blind Gingerbread Decorating! 🎄 Join us in DBH 6011 to decorate gingerbread houses, blindfolded.",
 		poster: {
 			src: "/assets/events/event_blind-gingerbread-decorating-2026.jpg",
-			preview: "/assets/events/previews/event_blind-gingerbread-decorating-2026.webp",
 			alt: "Blind Gingerbread Decorating poster: Dec 2, 7-8PM, DBH 6011",
 		},
 	},
@@ -30,84 +29,72 @@ export const EVENTS_DATA: ClubEvent[] = [
 		photos: [
 			{
 				src: "/assets/events/internship-panel-fall-2026/01.jpg",
-				thumb: "/assets/events/internship-panel-fall-2026/01-thumb.jpg",
 				alt: "Photo from Internship Panel",
 				width: 1600,
 				height: 1200,
 			},
 			{
 				src: "/assets/events/internship-panel-fall-2026/02.jpg",
-				thumb: "/assets/events/internship-panel-fall-2026/02-thumb.jpg",
 				alt: "Photo from Internship Panel",
 				width: 1600,
 				height: 1200,
 			},
 			{
 				src: "/assets/events/internship-panel-fall-2026/03.jpg",
-				thumb: "/assets/events/internship-panel-fall-2026/03-thumb.jpg",
 				alt: "Photo from Internship Panel",
 				width: 1600,
 				height: 1200,
 			},
 			{
 				src: "/assets/events/internship-panel-fall-2026/04.jpg",
-				thumb: "/assets/events/internship-panel-fall-2026/04-thumb.jpg",
 				alt: "Photo from Internship Panel",
 				width: 1600,
 				height: 1200,
 			},
 			{
 				src: "/assets/events/internship-panel-fall-2026/05.jpg",
-				thumb: "/assets/events/internship-panel-fall-2026/05-thumb.jpg",
 				alt: "Photo from Internship Panel",
 				width: 1600,
 				height: 1200,
 			},
 			{
 				src: "/assets/events/internship-panel-fall-2026/06.jpg",
-				thumb: "/assets/events/internship-panel-fall-2026/06-thumb.jpg",
 				alt: "Photo from Internship Panel",
 				width: 1600,
 				height: 1200,
 			},
 			{
 				src: "/assets/events/internship-panel-fall-2026/07.jpg",
-				thumb: "/assets/events/internship-panel-fall-2026/07-thumb.jpg",
 				alt: "Photo from Internship Panel",
 				width: 1600,
 				height: 1200,
 			},
 			{
 				src: "/assets/events/internship-panel-fall-2026/08.jpg",
-				thumb: "/assets/events/internship-panel-fall-2026/08-thumb.jpg",
 				alt: "Photo from Internship Panel",
 				width: 1600,
 				height: 1200,
 			},
 			{
 				src: "/assets/events/internship-panel-fall-2026/09.jpg",
-				thumb: "/assets/events/internship-panel-fall-2026/09-thumb.jpg",
 				alt: "Photo from Internship Panel",
 				width: 1600,
 				height: 1200,
 			},
 			{
 				src: "/assets/events/internship-panel-fall-2026/10.jpg",
-				thumb: "/assets/events/internship-panel-fall-2026/10-thumb.jpg",
 				alt: "Photo from Internship Panel",
 				width: 1200,
 				height: 1600,
 			},
 			{
 				src: "/assets/events/internship-panel-fall-2026/11.jpg",
-				thumb: "/assets/events/internship-panel-fall-2026/11-thumb.jpg",
 				alt: "Photo from Internship Panel",
 				width: 1600,
 				height: 1200,
 			},
 			{
 				src: "/assets/events/internship-panel-fall-2026/12.jpg",
-				thumb: "/assets/events/internship-panel-fall-2026/12-thumb.jpg",
 				alt: "Photo from Internship Panel",
 				width: 1200,
 				height: 1600,
@@ -117,7 +104,6 @@ export const EVENTS_DATA: ClubEvent[] = [
 			"Want to know how to land and thrive in a top tech internship? 💼 Join us for our Internship Panel, where students who have interned at leading companies like Google, Amazon, Capital One, and more will share their experiences. Panelists will discuss the application process 📄",
 		poster: {
 			src: "/assets/events/event_internshp-panel_26.png",
-			preview: "/assets/events/previews/event_internshp-panel_26.webp",
 			alt: "Internship Panel poster",
 		},
 	},
@@ -132,84 +118,72 @@ export const EVENTS_DATA: ClubEvent[] = [
 		photos: [
 			{
 				src: "/assets/events/brain-games-fall-2026/01.jpg",
-				thumb: "/assets/events/brain-games-fall-2026/01-thumb.jpg",
 				alt: "Photo from Brain Games",
 				width: 1600,
 				height: 1060,
 			},
 			{
 				src: "/assets/events/brain-games-fall-2026/02.jpg",
-				thumb: "/assets/events/brain-games-fall-2026/02-thumb.jpg",
 				alt: "Photo from Brain Games",
 				width: 1050,
 				height: 1600,
 			},
 			{
 				src: "/assets/events/brain-games-fall-2026/03.jpg",
-				thumb: "/assets/events/brain-games-fall-2026/03-thumb.jpg",
 				alt: "Photo from Brain Games",
 				width: 1062,
 				height: 1600,
 			},
 			{
 				src: "/assets/events/brain-games-fall-2026/04.jpg",
-				thumb: "/assets/events/brain-games-fall-2026/04-thumb.jpg",
 				alt: "Photo from Brain Games",
 				width: 1200,
 				height: 1600,
 			},
 			{
 				src: "/assets/events/brain-games-fall-2026/05.jpg",
-				thumb: "/assets/events/brain-games-fall-2026/05-thumb.jpg",
 				alt: "Photo from Brain Games",
 				width: 1600,
 				height: 1200,
 			},
 			{
 				src: "/assets/events/brain-games-fall-2026/06.jpg",
-				thumb: "/assets/events/brain-games-fall-2026/06-thumb.jpg",
 				alt: "Photo from Brain Games",
 				width: 1600,
 				height: 1067,
 			},
 			{
 				src: "/assets/events/brain-games-fall-2026/07.jpg",
-				thumb: "/assets/events/brain-games-fall-2026/07-thumb.jpg",
 				alt: "Photo from Brain Games",
 				width: 1600,
 				height: 1067,
 			},
 			{
 				src: "/assets/events/brain-games-fall-2026/08.jpg",
-				thumb: "/assets/events/brain-games-fall-2026/08-thumb.jpg",
 				alt: "Photo from Brain Games",
 				width: 1067,
 				height: 1600,
 			},
 			{
 				src: "/assets/events/brain-games-fall-2026/09.jpg",
-				thumb: "/assets/events/brain-games-fall-2026/09-thumb.jpg",
 				alt: "Photo from Brain Games",
 				width: 1600,
 				height: 1067,
 			},
 			{
 				src: "/assets/events/brain-games-fall-2026/10.jpg",
-				thumb: "/assets/events/brain-games-fall-2026/10-thumb.jpg",
 				alt: "Photo from Brain Games",
 				width: 1600,
 				height: 1067,
 			},
 			{
 				src: "/assets/events/brain-games-fall-2026/11.jpg",
-				thumb: "/assets/events/brain-games-fall-2026/11-thumb.jpg",
 				alt: "Photo from Brain Games",
 				width: 1600,
 				height: 1067,
 			},
 			{
 				src: "/assets/events/brain-games-fall-2026/12.jpg",
-				thumb: "/assets/events/brain-games-fall-2026/12-thumb.jpg",
 				alt: "Photo from Brain Games",
 				width: 1600,
 				height: 1067,
@@ -219,7 +193,6 @@ export const EVENTS_DATA: ClubEvent[] = [
 			"Think you have the biggest brain? 🧠🧐 Test your knowledge at Brain Games, our social competition featuring a variety of fun puzzles and games 🧩! Teams of 2-4 people are challenged to use creativity and logic to solve ICS-related challenges while making new friends. Join us for exciting games, free catered lunch 🍝, and ~$200 in prizes for the top 3 teams 🏆!",
 		poster: {
 			src: "/assets/events/event_brain-games-2026.jpg",
-			preview: "/assets/events/previews/event_brain-games-2026.webp",
 			alt: "Brain Games poster",
 		},
 	},
@@ -233,84 +206,72 @@ export const EVENTS_DATA: ClubEvent[] = [
 		photos: [
 			{
 				src: "/assets/events/charades-night-fall-2026/01.jpg",
-				thumb: "/assets/events/charades-night-fall-2026/01-thumb.jpg",
 				alt: "Photo from Charades Night",
 				width: 1067,
 				height: 1600,
 			},
 			{
 				src: "/assets/events/charades-night-fall-2026/02.jpg",
-				thumb: "/assets/events/charades-night-fall-2026/02-thumb.jpg",
 				alt: "Photo from Charades Night",
 				width: 1600,
 				height: 1067,
 			},
 			{
 				src: "/assets/events/charades-night-fall-2026/03.jpg",
-				thumb: "/assets/events/charades-night-fall-2026/03-thumb.jpg",
 				alt: "Photo from Charades Night",
 				width: 1067,
 				height: 1600,
 			},
 			{
 				src: "/assets/events/charades-night-fall-2026/04.jpg",
-				thumb: "/assets/events/charades-night-fall-2026/04-thumb.jpg",
 				alt: "Photo from Charades Night",
 				width: 1600,
 				height: 1067,
 			},
 			{
 				src: "/assets/events/charades-night-fall-2026/05.jpg",
-				thumb: "/assets/events/charades-night-fall-2026/05-thumb.jpg",
 				alt: "Photo from Charades Night",
 				width: 1600,
 				height: 1067,
 			},
 			{
 				src: "/assets/events/charades-night-fall-2026/06.jpg",
-				thumb: "/assets/events/charades-night-fall-2026/06-thumb.jpg",
 				alt: "Photo from Charades Night",
 				width: 1067,
 				height: 1600,
 			},
 			{
 				src: "/assets/events/charades-night-fall-2026/07.jpg",
-				thumb: "/assets/events/charades-night-fall-2026/07-thumb.jpg",
 				alt: "Photo from Charades Night",
 				width: 1067,
 				height: 1600,
 			},
 			{
 				src: "/assets/events/charades-night-fall-2026/08.jpg",
-				thumb: "/assets/events/charades-night-fall-2026/08-thumb.jpg",
 				alt: "Photo from Charades Night",
 				width: 1067,
 				height: 1600,
 			},
 			{
 				src: "/assets/events/charades-night-fall-2026/09.jpg",
-				thumb: "/assets/events/charades-night-fall-2026/09-thumb.jpg",
 				alt: "Photo from Charades Night",
 				width: 1067,
 				height: 1600,
 			},
 			{
 				src: "/assets/events/charades-night-fall-2026/10.jpg",
-				thumb: "/assets/events/charades-night-fall-2026/10-thumb.jpg",
 				alt: "Photo from Charades Night",
 				width: 1067,
 				height: 1600,
 			},
 			{
 				src: "/assets/events/charades-night-fall-2026/11.jpg",
-				thumb: "/assets/events/charades-night-fall-2026/11-thumb.jpg",
 				alt: "Photo from Charades Night",
 				width: 1067,
 				height: 1600,
 			},
 			{
 				src: "/assets/events/charades-night-fall-2026/12.jpg",
-				thumb: "/assets/events/charades-night-fall-2026/12-thumb.jpg",
 				alt: "Photo from Charades Night",
 				width: 1600,
 				height: 1067,
@@ -320,7 +281,6 @@ export const EVENTS_DATA: ClubEvent[] = [
 			"Think you can act it out without saying a word? Come join us for a fun, competitive night of charades featuring UCI/ICS, pop culture, and Halloween-themed prompts! Bring your friends, split into teams, and see who can guess the most. 🎃 There will also be candy for everyone, with extra candy for the winning team! 👻🍫",
 		poster: {
 			src: "/assets/events/event_charades-night-2026.jpg",
-			preview: "/assets/events/previews/event_charades-night-2026.webp",
 			alt: "Charades Night poster",
 		},
 	},
@@ -334,49 +294,42 @@ export const EVENTS_DATA: ClubEvent[] = [
 		photos: [
 			{
 				src: "/assets/events/spacex-networking-fall-2026/01.jpg",
-				thumb: "/assets/events/spacex-networking-fall-2026/01-thumb.jpg",
 				alt: "Photo from SpaceX Networking",
 				width: 1600,
 				height: 1200,
 			},
 			{
 				src: "/assets/events/spacex-networking-fall-2026/02.jpg",
-				thumb: "/assets/events/spacex-networking-fall-2026/02-thumb.jpg",
 				alt: "Photo from SpaceX Networking",
 				width: 1600,
 				height: 1200,
 			},
 			{
 				src: "/assets/events/spacex-networking-fall-2026/03.jpg",
-				thumb: "/assets/events/spacex-networking-fall-2026/03-thumb.jpg",
 				alt: "Photo from SpaceX Networking",
 				width: 1600,
 				height: 1200,
 			},
 			{
 				src: "/assets/events/spacex-networking-fall-2026/04.jpg",
-				thumb: "/assets/events/spacex-networking-fall-2026/04-thumb.jpg",
 				alt: "Photo from SpaceX Networking",
 				width: 1600,
 				height: 1200,
 			},
 			{
 				src: "/assets/events/spacex-networking-fall-2026/05.jpg",
-				thumb: "/assets/events/spacex-networking-fall-2026/05-thumb.jpg",
 				alt: "Photo from SpaceX Networking",
 				width: 1600,
 				height: 1200,
 			},
 			{
 				src: "/assets/events/spacex-networking-fall-2026/06.jpg",
-				thumb: "/assets/events/spacex-networking-fall-2026/06-thumb.jpg",
 				alt: "Photo from SpaceX Networking",
 				width: 1600,
 				height: 1200,
 			},
 			{
 				src: "/assets/events/spacex-networking-fall-2026/07.jpg",
-				thumb: "/assets/events/spacex-networking-fall-2026/07-thumb.jpg",
 				alt: "Photo from SpaceX Networking",
 				width: 1600,
 				height: 1200,
@@ -386,7 +339,6 @@ export const EVENTS_DATA: ClubEvent[] = [
 			"Ever wondered what it’s like to work at SpaceX? Come meet Software and Electrical Engineers from SpaceX for an afternoon of networking, career insights, and candid conversations. Connect one-on-one with engineers, learn about their journeys, and get your questions answered directly by industry professionals.",
 		poster: {
 			src: "/assets/events/event_spacex-networking-2026.jpg",
-			preview: "/assets/events/previews/event_spacex-networking-2026.webp",
 			alt: "SpaceX Networking poster",
 		},
 	},
@@ -400,84 +352,72 @@ export const EVENTS_DATA: ClubEvent[] = [
 		photos: [
 			{
 				src: "/assets/events/networking-night-fall-2026/01.jpg",
-				thumb: "/assets/events/networking-night-fall-2026/01-thumb.jpg",
 				alt: "Photo from Networking Night",
 				width: 1600,
 				height: 1067,
 			},
 			{
 				src: "/assets/events/networking-night-fall-2026/02.jpg",
-				thumb: "/assets/events/networking-night-fall-2026/02-thumb.jpg",
 				alt: "Photo from Networking Night",
 				width: 1200,
 				height: 1600,
 			},
 			{
 				src: "/assets/events/networking-night-fall-2026/03.jpg",
-				thumb: "/assets/events/networking-night-fall-2026/03-thumb.jpg",
 				alt: "Photo from Networking Night",
 				width: 1600,
 				height: 1200,
 			},
 			{
 				src: "/assets/events/networking-night-fall-2026/04.jpg",
-				thumb: "/assets/events/networking-night-fall-2026/04-thumb.jpg",
 				alt: "Photo from Networking Night",
 				width: 1600,
 				height: 1200,
 			},
 			{
 				src: "/assets/events/networking-night-fall-2026/05.jpg",
-				thumb: "/assets/events/networking-night-fall-2026/05-thumb.jpg",
 				alt: "Photo from Networking Night",
 				width: 1200,
 				height: 1600,
 			},
 			{
 				src: "/assets/events/networking-night-fall-2026/06.jpg",
-				thumb: "/assets/events/networking-night-fall-2026/06-thumb.jpg",
 				alt: "Photo from Networking Night",
 				width: 1200,
 				height: 1600,
 			},
 			{
 				src: "/assets/events/networking-night-fall-2026/07.jpg",
-				thumb: "/assets/events/networking-night-fall-2026/07-thumb.jpg",
 				alt: "Photo from Networking Night",
 				width: 1600,
 				height: 1067,
 			},
 			{
 				src: "/assets/events/networking-night-fall-2026/08.jpg",
-				thumb: "/assets/events/networking-night-fall-2026/08-thumb.jpg",
 				alt: "Photo from Networking Night",
 				width: 1600,
 				height: 1067,
 			},
 			{
 				src: "/assets/events/networking-night-fall-2026/09.jpg",
-				thumb: "/assets/events/networking-night-fall-2026/09-thumb.jpg",
 				alt: "Photo from Networking Night",
 				width: 1600,
 				height: 1067,
 			},
 			{
 				src: "/assets/events/networking-night-fall-2026/10.jpg",
-				thumb: "/assets/events/networking-night-fall-2026/10-thumb.jpg",
 				alt: "Photo from Networking Night",
 				width: 1600,
 				height: 1067,
 			},
 			{
 				src: "/assets/events/networking-night-fall-2026/11.jpg",
-				thumb: "/assets/events/networking-night-fall-2026/11-thumb.jpg",
 				alt: "Photo from Networking Night",
 				width: 1067,
 				height: 1600,
 			},
 			{
 				src: "/assets/events/networking-night-fall-2026/12.jpg",
-				thumb: "/assets/events/networking-night-fall-2026/12-thumb.jpg",
 				alt: "Photo from Networking Night",
 				width: 1600,
 				height: 1067,
@@ -487,7 +427,6 @@ export const EVENTS_DATA: ClubEvent[] = [
 			"Your next career connection starts here! Want to meet tech professionals and recruiters without the awkward small talk? ICSSC and BiT’s Networking Night is bringing industry professionals straight to YOU for an evening of interactive games, speed networking, and real conversations!",
 		poster: {
 			src: "/assets/events/event_networking-night-2026.jpg",
-			preview: "/assets/events/previews/event_networking-night-2026.webp",
 			alt: "Networking Night poster",
 		},
 	},
@@ -501,84 +440,72 @@ export const EVENTS_DATA: ClubEvent[] = [
 		photos: [
 			{
 				src: "/assets/events/resume-review-fall-2026/01.jpg",
-				thumb: "/assets/events/resume-review-fall-2026/01-thumb.jpg",
 				alt: "Photo from Resume Review",
 				width: 1600,
 				height: 1200,
 			},
 			{
 				src: "/assets/events/resume-review-fall-2026/02.jpg",
-				thumb: "/assets/events/resume-review-fall-2026/02-thumb.jpg",
 				alt: "Photo from Resume Review",
 				width: 1600,
 				height: 1200,
 			},
 			{
 				src: "/assets/events/resume-review-fall-2026/03.jpg",
-				thumb: "/assets/events/resume-review-fall-2026/03-thumb.jpg",
 				alt: "Photo from Resume Review",
 				width: 1600,
 				height: 1200,
 			},
 			{
 				src: "/assets/events/resume-review-fall-2026/04.jpg",
-				thumb: "/assets/events/resume-review-fall-2026/04-thumb.jpg",
 				alt: "Photo from Resume Review",
 				width: 1600,
 				height: 1200,
 			},
 			{
 				src: "/assets/events/resume-review-fall-2026/05.jpg",
-				thumb: "/assets/events/resume-review-fall-2026/05-thumb.jpg",
 				alt: "Photo from Resume Review",
 				width: 1600,
 				height: 1200,
 			},
 			{
 				src: "/assets/events/resume-review-fall-2026/06.jpg",
-				thumb: "/assets/events/resume-review-fall-2026/06-thumb.jpg",
 				alt: "Photo from Resume Review",
 				width: 1600,
 				height: 1200,
 			},
 			{
 				src: "/assets/events/resume-review-fall-2026/07.jpg",
-				thumb: "/assets/events/resume-review-fall-2026/07-thumb.jpg",
 				alt: "Photo from Resume Review",
 				width: 1600,
 				height: 1200,
 			},
 			{
 				src: "/assets/events/resume-review-fall-2026/08.jpg",
-				thumb: "/assets/events/resume-review-fall-2026/08-thumb.jpg",
 				alt: "Photo from Resume Review",
 				width: 1600,
 				height: 1200,
 			},
 			{
 				src: "/assets/events/resume-review-fall-2026/09.jpg",
-				thumb: "/assets/events/resume-review-fall-2026/09-thumb.jpg",
 				alt: "Photo from Resume Review",
 				width: 1600,
 				height: 1200,
 			},
 			{
 				src: "/assets/events/resume-review-fall-2026/10.jpg",
-				thumb: "/assets/events/resume-review-fall-2026/10-thumb.jpg",
 				alt: "Photo from Resume Review",
 				width: 1600,
 				height: 1067,
 			},
 			{
 				src: "/assets/events/resume-review-fall-2026/11.jpg",
-				thumb: "/assets/events/resume-review-fall-2026/11-thumb.jpg",
 				alt: "Photo from Resume Review",
 				width: 1600,
 				height: 1067,
 			},
 			{
 				src: "/assets/events/resume-review-fall-2026/12.jpg",
-				thumb: "/assets/events/resume-review-fall-2026/12-thumb.jpg",
 				alt: "Photo from Resume Review",
 				width: 1600,
 				height: 1067,
@@ -588,7 +515,6 @@ export const EVENTS_DATA: ClubEvent[] = [
 			"Join ICSSC alums and legends Kevin and Jay Wu, who’ve worked at Stripe, Google, Cloudflare, and Scale AI, for a resume workshop 📝! They’ll break down what makes a resume stand out, how to effectively communicate your experience, and the common pitfalls that can keep a strong resume from getting noticed.",
 		poster: {
 			src: "/assets/events/event_resume-review-2026.jpg",
-			preview: "/assets/events/previews/event_resume-review-2026.webp",
 			alt: "Resume Review poster",
 		},
 	},
@@ -602,84 +528,72 @@ export const EVENTS_DATA: ClubEvent[] = [
 		photos: [
 			{
 				src: "/assets/events/meet-the-bytes-fall-2026/01.jpg",
-				thumb: "/assets/events/meet-the-bytes-fall-2026/01-thumb.jpg",
 				alt: "Photo from Meet the Bytes",
 				width: 1200,
 				height: 1600,
 			},
 			{
 				src: "/assets/events/meet-the-bytes-fall-2026/02.jpg",
-				thumb: "/assets/events/meet-the-bytes-fall-2026/02-thumb.jpg",
 				alt: "Photo from Meet the Bytes",
 				width: 1600,
 				height: 1200,
 			},
 			{
 				src: "/assets/events/meet-the-bytes-fall-2026/03.jpg",
-				thumb: "/assets/events/meet-the-bytes-fall-2026/03-thumb.jpg",
 				alt: "Photo from Meet the Bytes",
 				width: 1600,
 				height: 1200,
 			},
 			{
 				src: "/assets/events/meet-the-bytes-fall-2026/04.jpg",
-				thumb: "/assets/events/meet-the-bytes-fall-2026/04-thumb.jpg",
 				alt: "Photo from Meet the Bytes",
 				width: 1600,
 				height: 1200,
 			},
 			{
 				src: "/assets/events/meet-the-bytes-fall-2026/05.jpg",
-				thumb: "/assets/events/meet-the-bytes-fall-2026/05-thumb.jpg",
 				alt: "Photo from Meet the Bytes",
 				width: 1600,
 				height: 1200,
 			},
 			{
 				src: "/assets/events/meet-the-bytes-fall-2026/06.jpg",
-				thumb: "/assets/events/meet-the-bytes-fall-2026/06-thumb.jpg",
 				alt: "Photo from Meet the Bytes",
 				width: 1600,
 				height: 1200,
 			},
 			{
 				src: "/assets/events/meet-the-bytes-fall-2026/07.jpg",
-				thumb: "/assets/events/meet-the-bytes-fall-2026/07-thumb.jpg",
 				alt: "Photo from Meet the Bytes",
 				width: 1600,
 				height: 1200,
 			},
 			{
 				src: "/assets/events/meet-the-bytes-fall-2026/08.jpg",
-				thumb: "/assets/events/meet-the-bytes-fall-2026/08-thumb.jpg",
 				alt: "Photo from Meet the Bytes",
 				width: 1600,
 				height: 1200,
 			},
 			{
 				src: "/assets/events/meet-the-bytes-fall-2026/09.jpg",
-				thumb: "/assets/events/meet-the-bytes-fall-2026/09-thumb.jpg",
 				alt: "Photo from Meet the Bytes",
 				width: 1600,
 				height: 1200,
 			},
 			{
 				src: "/assets/events/meet-the-bytes-fall-2026/10.jpg",
-				thumb: "/assets/events/meet-the-bytes-fall-2026/10-thumb.jpg",
 				alt: "Photo from Meet the Bytes",
 				width: 1600,
 				height: 1200,
 			},
 			{
 				src: "/assets/events/meet-the-bytes-fall-2026/11.jpg",
-				thumb: "/assets/events/meet-the-bytes-fall-2026/11-thumb.jpg",
 				alt: "Photo from Meet the Bytes",
 				width: 1600,
 				height: 1200,
 			},
 			{
 				src: "/assets/events/meet-the-bytes-fall-2026/12.jpg",
-				thumb: "/assets/events/meet-the-bytes-fall-2026/12-thumb.jpg",
 				alt: "Photo from Meet the Bytes",
 				width: 1600,
 				height: 1200,
@@ -689,7 +603,6 @@ export const EVENTS_DATA: ClubEvent[] = [
 			"ICSSC’s year-long mentorship program pairs mentors (bytes) with small groups of new ICS students (bits) 🤖 👥. Come out and meet our Bytes this Wednesday so that you can find the Byte best fitted to support you as a Bit! 🤝 Take this chance to meet new friends and stay connected with the ICS community through events that promote academic success and community bonding.",
 		poster: {
 			src: "/assets/events/event_meet-the-bytes-2026.jpg",
-			preview: "/assets/events/previews/event_meet-the-bytes-2026.webp",
 			alt: "Meet the Bytes poster",
 		},
 	},
@@ -703,56 +616,48 @@ export const EVENTS_DATA: ClubEvent[] = [
 		photos: [
 			{
 				src: "/assets/events/meet-the-board-and-committees-fall-2026/01.jpg",
-				thumb: "/assets/events/meet-the-board-and-committees-fall-2026/01-thumb.jpg",
 				alt: "Photo from Meet the Board & Committees",
 				width: 1200,
 				height: 1600,
 			},
 			{
 				src: "/assets/events/meet-the-board-and-committees-fall-2026/02.jpg",
-				thumb: "/assets/events/meet-the-board-and-committees-fall-2026/02-thumb.jpg",
 				alt: "Photo from Meet the Board & Committees",
 				width: 1200,
 				height: 1600,
 			},
 			{
 				src: "/assets/events/meet-the-board-and-committees-fall-2026/03.jpg",
-				thumb: "/assets/events/meet-the-board-and-committees-fall-2026/03-thumb.jpg",
 				alt: "Photo from Meet the Board & Committees",
 				width: 1200,
 				height: 1600,
 			},
 			{
 				src: "/assets/events/meet-the-board-and-committees-fall-2026/04.jpg",
-				thumb: "/assets/events/meet-the-board-and-committees-fall-2026/04-thumb.jpg",
 				alt: "Photo from Meet the Board & Committees",
 				width: 1200,
 				height: 1600,
 			},
 			{
 				src: "/assets/events/meet-the-board-and-committees-fall-2026/05.jpg",
-				thumb: "/assets/events/meet-the-board-and-committees-fall-2026/05-thumb.jpg",
 				alt: "Photo from Meet the Board & Committees",
 				width: 1200,
 				height: 1600,
 			},
 			{
 				src: "/assets/events/meet-the-board-and-committees-fall-2026/06.jpg",
-				thumb: "/assets/events/meet-the-board-and-committees-fall-2026/06-thumb.jpg",
 				alt: "Photo from Meet the Board & Committees",
 				width: 1200,
 				height: 1600,
 			},
 			{
 				src: "/assets/events/meet-the-board-and-committees-fall-2026/07.jpg",
-				thumb: "/assets/events/meet-the-board-and-committees-fall-2026/07-thumb.jpg",
 				alt: "Photo from Meet the Board & Committees",
 				width: 1200,
 				height: 1600,
 			},
 			{
 				src: "/assets/events/meet-the-board-and-committees-fall-2026/08.jpg",
-				thumb: "/assets/events/meet-the-board-and-committees-fall-2026/08-thumb.jpg",
 				alt: "Photo from Meet the Board & Committees",
 				width: 1200,
 				height: 1600,
@@ -762,7 +667,6 @@ export const EVENTS_DATA: ClubEvent[] = [
 			"It's that time of the year again for our FIRST GENERAL MEETING‼️ Want to learn more about ICSSC, its leadership, and its committees? Come out this Wednesday to meet our board members and learn how 👉YOU👈 can get involved in a committee this year! We'll be hosting a presentation on the structure of our org and offering some time to speak individually to our board members. Shortly after the meeting, we'll also be opening our committee applications for the year - don't miss it!",
 		poster: {
 			src: "/assets/events/event_meet-the-board-2026.jpg",
-			preview: "/assets/events/previews/event_meet-the-board-2026.webp",
 			alt: "Meet the Board & Committees poster",
 		},
 	},
@@ -776,7 +680,6 @@ export const EVENTS_DATA: ClubEvent[] = [
 			"Learn how to take control of your money and reach your financial goals at our Financial Literacy Workshop! Our guest speaker from Fidelity will discuss how to create a realistic budget, what steps you can take to boost your credit score, and how investing can help you build financial independence. We'll end with a game and prize, but everyone will gain priceless financial advice!",
 		poster: {
 			src: "/assets/events/event_financial-literacy-workshop-2026.png",
-			preview: "/assets/events/previews/event_financial-literacy-workshop-2026.webp",
 			alt: "Financial Literacy Workshop poster",
 		},
 	},
@@ -790,7 +693,6 @@ export const EVENTS_DATA: ClubEvent[] = [
 			"Florals, for spring? Join us for Waddle & Wildflowers to craft groundbreaking pipe cleaner bouquets and style the next runway rubber duck for rubber duck debugging! That's all.",
 		poster: {
 			src: "/assets/events/event_waddle-and-wildflowers-2026.png",
-			preview: "/assets/events/previews/event_waddle-and-wildflowers-2026.webp",
 			alt: "Waddle & Wildflowers poster",
 		},
 	},
@@ -804,7 +706,6 @@ export const EVENTS_DATA: ClubEvent[] = [
 			"Are you freezing outside? Does your skin feel tight? Is your coat inside? Join CareTech, Cyber, ICSSC, and U See Eyes for a joint ice skating fundraiser at Great Park Ice!",
 		poster: {
 			src: "/assets/events/event_ice-skating-2026.png",
-			preview: "/assets/events/previews/event_ice-skating-2026.webp",
 			alt: "Ice Skating Fundraiser poster",
 		},
 	},
@@ -818,7 +719,6 @@ export const EVENTS_DATA: ClubEvent[] = [
 			"Join us for Egg Hunt Debugging, where the classic egg hunt meets code, and pastels meet programming! Search for eggs hidden in DBH filled with sweet code snippets, then piece them together to solve the problem. Come test your egg hunting and debugging skills with a little spring madness!",
 		poster: {
 			src: "/assets/events/event_egg-hunt-debugging-2026.png",
-			preview: "/assets/events/previews/event_egg-hunt-debugging-2026.webp",
 			alt: "Egg Hunt Debugging poster",
 		},
 	},
@@ -832,7 +732,6 @@ export const EVENTS_DATA: ClubEvent[] = [
 			"It's the start of Spring Quarter and election season for next year's board! Join us for Executive Candidate Speeches to hear each candidate's vision and goals for President, Internal Vice President, and External Vice President. Voting will open immediately after, so be sure to make your voice count!",
 		poster: {
 			src: "/assets/events/event_board-election-speeches-2026.png",
-			preview: "/assets/events/previews/event_board-election-speeches-2026.webp",
 			alt: "Executive Candidate Speeches poster",
 		},
 	},
@@ -846,7 +745,6 @@ export const EVENTS_DATA: ClubEvent[] = [
 			"We asked 85 ICS students...the top answers are on the board. Join us for ICS Family Feud, our last general meeting of the quarter, hosted by our very own local Steve Harvey! Teams will go head-to-head to guess the most popular answers to ICS-related questions. Get ready for a fun night of friendly competition, fast buzzers, and full game show energy. Survey says...we hope to see you there!",
 		poster: {
 			src: "/assets/events/event_family-feud.png",
-			preview: "/assets/events/previews/event_family-feud.webp",
 			alt: "ICS Family Feud poster",
 		},
 	},
@@ -860,7 +758,6 @@ export const EVENTS_DATA: ClubEvent[] = [
 			"Our corporate tour at Google in LA! The tour will consist of insights from software engineers and product managers, conversations with former interns, and an interactive Q&A session. This is a great opportunity to learn about career paths at Google and connect with industry professionals.",
 		poster: {
 			src: "/assets/events/event_corporate-tour-google.png",
-			preview: "/assets/events/previews/event_corporate-tour-google.webp",
 			alt: "Google Corporate Tour poster",
 		},
 	},
@@ -874,7 +771,6 @@ export const EVENTS_DATA: ClubEvent[] = [
 			"Join us for a research panel featuring faculty members and current graduate students as they share insights into their research, academic journeys, and what research looks like at different stages of higher education. Panelists will discuss how they got involved in research, what they look for in undergraduate researchers, and practical steps you can take to get started.",
 		poster: {
 			src: "/assets/events/event_research-panel.png",
-			preview: "/assets/events/previews/event_research-panel.png.webp",
 			alt: "Research Panel poster",
 		},
 	},
@@ -888,7 +784,6 @@ export const EVENTS_DATA: ClubEvent[] = [
 			"ICSSC proudly presents Brain Games, our social competition featuring a variety of fun puzzles and games! Teams of 2-4 people are challenged to use creativity and logic to solve challenges while making new friends.",
 		poster: {
 			src: "/assets/events/event_braingames-2026.png",
-			preview: "/assets/events/previews/event_braingames-2026.webp",
 			alt: "Brain Games poster",
 		},
 	},
@@ -902,7 +797,6 @@ export const EVENTS_DATA: ClubEvent[] = [
 			"It's never too late to get involved and connect with the ICS community! Whether you're joining your first club or looking to get more involved, stop by the ICS Club Fair to explore and learn about 14 different clubs! Participating clubs include: ACM, AI, BiT, Blockchain, CareTech, CTC, Cyber, Data, Design, Hack, ICSSC, QC, VGDC, and WICS.d",
 		poster: {
 			src: "/assets/events/event_ics-club-fair.png",
-			preview: "/assets/events/previews/event_ics-club-fair.webp",
 			alt: "ICS Club Fair poster",
 		},
 	},
@@ -916,7 +810,6 @@ export const EVENTS_DATA: ClubEvent[] = [
 			"In collaboration with Design at UCI, this joint workshop will walk through the workflow between designers and developers, highlighting where they overlap and differ, how to communicate design decisions to engineers, and best practices for collaboration. Bring your laptop for an interactive activity on Figma!",
 		poster: {
 			src: "/assets/events/event_designer-developer-collaboration-workshop.png",
-			preview: "/assets/events/previews/event_designer-developer-collaboration-workshop.webp",
 			alt: "How Designers & Developers Collaborate w/ DAUCI poster",
 		},
 	},
@@ -930,7 +823,6 @@ export const EVENTS_DATA: ClubEvent[] = [
 			"Ever wondered how your ad blocker or password manager works? Or thought about making your own extension? Join us for Browser Extensions 101, where you'll learn the basics of building one yourself. No prior experience required, just curiosity and interest!",
 		poster: {
 			src: "/assets/events/event_browser-extension-workshop.png",
-			preview: "/assets/events/previews/event_browser-extension-workshop.webp",
 			alt: "Browser Extensions 101 poster",
 		},
 	},
@@ -944,7 +836,6 @@ export const EVENTS_DATA: ClubEvent[] = [
 			"Get into the winter quarter vibe with our free hot cocoa bar (with toppings!) and team up with friends to play Pictionary: Computer Science Edition!",
 		poster: {
 			src: "/assets/events/event_sip-n-scribble.png",
-			preview: "/assets/events/previews/event_sip-n-scribble.webp",
 			alt: "Sip & Scribble poster",
 		},
 	},
@@ -958,7 +849,6 @@ export const EVENTS_DATA: ClubEvent[] = [
 			"Part 2 of our series with CTC offers hands-on interview experience with industry professionals. Attendees will participate in mock interviews that mirror real-world behavioral and technical interviews, followed by personalized feedback to strengthen communication, problem-solving, and overall interview performance.",
 		poster: {
 			src: "/assets/events/event_mock-interview-2.png",
-			preview: "/assets/events/previews/event_mock-interview-2.webp",
 			alt: "Mock Interview Part 2 poster",
 		},
 	},
@@ -972,7 +862,6 @@ export const EVENTS_DATA: ClubEvent[] = [
 			"Get ready to level up your interview skills with our two-part mock interview series in collaboration with CTC! This first event will walk you through how to craft strong, memorable answers to behavioral questions while also sharing practical tips for succeeding in technical interviews. From communicating your experiences to demonstrating problem-solving skills, you will leave feeling more prepared and confident for your next interview.",
 		poster: {
 			src: "/assets/events/event_mock-interview-1.png",
-			preview: "/assets/events/previews/event_mock-interview-1.webp",
 			alt: "Mock Interview Part 1: Acing Your Interview w/ CTC poster",
 		},
 	},
@@ -986,7 +875,6 @@ export const EVENTS_DATA: ClubEvent[] = [
 			"Come slide into the new year with ICSSC's first event of Winter Quarter, Group Presentation Night! Teams will create a 2-3 minute presentation on any (PG) topic and present to the room. This will be a fun way to reconnect with new and familiar faces after the break. Expect laughs, creativity, and a little friendly chaos!",
 		poster: {
 			src: "/assets/events/event_sliding-into-the-new-year-2026.png",
-			preview: "/assets/events/previews/event_sliding-into-the-new-year-2026.webp",
 			alt: "Sliding Into the New Year poster",
 		},
 	},
@@ -1000,7 +888,6 @@ export const EVENTS_DATA: ClubEvent[] = [
 			"Looking to improve your LeetCode skills? Have you been struggling to keep yourself locked in? ICSSC's LeetCode Study Groups is returning for a second year! If you've been assigned a group, join us for the program's kickoff at DBH!",
 		poster: {
 			src: "/assets/events/event_leetcode-study-groups-2026.png",
-			preview: "/assets/events/previews/event_leetcode-study-groups-2026.webp",
 			alt: "LeetCode Study Groups poster",
 		},
 	},
@@ -1014,7 +901,6 @@ export const EVENTS_DATA: ClubEvent[] = [
 			"Feeling the end-of-quarter stress? Need a break during Week 10? Join us for our Hobby Hangout! Come hang out, bring your favorite hobby to work on, and enjoy a cozy movie night. Perfect for a midweek reset and to unwind.",
 		poster: {
 			src: "/assets/events/event_hobby-hangout-2025.png",
-			preview: "/assets/events/previews/event_hobby-hangout-2025.webp",
 			alt: "Hobby Hangout poster",
 		},
 	},
@@ -1037,7 +923,6 @@ export const EVENTS_DATA: ClubEvent[] = [
 			"Ready, set, click! Join ICSSC for a night of Wiki Racing, a game where you'll race from a starting Wikipedia page to a destination article using only the internal hyperlinks. The first player to reach the destination or the one who takes the fewest clicks wins!",
 		poster: {
 			src: "/assets/events/event_wikirace-2025.png",
-			preview: "/assets/events/previews/event_wikirace-2025.webp",
 			alt: "Wiki Racing poster",
 		},
 	},
@@ -1051,7 +936,6 @@ export const EVENTS_DATA: ClubEvent[] = [
 			"Wondering what different pathways there are in ICS? (Hint: there's more than just software engineering!) Do you also want to know what classes you can take to land these roles? Well, look no further than our upcoming ICS Pathways and Specialization Panel. Along with ACM @ UCR, you'll get to hear how specializing helps prepare for industry and what classes you can take! Don't miss this opportunity to explore your CS pathway!",
 		poster: {
 			src: "/assets/events/event_ics-pathways.png",
-			preview: "/assets/events/previews/event_ics-pathways.png.webp",
 			alt: "ICSSC x UCR ACM: ICS Pathways Panel poster",
 		},
 	},
@@ -1065,7 +949,6 @@ export const EVENTS_DATA: ClubEvent[] = [
 			"ICSSC's annual WebJam is back! Join us for a week-long programming competition where you'll work on web application design and development in teams of 1-4. Learn more at https://webjam.icssc.club.",
 		poster: {
 			src: "/assets/events/event_webjam-2025.png",
-			preview: "/assets/events/previews/event_webjam-2025.webp",
 			alt: "WebJam poster",
 		},
 	},
@@ -1079,7 +962,6 @@ export const EVENTS_DATA: ClubEvent[] = [
 			"Support ICSSC by grabbing some boba at UTC! Don't forget to show the flyer when you order to help us fundraise! Enjoy some delicious drinks with friends!",
 		poster: {
 			src: "/assets/events/event_cha-fundraiser-2025.png",
-			preview: "/assets/events/previews/event_cha-fundraiser-2025.webp",
 			alt: "Cha Fundraiser poster",
 		},
 	},
@@ -1093,7 +975,6 @@ export const EVENTS_DATA: ClubEvent[] = [
 			"Join us for an exclusive Resume Workshop featuring recruiters from Northrop Grumman and Obsidian Entertainment! Learn firsthand what top employers look for in a standout resume, common red flags to avoid, and how to make your application rise above the rest.",
 		poster: {
 			src: "/assets/events/event_resume-workshop-2025.png",
-			preview: "/assets/events/previews/event_resume-workshop-2025.webp",
 			alt: "Resume Workshop poster",
 		},
 	},
@@ -1116,7 +997,6 @@ export const EVENTS_DATA: ClubEvent[] = [
 			"The wait is over—come find out your Bits & Bytes family for the year! Meet your bytes, celebrate with your co-bits, and team up to compete in fun activities against the other families.",
 		poster: {
 			src: "/assets/events/event_bits-and-bytes-reveal-2025.jpg",
-			preview: "/assets/events/previews/event_bits-and-bytes-reveal-2025.webp",
 			alt: "Bits & Bytes Group Reveal poster",
 		},
 	},
@@ -1130,7 +1010,6 @@ export const EVENTS_DATA: ClubEvent[] = [
 			"The corporate tour application for Obsidian Entertainment is now open! Applications will close next Wednesday, October 8th at 11:59 PM. More information about the application process can be found on the form itself.",
 		poster: {
 			src: "/assets/events/event_obsidian-corporate-tour-2025.jpg",
-			preview: "/assets/events/previews/event_obsidian-corporate-tour-2025.webp",
 			alt: "Obsidian Corporate Tour poster",
 		},
 	},
@@ -1144,7 +1023,6 @@ export const EVENTS_DATA: ClubEvent[] = [
 			"As Silk Sonic would say, skate and slide your way on over to our ICSSC roller skating fundraiser! This Saturday evening (and always), we wanna get to know ya!",
 		poster: {
 			src: "/assets/events/event_roller-skating-2025.jpg",
-			preview: "/assets/events/previews/event_roller-skating-2025.webp",
 			alt: "Roller Skating Fundraiser poster",
 		},
 	},
@@ -1194,7 +1072,6 @@ export const EVENTS_DATA: ClubEvent[] = [
 			"Our first ICSSC General Meeting is tonight!⭐ Come learn about the structure of our organization and how YOU can get involved in one of our six committees. This is a great time to talk to our board members and ask any questions that you might have before applying. We'll also be releasing more information about our upcoming corporate tours to Obsidian Entertainment and Advantest at the meeting. There will be a UTC social afterwards! 🌯",
 		poster: {
 			src: "/assets/events/event_first-general-meeting-2025.jpg",
-			preview: "/assets/events/previews/event_first-general-meeting-2025.webp",
 			alt: "First General Meeting poster",
 		},
 	},
@@ -1208,7 +1085,6 @@ export const EVENTS_DATA: ClubEvent[] = [
 			"As Professor Shindler always says: “CS is a social activity” 💃🏻🕺🏻🪩. Get social on a summer night 🌅 with us along with free pizza 🍕, yummy s’mores 🍫, and people from a wide variety of ICS clubs 🧑🏽‍💻👩🏼‍💻👨🏿‍💻! Rides will be provided to the event first come first serve.",
 		poster: {
 			src: "/assets/events/event_ics-bonfire-2025.jpg",
-			preview: "/assets/events/previews/event_ics-bonfire-2025.webp",
 			alt: "ICS Bonfire poster",
 		},
 	},
@@ -1222,7 +1098,6 @@ export const EVENTS_DATA: ClubEvent[] = [
 			"✨ Curious about ICSSC? ✨ Come meet the board behind our six committees — AAA, Corporate, Events, PR, Graphics, and Projects! 🎉 Join us for Meet the Board + Q&A to connect with board members, learn what each committee does, and ask any questions before the quarter kicks off. Committee applications open after the meeting!",
 		poster: {
 			src: "/assets/events/event_meet-the-board-2025.jpg",
-			preview: "/assets/events/previews/event_meet-the-board-2025.webp",
 			alt: "Meet the Board poster",
 		},
 	},
@@ -1236,7 +1111,6 @@ export const EVENTS_DATA: ClubEvent[] = [
 			"Step into the spotlight and try your luck at this year's casino-themed ICS Prom! 🍀 🎲 Join us for an evening of games, music, and great vibes with fellow ICS students and clubs - go all in to close out the year! ♠️♥️♣️♦️",
 		poster: {
 			src: "/assets/events/event_ics-prom-2025.jpg",
-			preview: "/assets/events/previews/event_ics-prom-2025.webp",
 			alt: "ICS Prom poster",
 		},
 	},
@@ -1250,7 +1124,6 @@ export const EVENTS_DATA: ClubEvent[] = [
 			"🤠Giddy up, Anteaters! The ICS Fair is back and better than ever! 🎉 Come explore booths from ICS clubs with games, activities, and ways to get involved! Earn tickets as you go and trade them in for awesome prizes!",
 		poster: {
 			src: "/assets/events/event_ics-fair-2025.png",
-			preview: "/assets/events/previews/event_ics-fair-2025.webp",
 			alt: "ICS Fair poster",
 		},
 	},
@@ -1264,7 +1137,6 @@ export const EVENTS_DATA: ClubEvent[] = [
 			"Ever sing along to a song without actually knowing the lyrics? 🎵 Time to put that to the test at Type Type Revolution ⌨️! Team up with a partner to type ✍️ out the lyrics to your favorite songs 🎤 while jamming to smash hits 🍓🔨 from the past ⌛. Think fast, type faster, and see if you can keep up with the beat! ⌨️",
 		poster: {
 			src: "/assets/events/event_type-type-revolution.png",
-			preview: "/assets/events/previews/event_type-type-revolution.webp",
 			alt: "Type Type Revolution poster",
 		},
 	},
@@ -1278,7 +1150,6 @@ export const EVENTS_DATA: ClubEvent[] = [
 			"Ever wondered what life is like after you graduate whether that be industry💼, graduate school🎓, looking for a job🔎, and more? Join us for an engaging alumni panel featuring former undergraduates from the ICS department!🧑‍💼👩‍💼👨‍💼\n\nThis is your chance to ask your burning questions🔥about what your future may look like and gain insights into their experiences and advice for navigating the ICS field.💡You'll have the opportunity to hear insights regarding transitioning into different vocations, gain advice from your former peers and alumni from UCI, and learn more about various personal and post-graduation experiences.",
 		poster: {
 			src: "/assets/events/event_life-after-ics.png",
-			preview: "/assets/events/previews/event_life-after-ics.webp",
 			alt: "Life After ICS: Alumni Panel poster",
 		},
 	},
@@ -1292,7 +1163,6 @@ export const EVENTS_DATA: ClubEvent[] = [
 			"Join ICSSC x Fusion to build bridges - both literally and socially! 🌉\n\nGet ready for a night of hands-on engineering challenges ⚔️ - come test your skills in:\n\n🚗 Bridge Building Showdown: Team up to design a bridge strong enough to support a car and survive a coin weight test! 💪\n✈️ Paper Airplane Competition: Work together to create a detailed protocol on how to fold a paper airplane!\n\nBring your ideas and meet new faces - don't miss this fusion of fun! 😉🤣",
 		poster: {
 			src: "/assets/events/event_fusion-icssc.png",
-			preview: "/assets/events/previews/event_fusion-icssc.webp",
 			alt: "ICSSC x Fusion Bridge Building poster",
 		},
 	},
@@ -1306,7 +1176,6 @@ export const EVENTS_DATA: ClubEvent[] = [
 			"Wanna play a game 🎮 before midterms season? Or maybe two? Or three 👀? Come to ICSSC Game Night‼️ Join your friends 👯 in playing some fun games on a switch or classics 🃏 like uno, jenga, poker ♥️ ♠️♦️♣️, and more! There will be snacks 🍪 too to recharge in between games 🧁🫶",
 		poster: {
 			src: "/assets/events/event_game-night.png",
-			preview: "/assets/events/previews/event_game-night.webp",
 			alt: "Game Night poster",
 		},
 	},
@@ -1320,7 +1189,6 @@ export const EVENTS_DATA: ClubEvent[] = [
 			"Spring has sprung - and you know what that means… EGG HUNT TIME! 🐣🌸 Join ICSSC during Week 3 for a super fun 🕵️‍♀️ partner egg hunt adventure through DBH! Work together, out-sleuth other teams, and see who can collect the most eggs hidden throughout the building! 🧺✨ 🥇The winning team gets a special prize — and eternal ICSSC bragging rights 😉",
 		poster: {
 			src: "/assets/events/event_egghunt2025.png",
-			preview: "/assets/events/previews/event_egghunt2025.webp",
 			alt: "Egg Hunt poster",
 		},
 	},
@@ -1334,7 +1202,6 @@ export const EVENTS_DATA: ClubEvent[] = [
 			"ARE YOU 🫵 READY FOR ICSSC ELECTIONS⁉️ Starting today, the positions for Executive Board (President, Internal Vice President, and External Vice President) of ICS Student Council are available for election for the 2025-26 school year.",
 		poster: {
 			src: "/assets/events/event_elections.png",
-			preview: "/assets/events/previews/event_elections.webp",
 			alt: "ICSSC Elections poster",
 		},
 	},
@@ -1348,7 +1215,6 @@ export const EVENTS_DATA: ClubEvent[] = [
 			"🥒🏓 Start off your Spring Quarter with a new hobby: Pickleball! We'll have experienced players on hand to show you the ropes, and extra equipment available to borrow. Whether you're looking to learn or just have a good time, it's the perfect opportunity to meet new people, enjoy the game, and touch grass. See you on the courts!!😎",
 		poster: {
 			src: "/assets/events/event_pickleball.png",
-			preview: "/assets/events/previews/event_pickleball.webp",
 			alt: "Pickleball poster",
 		},
 	},
@@ -1401,7 +1267,6 @@ export const EVENTS_DATA: ClubEvent[] = [
 			"💡 Ever wondered what drives your professor’s passion for research? Now’s your chance to find out! 📢 Join us for an engaging ICS research panel! 🗣️ 👩‍💻👨‍💻 ✨ This is your opportunity to hear from Professor Shen, Professor Hayes, Professor Garcia, and student researchers about their work, experiences, and advice for getting involved in research. Don’t miss out! 🎙️🤩 📌 Come with questions and curiosity! We can’t wait to see you there. 👀🙌",
 		poster: {
 			src: "/assets/events/event_research-panel.jpg",
-			preview: "/assets/events/previews/event_research-panel.jpg.webp",
 			alt: "Research Panel poster",
 		},
 	},
@@ -1428,7 +1293,6 @@ export const EVENTS_DATA: ClubEvent[] = [
 			"🫵🏼 Debug your love life this Valentine’s Day—come decorate a mailbox and finally send a message that’s more than just “Hello World”! 🍫If your love life feels as empty as your GitHub repo, it’s time to fill it with treats and valentines at Cupid’s Mailbox! 💌 We’ll provide all the materials you need to craft your perfect mailbox—whether you’re sending valentines to someone special or yourself (no judgement), we’ve got you covered!",
 		poster: {
 			src: "/assets/events/event_cupids-mailbox-crafts.jpg",
-			preview: "/assets/events/previews/event_cupids-mailbox-crafts.webp",
 			alt: "Cupid's Mailbox Crafts poster",
 		},
 	},
@@ -1442,7 +1306,6 @@ export const EVENTS_DATA: ClubEvent[] = [
 			"🚀 Want to dive into Artificial Intelligence?🤖 Join AI@UCI & ICSSC for a fun and interactive hands-on Intro to AI Workshop where you'll train your own model and learn the basics of AI! Then, put your knowledge to the test in a game of Kahoot for a chance to win $40 in gift card prizes!🎉 Stick around after for a social at UTC! 🍕✨",
 		poster: {
 			src: "/assets/events/event_intro-to-ai-workshop.jpg",
-			preview: "/assets/events/previews/event_intro-to-ai-workshop.webp",
 			alt: "Intro to AI Workshop poster",
 		},
 	},
@@ -1469,7 +1332,6 @@ export const EVENTS_DATA: ClubEvent[] = [
 			"Ever wondered what drives your professors’ passion for teaching and research? 🧑‍🏫 Join us for an engaging faculty panel featuring professors and teaching assistants from the ICS department! 🖥️ This is your chance to connect with them beyond the classroom, ask questions, and gain insights into their experiences and advice for navigating the ICS field. 🙋",
 		poster: {
 			src: "/assets/events/event_icssc-faculty-panel.jpg",
-			preview: "/assets/events/previews/event_icssc-faculty-panel.webp",
 			alt: "ICS Faculty Panel poster",
 		},
 	},
@@ -1483,7 +1345,6 @@ export const EVENTS_DATA: ClubEvent[] = [
 			"Did you know there are 13 ICS clubs? 🤯 With so many options, how do you pick the right one for you? 🤔 Join us at the ICS Club Fair next week to explore each club, meet like-minded club members, and discover your perfect community (or communities)! 💻 🎉",
 		poster: {
 			src: "/assets/events/event_ics-club-fair-2025.jpg",
-			preview: "/assets/events/previews/event_ics-club-fair-2025.webp",
 			alt: "ICS Club Fair poster",
 		},
 	},
@@ -1497,7 +1358,6 @@ export const EVENTS_DATA: ClubEvent[] = [
 			"Slide into Winter Quarter with us and join us for our first general meeting and event! ❄️ We'll be going over our planned upcoming events for the quarter, including Brain Games 🧠 and the ICS Club Fair 🤝 ! Afterwards, join us for our Slideshow Showdown - create a slideshow on anything you choose and present it!",
 		poster: {
 			src: "/assets/events/event_sliding-into-the-new-year.jpg",
-			preview: "/assets/events/previews/event_sliding-into-the-new-year.webp",
 			alt: "Sliding Into the New Year poster",
 		},
 	},
@@ -1537,7 +1397,6 @@ export const EVENTS_DATA: ClubEvent[] = [
 			"Wondering what your future in ICS looks like with a specialization? Well look no further than our upcoming ICS Pathways Classes and Specialization Panel with ICS Alumni. You’ll get to hear how specializing helped them prepare for industry, know what classes were their favorite! Don’t miss this opportunity to explore your CS pathway and gain valuable insights from alumni who’ve navigated these decisions before you.",
 		poster: {
 			src: "/assets/events/event_ics-pathways.jpg",
-			preview: "/assets/events/previews/event_ics-pathways.jpg.webp",
 			alt: "ICS Pathways poster",
 		},
 	},
@@ -1551,7 +1410,6 @@ export const EVENTS_DATA: ClubEvent[] = [
 			"If you love fall too, come and unwind with some festive fall craft activities TOMORROW! 🎃 We'll have 3 different artsy stations: mini pumpkins decorating, coloring pages, and origami.",
 		poster: {
 			src: "/assets/events/Artsy_Autumn_IG.jpg",
-			preview: "/assets/events/previews/Artsy_Autumn_IG.webp",
 			alt: "Artsty Autumn poster",
 		},
 	},
@@ -1565,7 +1423,6 @@ export const EVENTS_DATA: ClubEvent[] = [
 			"Do you like socializing or problem solving better? Well you can do both with social deduction! You’ve probably played Werewolf, Mafia, or AMONG US, but this Wednesday will feature the fantastic game Two Rooms and a Boom, which actually takes place in two real life rooms! Come join us in a battle of wits against your friends!",
 		poster: {
 			src: "/assets/events/event_two-rooms-and-a-boom.jpg",
-			preview: "/assets/events/previews/event_two-rooms-and-a-boom.webp",
 			alt: "Two Rooms and a Boom! poster",
 		},
 	},
@@ -1579,7 +1436,6 @@ export const EVENTS_DATA: ClubEvent[] = [
 			"📋 Want to sharpen your interview skills? Join ICSSC's Mock Interviews!✏️ You'll get the chance to practice one-on-one interviews and receive personalized feedback to help you improve. Feel free to bring your resume so your interviewer can tailor questions based on your experience.💻 Interviews will be held on Zoom and will run for 15 minutes. 📌 Whether you're preparing for an internship, your first job, or just want to learn what an interview process is like, we'll help you build confidence and improve your skills!",
 		poster: {
 			src: "/assets/events/event_mock-interviews.jpg",
-			preview: "/assets/events/previews/event_mock-interviews.webp",
 			alt: "Mock Interviews poster",
 		},
 	},
@@ -1606,7 +1462,6 @@ export const EVENTS_DATA: ClubEvent[] = [
 			"Drum roll please, for our ICSSC Bits and Bytes Reveal!!! If you signed up to become a Bit for ICSSC's Bits and Bytes program, Join us Wednesday, October 23rd from 7-8 pm for our Bits and Bytes Fam Reveal! 🙌 Meet your bytes, celebrate with your co-bits, and compete against other families with your new friends and mentors! 🏁",
 		poster: {
 			src: "/assets/events/event_bits-and-bytes-reveal.jpg",
-			preview: "/assets/events/previews/event_bits-and-bytes-reveal.webp",
 			alt: "Bits & Bytes Fam Reveal poster",
 		},
 	},
@@ -1620,7 +1475,6 @@ export const EVENTS_DATA: ClubEvent[] = [
 			"Join us at Round1, a entertainment center that offers Bowling, Karaoke, Ping Pong, Pool Tables, Claw Games, Arcade games, food, drinks, and more! 🍕 You'll be sure to have some good times with fun company. 🎊",
 		poster: {
 			src: "/assets/events/ROUND1_IG.jpg",
-			preview: "/assets/events/previews/ROUND1_IG.webp",
 			alt: "Web Jam poster",
 		},
 	},
@@ -1634,7 +1488,6 @@ export const EVENTS_DATA: ClubEvent[] = [
 			"Looking for advice in applying for internships this application season ❓ Come meet our panelists and receive insight/listen to personal experiences about the application process at our ICSSC Internship Panel Wednesday (10/16) 7-8pm at DBH 6011! 😄 Feel free to bring in your resume 📋 to receive direct feedback from our panelists afterwards!",
 		poster: {
 			src: "/assets/events/event_internship-panel.jpg",
-			preview: "/assets/events/previews/event_internship-panel.webp",
 			alt: "Internship Panel poster",
 		},
 	},
@@ -1700,7 +1553,6 @@ export const EVENTS_DATA: ClubEvent[] = [
 			"Looking for advice in applying for internships this application season ❓ Come meet our panelists and receive insight/listen to personal experiences about the application process at our ICSSC Internship Pane!",
 		poster: {
 			src: "/assets/events/internpanel.jpg",
-			preview: "/assets/events/previews/internpanel.webp",
 			alt: "Internship Panel poster",
 		},
 	},
@@ -1714,7 +1566,6 @@ export const EVENTS_DATA: ClubEvent[] = [
 			'Don\'t miss out on an opportunity to make mentor/mentee connections this year! Come out and meet our "Bytes!"Find the Byte best fitted to support you as a "Bit"!',
 		poster: {
 			src: "/assets/events/bitsbytes.jpg",
-			preview: "/assets/events/previews/bitsbytes.webp",
 			alt: "Bits & Bytes Intro poster",
 		},
 	},
@@ -1728,7 +1579,6 @@ export const EVENTS_DATA: ClubEvent[] = [
 			"We are so glad you got to relax with us at the Bonfire today! 😍 However, ICSSC isn't just a social club. Interested in learning more about ICSSC❓Wanted to join a committee last year but didn't get the chance? Come talk to our board members and learn how you can join the team 💜.",
 		poster: {
 			src: "/assets/events/gen_meeting.jpg",
-			preview: "/assets/events/previews/gen_meeting.webp",
 			alt: "ICSSC General Meeting poster",
 		},
 	},
@@ -1742,7 +1592,6 @@ export const EVENTS_DATA: ClubEvent[] = [
 			"Curious about ICSSC? 🖥️ Want to get to know ICSSC's board members? 👀 Join us for our Hybrid Meet the Board + Q&A! 🥳 Ask any questions you may have before the quarter starts and have a chance to connect and network with the board members. 💙 Make sure to RSVP on our Linktree to jump in on the fun! 😃",
 		poster: {
 			src: "/assets/events/event_meetboard.jpg",
-			preview: "/assets/events/previews/event_meetboard.webp",
 			alt: "Meet the ICSSC Board poster",
 		},
 	},
@@ -1769,7 +1618,6 @@ export const EVENTS_DATA: ClubEvent[] = [
 			"ICSSC Events Committee ran out of ideas! 🫵 So you’re the next event! Steal the stage (aka front of ICS 428) with a 1-2 minute microtalk on anything you want: your hopes, dreams, passions, among us victories, or a random topic from our wheel 🎡",
 		poster: {
 			src: "/assets/events/event_microtalk.jpg",
-			preview: "/assets/events/previews/event_microtalk.webp",
 			alt: "ICSSC's Micro Talks poster",
 		},
 	},
@@ -1809,7 +1657,6 @@ export const EVENTS_DATA: ClubEvent[] = [
 			"Looking for a fun way to unwind after a long day of coding? Join our game night🎮🕹️🎲♟️, featuring an array of board games, card games, and video games. This is the perfect opportunity to enjoy some friendly competition with your fellow students. So come join us for a night of fun and feel free to bring any of your favorite games!",
 		poster: {
 			src: "/assets/events/event_gamenight.jpg",
-			preview: "/assets/events/previews/event_gamenight.webp",
 			alt: "ICSSC Game Night poster",
 		},
 	},
@@ -1836,7 +1683,6 @@ export const EVENTS_DATA: ClubEvent[] = [
 			"Come to ICSSC’s Root Beer Floats and Chill event where you can enjoy some ice cream and soda while enjoying some St. Patrick’s Day vibes. We encourage you to wear GREEN and join our celebration💚💚💚!",
 		poster: {
 			src: "/assets/events/event_stpatricks.jpg",
-			preview: "/assets/events/previews/event_stpatricks.webp",
 			alt: "Root Beer Floats and Chill poster",
 		},
 	},
@@ -1876,7 +1722,6 @@ export const EVENTS_DATA: ClubEvent[] = [
 			"Time to bring back this loved ICSSC event! Join us at Round1 and destress by either screaming into a Karaoke mic, squeezing the stuffed animal that you won, or knocking down bowling pins. If you need a ride or will be able to provide one, fill out the RSVP form and the carpool spreadsheet!",
 		poster: {
 			src: "/assets/events/event_round1.jpg",
-			preview: "/assets/events/previews/event_round1.webp",
 			alt: "ICSSC at Round 1 poster",
 		},
 	},
@@ -1903,7 +1748,6 @@ export const EVENTS_DATA: ClubEvent[] = [
 			"Does your resume sound like crickets🦗? Need an awesome project to shoo them away? Join us for ICSSC’s Personal Projects Workshop, where you'll brainstorm with others to create your very own project and share them with your peers! You will be divided into interest groups including game dev, web dev, app dev, embedded systems, and more!",
 		poster: {
 			src: "/assets/events/event_projectworkshop.jpg",
-			preview: "/assets/events/previews/event_projectworkshop.webp",
 			alt: "Personal Projects Workshop poster",
 		},
 	},
@@ -1969,7 +1813,6 @@ export const EVENTS_DATA: ClubEvent[] = [
 			"Mariah Carey is playing at the shopping malls, and what does this mean? The holidays! Take shelter from the cold and the incoming Finals and join us at DBH 6011 where we will build Gingerbread Houses to get a kick start with Christmas spirit before we return home for the holidays. Make sure to fill out the RSVP form! 🍪🥛->🎅->🎁🎄->😄",
 		poster: {
 			src: "/assets/events/event_gingerbread.jpg",
-			preview: "/assets/events/previews/event_gingerbread.webp",
 			alt: "Gingerbread House Making poster",
 		},
 	},
@@ -2009,7 +1852,6 @@ export const EVENTS_DATA: ClubEvent[] = [
 			"Want to get some practice in before the In-Person STEM Career Fair on Thursday? 🤓 Bring your elevator pitch 🗣 and a physical copy of your resume 📄 to receive feedback at our Elevator Pitch and Resume Workshop. You can also learn an overview on what to expect before, during and after the career fair!🤵📋",
 		poster: {
 			src: "/assets/events/event_resumereview.jpg",
-			preview: "/assets/events/previews/event_resumereview.webp",
 			alt: "Elevator Pitch & Resume Workshop poster",
 		},
 	},
@@ -2023,7 +1865,6 @@ export const EVENTS_DATA: ClubEvent[] = [
 			"Looking to destress from midterms❓ Want to sing all of your worries away🎵🎶🎤 🧑‍🎤Join us at Karaoke Night for fun vibes and a chill time with your friends! Sing along and watch some exciting performances! Don't forget to fill out any song requests you have too📝",
 		poster: {
 			src: "/assets/events/event_karaoke.jpg",
-			preview: "/assets/events/previews/event_karaoke.webp",
 			alt: "Karaoke Night poster",
 		},
 	},
@@ -2037,7 +1878,6 @@ export const EVENTS_DATA: ClubEvent[] = [
 			'Did you sign up to be a "Bit" this year? Join us this WEDNESDAY, October 19th from 7-8 pm for our Bits and Bytes Fam Reveal! Find out who your Byte is and meet the other Bits in your group! We\'ll even be doing a friendly competition against the other fams!',
 		poster: {
 			src: "/assets/events/event_famreveal.jpg",
-			preview: "/assets/events/previews/event_famreveal.webp",
 			alt: "Bits & Bytes Fam Reveal poster",
 		},
 	},
