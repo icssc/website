@@ -119,6 +119,7 @@ p {
 	[data-slot="dialog-backdrop"],
 	[data-slot="accordion-panel"],
 	[data-slot="accordion-trigger"] svg {
+		/* biome-ignore lint/complexity/noImportantStyles: Reduced motion takes precedence over all transition utilities. */
 		transition-duration: 0s !important;
 	}
 }

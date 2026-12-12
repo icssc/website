@@ -1,20 +1,13 @@
 {
 	"$schema": "https://biomejs.dev/schemas/2.6.10/schema.json",
-	"vcs": {
-		"enabled": false,
-		"clientKind": "git",
-		"useIgnoreFile": false
-	},
 	"files": {
-		"ignoreUnknown": false,
 		"includes": [
-			"**",
-			"!!**/.next",
-			"!!**/.open-next",
-			"!!**/.wrangler",
-			"!!**/out",
-			"!!**/public",
-			"!!**/.pnpm-store",
+			"astro.config.ts",
+			"*.json",
+			"!skills-lock.json",
+			"src/**",
+			"scripts/**",
+			"tests/**",
 			"!src/components/shared/images.generated.js"
 		]
 	},
@@ -22,38 +15,33 @@
 		"enabled": true,
 		"indentStyle": "tab"
 	},
-	"assist": {
-		"actions": {
-			"source": {
-				"organizeImports": "on"
-			}
-		}
-	},
 	"linter": {
 		"enabled": true,
 		"rules": {
-			"preset": "recommended",
-			"suspicious": {
-				"useGoogleFontDisplay": "error",
-				"noDocumentImportInPage": "error",
-				"noHeadImportInDocument": "error"
-			},
-			"style": {
-				"noHeadElement": "error"
-			},
-			"performance": {
-				"noImgElement": "warn"
-			}
-		}
-	},
-	"javascript": {
-		"formatter": {
-			"quoteStyle": "double"
+			"preset": "recommended"
 		}
 	},
 	"css": {
 		"parser": {
 			"tailwindDirectives": true
 		}
-	}
+	},
+	"html": {
+		"experimentalFullSupportEnabled": true,
+		"formatter": {
+			"enabled": false
+		}
+	},
+	"overrides": [
+		{
+			"includes": ["**/*.astro"],
+			"linter": {
+				"rules": {
+					"style": {
+						"noNonNullAssertion": "off"
+					}
+				}
+			}
+		}
+	]
 }

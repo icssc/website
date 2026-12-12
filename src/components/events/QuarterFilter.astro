@@ -107,7 +107,7 @@ const chip =
 		expand.lastElementChild!.toggleAttribute("hidden", !expanded);
 		for (const row of pastEvents)
 			row.hidden = selected !== "all" && row.dataset.quarter !== selected;
-		const search = q ? "?" + new URLSearchParams({ q }) : "";
+		const search = q ? `?${new URLSearchParams({ q })}` : "";
 		for (const link of document.querySelectorAll<HTMLAnchorElement>("[data-event-card]"))
 			if (link.search !== search) link.search = search;
 	}

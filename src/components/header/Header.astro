@@ -114,8 +114,8 @@ const hero = path === "/" || path === "/about";
 			background: var(--color-ic-black);
 			color: var(--color-ic-white);
 		}
-		header:not([data-hero], [data-scrolled]) > div,
-		header > div {
+		header[data-hero] > div,
+		header:not([data-hero], [data-scrolled]) > div {
 			height: auto;
 			background: var(--color-ic-black);
 			padding-block: 1rem;

@@ -55,6 +55,7 @@ import { PAST_BOARD_INFO } from "@/data/past-board";
 <style>
 	@media (scripting: none) {
 		ui-accordion-panel[hidden] {
+			/* biome-ignore lint/complexity/noImportantStyles: Override Tailwind’s hidden reset when scripting is disabled. */
 			display: block !important;
 		}
 		ui-accordion-trigger svg {

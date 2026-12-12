@@ -72,6 +72,10 @@ const sizes = upcoming
 </li>
 
 <style>
+	:global(#past) li > div + div {
+		display: none;
+	}
+
 	:global(#upcoming) li {
 		display: flex;
 		flex-direction: column;
@@ -92,12 +96,9 @@ const sizes = upcoming
 		}
 	}
 
-	:global(#past) li > div + div {
-		display: none;
-	}
-
 	@media (scripting: none) {
 		:global(#past) li[hidden] {
+			/* biome-ignore lint/complexity/noImportantStyles: Override Tailwind’s hidden reset when scripting is disabled. */
 			display: block !important;
 		}
 	}

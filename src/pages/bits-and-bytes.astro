@@ -20,7 +20,7 @@ const timeFormat = new Intl.DateTimeFormat("en-US", {
 });
 ---
 
-<Site title={PROGRAM_TITLE} description={PROGRAM_DESCRIPTION.split("!")[0] + "!"}>
+<Site title={PROGRAM_TITLE} description={`${PROGRAM_DESCRIPTION.split("!")[0]}!`}>
 	<div class="page-width space-y-24 py-8">
 		<Heading as="h1" title={PROGRAM_TITLE}>
 			{PROGRAM_DESCRIPTION}

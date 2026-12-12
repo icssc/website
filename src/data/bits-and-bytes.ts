@@ -1,5 +1,6 @@
 export const PROGRAM_TITLE = "Bits and Bytes Program";
-export const PROGRAM_DESCRIPTION = "Bits & Bytes is a year long mentorship program helping new ICS students transition to life at UCI through organized socials! Group leaders, aka Bytes, will guide and provide a tight-knit community at UCI for incoming freshmen and transfers, aka Bits.";
+export const PROGRAM_DESCRIPTION =
+	"Bits & Bytes is a year long mentorship program helping new ICS students transition to life at UCI through organized socials! Group leaders, aka Bytes, will guide and provide a tight-knit community at UCI for incoming freshmen and transfers, aka Bits.";
 
 export const PROGRAM_FEATURES = [
 	{
