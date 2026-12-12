@@ -133,7 +133,16 @@ p {
 }
 
 @media (scripting: none) {
-	#share-event {
+	#share-event,
+	ui-accordion-trigger svg {
 		display: none;
+	}
+
+	@layer base {
+		#past li[hidden],
+		ui-accordion-panel[hidden] {
+			/* biome-ignore lint/complexity/noImportantStyles: Match Tailwind's hidden rule in the same cascade layer. */
+			display: block !important;
+		}
 	}
 }

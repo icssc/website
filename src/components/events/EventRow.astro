@@ -95,11 +95,4 @@ const sizes = upcoming
 			gap: 2.5rem;
 		}
 	}
-
-	@media (scripting: none) {
-		:global(#past) li[hidden] {
-			/* biome-ignore lint/complexity/noImportantStyles: Override Tailwind’s hidden reset when scripting is disabled. */
-			display: block !important;
-		}
-	}
 </style>
