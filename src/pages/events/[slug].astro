@@ -1,0 +1,106 @@
+---
+import type { GetStaticPaths, InferGetStaticPropsType } from "astro";
+import Site from "@/layouts/Site.astro";
+import Poster from "@/components/events/Poster.astro";
+import Share from "@/components/events/Share.astro";
+import { EVENTS_DATA } from "@/data/events";
+import { eventDate, eventEndMs, formatEventWhen, getSummary } from "@/components/events/format";
+
+export const getStaticPaths = (() => {
+	const events = [...EVENTS_DATA].sort((a, b) => Date.parse(a.start) - Date.parse(b.start));
+	return events.map((event, index) => ({
+		params: { slug: event.slug },
+		props: { event, previous: events[index - 1], next: events[index + 1] },
+	}));
+}) satisfies GetStaticPaths;
+
+type Props = InferGetStaticPropsType<typeof getStaticPaths>;
+const { event, previous, next } = Astro.props;
+const end = eventEndMs(event);
+const title = `${event.title} · ${eventDate.format(new Date(event.start))}`;
+const date = event.start.includes("T00:00:00") ? event.start.slice(0, 10) : event.start;
+---
+
+<Site title={title} description={getSummary(event)} image={event.poster}>
+	<article class="bg-ev-bg-dark pb-14 pt-8 text-ev-text-on-dark mt-16">
+		<div class="ev-container">
+			<a
+				id="all-events"
+				href="/events"
+				class="inline-flex min-h-11 items-center font-semibold text-ev-accent no-underline hover:underline"
+			>
+				← All events
+			</a>
+			<div class="mt-6 flex flex-wrap items-start gap-10">
+				<div class="relative aspect-[4/5] w-full shrink-0 overflow-hidden rounded-card bg-ev-surface-dark-2 sm:w-[340px]">
+					<Poster event={event} priority sizes="(min-width: 640px) 340px, calc(100vw - 40px)" />
+				</div>
+				<div class="min-w-[min(100%,360px)] flex-1">
+					<span class="inline-flex min-h-8 items-center rounded-pill bg-ev-surface-dark-2 px-3.5 text-sm font-semibold">
+						<span data-end={end}>{Date.now() < end ? "Upcoming" : "Past event"}</span>&nbsp;·{" "}
+						{event.quarter}
+					</span>
+					<h1 class="mt-4 wrap-anywhere text-balance text-[40px] font-extrabold leading-none sm:text-[60px]">
+						{event.title}
+					</h1>
+					<dl class="mt-8 grid gap-3 [grid-template-columns:repeat(auto-fit,minmax(200px,1fr))]">
+						<div class="rounded-card bg-ev-surface-dark px-5 py-4">
+							<dt class="text-xs font-bold uppercase tracking-[0.08em] text-ev-muted-on-dark">
+								When
+							</dt>
+							<dd class="mt-1.5 text-[17px] font-semibold">
+								<time datetime={date}>{formatEventWhen(event)}</time>
+							</dd>
+						</div>
+						<div class="rounded-card bg-ev-surface-dark px-5 py-4">
+							<dt class="text-xs font-bold uppercase tracking-[0.08em] text-ev-muted-on-dark">
+								Where
+							</dt>
+							<dd class="mt-1.5 text-[17px] font-semibold">{event.location}</dd>
+						</div>
+					</dl>
+					<p class="mt-8 max-w-[640px] wrap-anywhere whitespace-pre-line text-[17px]">
+						{event.description}
+					</p>
+					<div class="mt-8 flex flex-wrap gap-3">
+						<Share title={event.title} />
+					</div>
+				</div>
+			</div>
+		</div>
+	</article>
+	<nav aria-label="More events" class="border-t border-ev-placeholder-light bg-ev-bg-light">
+		<div class="ev-container flex flex-wrap justify-between gap-6 py-10">
+			{[previous, next].map(
+				(adjacent) =>
+					adjacent && (
+						<a
+							href={`/events/${adjacent.slug}`}
+							rel={adjacent === previous ? "prev" : "next"}
+							class:list={[
+								"group flex min-h-11 max-w-[45ch] flex-col no-underline",
+								adjacent === previous ? "items-start" : "ml-auto items-end text-right",
+							]}
+						>
+							<span class="text-xs font-bold uppercase tracking-[0.08em] text-ev-muted">
+								{adjacent === previous ? "Previous event" : "Next event"}
+							</span>
+							<span class="mt-1 font-semibold text-ev-accent-strong group-hover:underline">
+								{adjacent === previous ? `← ${adjacent.title}` : `${adjacent.title} →`}
+							</span>
+						</a>
+					),
+			)}
+		</div>
+	</nav>
+</Site>
+
+<script>
+	const status = document.querySelector<HTMLElement>("[data-end]")!;
+	status.textContent = Date.now() < Number(status.dataset.end) ? "Upcoming" : "Past event";
+	const quarter = new URLSearchParams(location.search).get("q");
+	if (quarter)
+		document.querySelector<HTMLAnchorElement>("#all-events")!.search = new URLSearchParams({
+			q: quarter,
+		}).toString();
+</script>
