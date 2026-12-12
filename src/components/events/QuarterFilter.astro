@@ -1,0 +1,130 @@
+---
+import Plus from "@lucide/astro/icons/plus";
+import Minus from "@lucide/astro/icons/minus";
+import { quarterToParam } from "./format";
+
+interface Props {
+	quarters: string[];
+	past: string[];
+}
+
+const { quarters, past } = Astro.props;
+const collapsedCount = 3;
+const extra = past.length - collapsedCount;
+const chip =
+	"site-control inline-flex min-h-11 items-center gap-1.5 rounded-pill border border-ev-border-dark bg-transparent px-[18px] text-[15px] font-semibold text-[#e6e6e6] transition-colors hover:border-[#888] focus-visible:outline-3 focus-visible:outline-offset-3 focus-visible:outline-ev-accent";
+---
+
+<fieldset class="flex flex-wrap gap-2.5" data-limit={collapsedCount}>
+	<legend class="sr-only">Filter by quarter</legend>
+	{["All", ...quarters].map((quarter) => {
+		const pressed = quarter === (past[0] ?? "All");
+		return (
+			<ui-toggle
+				value={quarterToParam(quarter)}
+				pressed={pressed}
+				hidden={quarter !== "All" && !past.slice(0, collapsedCount).includes(quarter)}
+			>
+				<button
+					type="button"
+					aria-pressed={pressed}
+					class={`${chip} aria-pressed:border-ev-accent aria-pressed:bg-ev-accent aria-pressed:text-ev-bg-dark`}
+				>
+					{quarter}
+				</button>
+			</ui-toggle>
+		);
+	})}
+	<ui-button hidden={extra <= 0}>
+		<button type="button" aria-expanded="false" class={`${chip} border-dashed`}>
+			<span class="contents">
+				<Plus class="size-4" aria-hidden="true" />
+				<span>
+					<span data-count>{extra}</span> more<span class="sr-only"> quarters</span>
+				</span>
+			</span>
+			<span class="contents" hidden>
+				<Minus class="size-4" aria-hidden="true" /> Fewer
+			</span>
+		</button>
+	</ui-button>
+</fieldset>
+
+<style>
+	@media (scripting: none) {
+		fieldset {
+			display: none;
+		}
+	}
+</style>
+
+<script>
+	import "@ui-sdk/web/toggle";
+	import "@ui-sdk/web/button";
+
+	const past = document.getElementById("past")!;
+	const upcoming = document.getElementById("upcoming")!;
+	const rows = Array.from(document.querySelectorAll<HTMLElement>("li[data-end]"));
+	const now = Date.now();
+	const pastEvents = rows.filter((row) => Number(row.dataset.end) <= now);
+	const upcomingEvents = rows.filter((row) => Number(row.dataset.end) > now);
+	const byStart = (a: HTMLElement, b: HTMLElement) =>
+		Number(a.dataset.start) - Number(b.dataset.start);
+
+	// A static build can outlive the events it lists as upcoming.
+	if (upcoming.childElementCount !== upcomingEvents.length) {
+		upcoming.replaceChildren(...upcomingEvents.sort(byStart));
+		past.replaceChildren(...pastEvents.sort((a, b) => byStart(b, a)));
+		for (const row of upcomingEvents) row.hidden = false;
+		upcoming.parentElement!.hidden = upcomingEvents.length === 0;
+		document.getElementById("no-upcoming")!.hidden = upcomingEvents.length > 0;
+		past.nextElementSibling!.toggleAttribute("hidden", pastEvents.length > 0);
+	}
+
+	const quarters = [...new Set(pastEvents.map((row) => row.dataset.quarter!))];
+	const field = document.querySelector("fieldset")!;
+	const limit = Number(field.dataset.limit);
+	const toggles = field.querySelectorAll("ui-toggle");
+	const more = field.querySelector("ui-button")!;
+	const expand = more.querySelector("button")!;
+
+	function filter() {
+		const q = new URLSearchParams(location.search).get("q");
+		const selected = q && (q === "all" || quarters.includes(q)) ? q : (quarters[0] ?? "all");
+		const expanded = expand.ariaExpanded === "true";
+		let count = 0;
+		for (const toggle of toggles) {
+			const quarter = toggle.getAttribute("value")!;
+			const index = quarters.indexOf(quarter);
+			toggle.pressed = quarter === selected;
+			toggle.hidden =
+				quarter !== "all" && (index < 0 || (!expanded && index >= limit && quarter !== selected));
+			if (toggle.hidden && index >= 0) count++;
+		}
+		more.hidden = !expanded && !count;
+		more.querySelector("[data-count]")!.textContent = String(count);
+		expand.firstElementChild!.toggleAttribute("hidden", expanded);
+		expand.lastElementChild!.toggleAttribute("hidden", !expanded);
+		for (const row of pastEvents)
+			row.hidden = selected !== "all" && row.dataset.quarter !== selected;
+		const search = q ? "?" + new URLSearchParams({ q }) : "";
+		for (const link of document.querySelectorAll<HTMLAnchorElement>("[data-event-card]"))
+			if (link.search !== search) link.search = search;
+	}
+
+	for (const toggle of toggles) {
+		toggle.addEventListener("pressedchange", (event) => {
+			if (!event.detail.value) return event.preventDefault();
+			const url = new URL(location.href);
+			url.searchParams.set("q", toggle.getAttribute("value")!);
+			history.replaceState(null, "", url);
+			filter();
+		});
+	}
+	more.addEventListener("action", () => {
+		expand.ariaExpanded = String(expand.ariaExpanded !== "true");
+		filter();
+	});
+	filter();
+	window.addEventListener("popstate", filter);
+</script>

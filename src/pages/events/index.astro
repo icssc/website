@@ -1,0 +1,90 @@
+---
+import Site from "@/layouts/Site.astro";
+import ContactLinks from "@/components/ContactLinks.astro";
+import Heading from "@/components/Heading.astro";
+import EventRow from "@/components/events/EventRow.astro";
+import QuarterFilter from "@/components/events/QuarterFilter.astro";
+import QuickView from "@/components/events/QuickView.astro";
+import { eventEndMs } from "@/components/events/format";
+import { EVENTS_DATA } from "@/data/events";
+
+const now = Date.now();
+const events = [...EVENTS_DATA].sort((a, b) => Date.parse(b.start) - Date.parse(a.start));
+const past = events.filter((event) => eventEndMs(event) <= now);
+const upcoming = events.filter((event) => eventEndMs(event) > now).reverse();
+const quarters = [...new Set(events.map((event) => event.quarter))];
+const pastQuarters = [...new Set(past.map((event) => event.quarter))];
+const eyebrow = "text-sm font-semibold uppercase tracking-[0.08em] text-ev-accent-strong";
+---
+
+<Site
+	title="Events"
+	description="Upcoming and past ICS Student Council events: socials, workshops, panels, and more."
+>
+	<section class="border-b border-ev-placeholder-light bg-ev-bg-light pb-12 pt-10">
+		<div class="ev-container">
+			<div id="no-upcoming" hidden={upcoming.length > 0}>
+				<p class={eyebrow}>Upcoming</p>
+				<h1 class="mt-2 text-[36px] font-bold leading-tight text-ev-text">
+					No upcoming events right now
+				</h1>
+				<p class="mt-3 text-[17px] text-ev-muted">
+					<a href="#social-media" class="font-semibold text-ev-accent-strong hover:opacity-80">
+						Follow our socials
+					</a>{" "}
+					to hear about the next one first.
+				</p>
+			</div>
+			<div hidden={!upcoming.length}>
+				<h1 class={eyebrow}>Upcoming</h1>
+				<ul id="upcoming" class="mt-5 flex flex-col gap-10">
+					{upcoming.map((event, i) => (
+						<EventRow event={event} upcoming priority={i === 0} />
+					))}
+				</ul>
+			</div>
+		</div>
+	</section>
+
+	<section
+		aria-labelledby="past-events-heading"
+		class="bg-ev-bg-dark pb-20 pt-14 text-ev-text-on-dark"
+	>
+		<div class="ev-container">
+			<div class="mb-8 flex flex-wrap items-end justify-between gap-x-8 gap-y-5">
+				<h2
+					id="past-events-heading"
+					tabindex="-1"
+					class="text-[36px] font-bold leading-none sm:text-[44px]"
+				>
+					Past events
+				</h2>
+				<QuarterFilter quarters={quarters} past={pastQuarters} />
+			</div>
+			<ul id="past" class="grid gap-7 [grid-template-columns:repeat(auto-fill,minmax(260px,1fr))]">
+				{past.map((event, i) => (
+					<EventRow
+						event={event}
+						priority={!upcoming.length && i === 0}
+						hidden={event.quarter !== pastQuarters[0]}
+					/>
+				))}
+			</ul>
+			<p class="py-16 text-center text-ev-muted-on-dark" hidden={past.length > 0}>
+				No events this quarter.
+			</p>
+		</div>
+	</section>
+
+	<QuickView />
+
+	<section id="social-media" class="page-width space-y-16 pt-24">
+		<Heading title="Stay Connected">
+			ICSSC host events every week with topics spanning academics, professional development, and
+			social community. All of our events are posted on social media.
+		</Heading>
+		<div class="flex flex-wrap justify-center gap-x-12 gap-y-3 sm:gap-x-8">
+			<ContactLinks />
+		</div>
+	</section>
+</Site>

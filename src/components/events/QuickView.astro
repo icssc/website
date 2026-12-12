@@ -1,0 +1,161 @@
+---
+import X from "@lucide/astro/icons/x";
+import ExternalLink from "@lucide/astro/icons/external-link";
+import { EVENTS_DATA } from "@/data/events";
+import { hasRecap } from "./format";
+import Picture from "../Picture.astro";
+---
+
+<ui-dialog id="quick-view">
+	<ui-dialog-backdrop
+		hidden
+		class="fixed inset-0 bg-black/[.72] transition-opacity duration-[160ms] starting:opacity-0 data-ending-style:opacity-0"
+	></ui-dialog-backdrop>
+	<ui-dialog-viewport hidden class="grid place-items-center overflow-y-auto p-3 sm:p-6">
+		<ui-dialog-content
+			hidden
+			initial-focus="#close-preview"
+			class="relative m-0 block w-full max-w-[920px] overflow-hidden rounded-2xl border-0 bg-ev-bg-light p-0 text-base text-ev-text shadow-2xl transition duration-[160ms] ease-out motion-safe:starting:scale-[.96] motion-safe:data-ending-style:scale-[.96] starting:opacity-0 data-ending-style:opacity-0"
+		>
+			<div class="flex max-h-[calc(100dvh-1.5rem)] flex-wrap overflow-y-auto overscroll-contain sm:max-h-[90dvh]">
+				<div
+					data-poster
+					class="relative max-h-[50vh] min-h-[min(320px,50vh)] flex-[1_1_280px] overflow-hidden bg-ev-surface-dark-2 sm:max-h-none"
+				></div>
+				<div class="flex flex-[1_1_360px] flex-col p-6 sm:p-8">
+					<p data-when class="pr-12 text-sm font-semibold text-ev-accent-strong"></p>
+					<ui-dialog-title class="mt-2 block pr-12 text-inherit text-[30px] font-bold leading-tight"></ui-dialog-title>
+					<p data-location class="mt-1 text-[15px] text-ev-muted"></p>
+					<ui-dialog-description class="mt-4 block text-inherit wrap-anywhere whitespace-pre-line text-base leading-[1.6]"></ui-dialog-description>
+					<div data-album class="contents"></div>
+				</div>
+			</div>
+			<ui-dialog-close>
+				<button
+					id="close-preview"
+					type="button"
+					aria-label="Close"
+					class="site-control absolute right-3 top-3 z-10 flex size-11 items-center justify-center rounded-full bg-white/90 text-ev-text shadow-md transition-colors hover:bg-white focus-visible:outline-3 focus-visible:outline-offset-2 focus-visible:outline-ev-accent-strong"
+				>
+					<X class="size-5" aria-hidden="true" />
+				</button>
+			</ui-dialog-close>
+		</ui-dialog-content>
+	</ui-dialog-viewport>
+</ui-dialog>
+
+{EVENTS_DATA.filter(hasRecap).map(({ slug, albumUrl, photos }) => (
+	<template id={`album-${slug}`}>
+		<div class="mt-6">
+			<p class="text-xs font-bold uppercase tracking-[0.08em] text-ev-muted">From the album</p>
+			<ul class="mt-2 grid grid-cols-4 gap-2">
+				{photos?.slice(0, 3).map((photo) => (
+					<li>
+						<Picture
+							{...photo}
+							sizes="min(160px, 25vw - 24px)"
+							widths={[120, 240, 360, 480]}
+							class="aspect-square w-full rounded-lg bg-ev-placeholder-light object-cover"
+						/>
+					</li>
+				))}
+				<li>
+					<a
+						href={albumUrl ?? `/events/${slug}#gallery`}
+						target={albumUrl && "_blank"}
+						rel={albumUrl && "noopener noreferrer"}
+						class="flex aspect-square items-center justify-center rounded-lg bg-ev-text text-sm font-semibold text-ev-bg-light no-underline transition-colors hover:bg-black focus-visible:outline-3 focus-visible:outline-offset-2 focus-visible:outline-ev-accent-strong"
+					>
+						+ more
+						<span class="sr-only">{albumUrl ? " photos (opens Google Photos)" : " photos"}</span>
+					</a>
+				</li>
+			</ul>
+		</div>
+		<div class="mt-auto flex flex-wrap gap-3 pt-6">
+			<a
+				href={`/events/${slug}`}
+				class="event-action bg-ev-text text-ev-bg-light hover:bg-black focus-visible:outline-ev-accent-strong"
+			>
+				Full recap
+			</a>
+			{albumUrl && (
+				<a
+					href={albumUrl}
+					target="_blank"
+					rel="noopener noreferrer"
+					class="event-action border border-ev-text text-ev-text hover:bg-black/5 focus-visible:outline-ev-accent-strong"
+				>
+					<ExternalLink class="size-4" aria-hidden="true" /> Open Google Photos album
+				</a>
+			)}
+		</div>
+	</template>
+))}
+
+<script>
+	import "@ui-sdk/web/dialog";
+	import type { UiDialogElement } from "@ui-sdk/web/dialog";
+
+	const dialog = document.querySelector<UiDialogElement<string>>("#quick-view")!;
+	const content = dialog.querySelector("ui-dialog-content")!;
+
+	function show(card: HTMLAnchorElement) {
+		const row = card.closest("li")!;
+		const slug = card.dataset.eventCard!;
+		const poster = card.querySelector("span")!.firstElementChild!.cloneNode(true) as HTMLElement;
+		for (const image of poster.querySelectorAll("img, source")) {
+			image.setAttribute(
+				"sizes",
+				"(min-width: 688px) min(420px, 50vw - 64px), (min-width: 640px) calc(100vw - 48px), calc(100vw - 24px)",
+			);
+		}
+		content.querySelector("[data-poster]")!.replaceChildren(poster);
+		content.querySelector("[data-when]")!.textContent = row.querySelector("time")!.textContent;
+		content.querySelector("ui-dialog-title")!.textContent = row.querySelector("h2")!.textContent;
+		content.querySelector("[data-location]")!.textContent =
+			row.querySelector("[data-location]")!.textContent;
+		content.querySelector("ui-dialog-description")!.textContent =
+			row.querySelector("p")!.textContent;
+		const album = content.querySelector("[data-album]")!;
+		const template = document.querySelector<HTMLTemplateElement>(`#album-${CSS.escape(slug)}`);
+		album.replaceChildren();
+		if (template) {
+			album.append(template.content.cloneNode(true));
+			for (const link of album.querySelectorAll<HTMLAnchorElement>('a[href^="/events/"]'))
+				link.search = card.search;
+		}
+		content.setAttribute("final-focus", row.hidden ? "#past-events-heading" : `#${card.id}`);
+		content.firstElementChild!.scrollTop = 0;
+	}
+
+	for (const trigger of document.querySelector("main")!.querySelectorAll("ui-dialog-trigger")) {
+		trigger.addEventListener("click", (event) => {
+			if (!event.metaKey && !event.ctrlKey && !event.shiftKey && !event.altKey)
+				event.preventDefault();
+		});
+	}
+	dialog.addEventListener("openchange", ({ detail }) => {
+		const url = new URL(location.href);
+		if (detail.value) {
+			const slug = dialog.api.getPayload()!;
+			url.searchParams.set("event", slug);
+			history.pushState({ preview: true }, "", url);
+			show(document.getElementById(`event-${slug}`) as HTMLAnchorElement);
+		} else if (history.state?.preview) {
+			history.back();
+		} else {
+			url.searchParams.delete("event");
+			history.replaceState(null, "", url);
+		}
+	});
+
+	function syncPreview() {
+		const slug = new URLSearchParams(location.search).get("event");
+		const card = document.getElementById(`event-${slug}`);
+		if (card instanceof HTMLAnchorElement) show(card);
+		dialog.open = Boolean(card);
+	}
+	syncPreview();
+	window.addEventListener("popstate", syncPreview);
+</script>
