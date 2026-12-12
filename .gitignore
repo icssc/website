@@ -9,9 +9,14 @@
 # testing
 /coverage
 
-# next.js
-/.next/
+# Astro
+/.astro/
+/.wrangler/
+/.pnpm-store/
 /out/
+
+# Build artifacts from earlier branches
+/.next/
 /public/_images/
 /src/components/shared/images.generated.js
 
