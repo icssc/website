@@ -1,6 +1,7 @@
 ---
 import { getImage } from "astro:assets";
 import type { HTMLAttributes } from "astro/types";
+import sharp from "sharp";
 
 interface Props extends HTMLAttributes<"img"> {
 	src: string;
@@ -25,19 +26,38 @@ const {
 
 // Import the sources explicitly so their original public URLs also keep working.
 const images = import.meta.glob<ImageMetadata>(
-	"/public/assets/**/*.{jpg,jpeg,png,webp,avif,tif,tiff,JPG,JPEG,PNG}",
-	{ import: "default" },
+	"/public/assets/**/*.{jpg,jpeg,png,webp,avif,tif,tiff,JPG,JPEG,PNG,WEBP,AVIF,TIF,TIFF}",
+	{ import: "default", eager: true },
 );
-const image = await images[`/public${src}`]?.();
+const source = images[`/public${src}`];
+// Preserve animated sources and use a lossless fallback when the image has transparency.
+const metadata =
+	source && !/\.jpe?g$/i.test(src) ? await sharp(`public${src}`).metadata() : undefined;
+const image = (metadata?.pages ?? 1) > 1 ? undefined : source;
+const fallback = metadata?.hasAlpha ? "png" : "jpg";
 
 async function variants(image: ImageMetadata, widths: number[], portrait = false) {
-	const width = Math.min(image.width, widths.at(-1)!);
-	const fallback = image.format === "png" || image.format === "webp" ? "png" : "jpg";
-	const options = { src: image, width, height: portrait ? Math.round((width * 4) / 3) : undefined };
+	const limit = portrait ? Math.min(image.width, Math.floor(image.height * 0.75)) : image.width;
+	const max = Math.min(limit, widths.at(-1)!);
+	const candidates = [...widths.filter((width) => width < max), max];
+	const fallbackWidth = Math.min(max, hero ? 1920 : 960);
+	const generate = (format: "avif" | "webp" | "jpg" | "png", widths: number[]) => {
+		const width = widths.at(-1)!;
+		return getImage({
+			src: image,
+			format,
+			width,
+			widths,
+			height: portrait ? Math.round((width * 4) / 3) : undefined,
+		});
+	};
 	const [avif, webp, original] = await Promise.all([
-		getImage({ ...options, widths, format: "avif" }),
-		getImage({ ...options, widths, format: "webp" }),
-		getImage({ ...options, widths: [widths[0], width], format: fallback }),
+		generate("avif", candidates),
+		generate("webp", candidates),
+		generate(
+			fallback,
+			candidates[0] < fallbackWidth ? [candidates[0], fallbackWidth] : [fallbackWidth],
+		),
 	]);
 	return { avif, webp, original, type: fallback === "jpg" ? "image/jpeg" : "image/png" };
 }
