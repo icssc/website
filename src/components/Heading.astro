@@ -1,0 +1,27 @@
+---
+interface Props {
+	title: string;
+	as?: "h1" | "h2";
+	dark?: boolean;
+}
+
+const { title, as: Tag = "h2", dark } = Astro.props;
+---
+
+<div class="space-y-2">
+	<Tag
+		class:list={[
+			"text-4xl font-semibold leading-none",
+			Tag === "h1" ? "sm:text-5xl lg:text-6xl" : "lg:text-5xl",
+		]}
+	>
+		{title}
+	</Tag>
+	{Astro.slots.has("default") && (
+		<p
+			class:list={["text-pretty text-lg lg:text-xl", dark ? "text-ic-muted-dark" : "text-ic-muted"]}
+		>
+			<slot />
+		</p>
+	)}
+</div>

@@ -1,0 +1,14 @@
+---
+import type { SimpleIcon } from "simple-icons";
+import type { HTMLAttributes } from "astro/types";
+
+interface Props extends HTMLAttributes<"svg"> {
+	icon: SimpleIcon;
+}
+
+const { icon, ...attributes } = Astro.props;
+---
+
+<svg aria-hidden="true" viewBox="0 0 24 24" fill="currentColor" {...attributes}>
+	<path d={icon.path} />
+</svg>

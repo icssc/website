@@ -1,0 +1,124 @@
+@import "@ui-sdk/core/layer.css";
+@import "tailwindcss" source("../");
+@import "@ui-sdk/core/web.css" layer(components);
+@import "@fontsource-variable/inter/wght.css";
+
+@plugin "@tailwindcss/typography";
+
+@theme {
+	--font-sans: "Inter Variable", sans-serif;
+	--color-ic-pink: #fe87a6;
+	--color-ic-pink-strong: #a4325b;
+	--color-ic-pink-hover: rgb(254 135 166 / 0.9);
+	--color-ic-black: #262626;
+	--color-ic-white: #fafafa;
+	--color-ic-muted: #737373;
+	--color-ic-muted-dark: #d4d4d4;
+	--color-ev-bg-dark: #1f1f1f;
+	--color-ev-surface-dark: #2b2b2b;
+	--color-ev-surface-dark-2: #3a3a3a;
+	--color-ev-border-dark: #555;
+	--color-ev-text-on-dark: #f4f4f4;
+	--color-ev-muted-on-dark: #bdbdbd;
+	--color-ev-bg-light: #fafafa;
+	--color-ev-text: #222;
+	--color-ev-muted: #555;
+	--color-ev-accent: #f29bbb;
+	--color-ev-accent-strong: #b8436e;
+	--color-ev-placeholder-light: #e6e6e6;
+	--color-gray-700: #374151;
+	--color-neutral-100: #f5f5f5;
+	--color-neutral-200: #e5e5e5;
+	--color-neutral-800: #262626;
+	--color-red-400: #f87171;
+	--color-red-500: #ef4444;
+	--radius-card: 14px;
+	--radius-pill: 999px;
+	--radius-sm: 0.25rem;
+	--radius-md: 0.375rem;
+	--spacing-screen-3xl: 1728px;
+}
+
+:root {
+	scroll-padding-top: 6rem;
+	color-scheme: light;
+}
+
+p {
+	line-height: 1.6;
+}
+
+@layer base {
+	* {
+		@apply min-w-0 border-ev-placeholder-light;
+	}
+
+	body {
+		@apply bg-ic-white font-sans text-ic-black;
+	}
+
+	img {
+		@apply pointer-events-none;
+	}
+}
+
+@layer components {
+	a {
+		@apply text-inherit underline decoration-current underline-offset-2;
+	}
+
+	a:focus-visible {
+		outline: revert;
+		outline-offset: revert;
+	}
+
+	.site-control {
+		display: inline-block;
+		align-items: normal;
+		justify-content: normal;
+		gap: normal;
+		height: auto;
+		padding: 0;
+		border: 0 solid;
+		background: transparent;
+		color: inherit;
+		font: inherit;
+		white-space: normal;
+	}
+
+	.action-link {
+		@apply inline-flex items-center justify-center gap-2 rounded-md bg-ic-pink font-medium text-ic-black no-underline transition-colors hover:bg-ic-pink-hover focus-visible:outline-2 focus-visible:outline-offset-2;
+	}
+
+	.legal-document {
+		@apply prose mx-auto max-w-4xl p-6;
+		overflow-wrap: anywhere;
+		--tw-prose-body: #374151;
+		--tw-prose-headings: #111827;
+		--tw-prose-links: #111827;
+		--tw-prose-bold: #111827;
+		--tw-prose-counters: #6b7280;
+		--tw-prose-bullets: #d1d5db;
+	}
+
+	.legal-document h2 {
+		line-height: 2rem;
+	}
+
+	.legal-document > * + * {
+		margin-block: 1rem 0;
+	}
+}
+
+@utility page-width {
+	@apply mx-auto max-w-screen-3xl px-[clamp(1.25rem,5vw,2rem)] lg:px-16;
+}
+
+@media (prefers-reduced-motion: reduce) {
+	[data-slot="dialog-content"],
+	[data-slot="dialog-backdrop"],
+	[data-slot="accordion-panel"],
+	[data-slot="accordion-trigger"] svg {
+		transition-duration: 0s !important;
+	}
+}

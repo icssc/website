@@ -1,0 +1,24 @@
+---
+import BrandIcon from "./BrandIcon.astro";
+import { CONTACT_DATA } from "@/data/contact";
+
+interface Props {
+	compact?: boolean;
+}
+const { compact } = Astro.props;
+---
+
+{CONTACT_DATA.map(({ label, href, icon }) => (
+	<a
+		href={href}
+		target="_blank"
+		rel="noopener noreferrer"
+		aria-label={label}
+		class:list={[
+			"inline-flex items-center justify-center",
+			compact ? "size-11" : "size-12 transition duration-300 hover:text-ic-pink-strong",
+		]}
+	>
+		<BrandIcon icon={icon} class={compact ? "size-5" : "size-12"} />
+	</a>
+))}

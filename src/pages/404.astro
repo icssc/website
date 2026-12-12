@@ -1,0 +1,38 @@
+---
+import Site from "@/layouts/Site.astro";
+import Picture from "@/components/Picture.astro";
+---
+
+<Site title="Page Not Found">
+	<div class="page-width mt-32 flex h-full flex-col items-center justify-center space-y-8 py-8">
+		<div
+			id="mascot"
+			class="motion-safe:transition-transform motion-safe:delay-75 motion-safe:duration-300"
+		>
+			<Picture
+				sizes="min(300px, 100vw - 40px)"
+				src="/assets/anteater-laptop.png"
+				alt="UCI Anteater mascot with laptop"
+				width={300}
+				height={300}
+				widths={[240, 320, 480, 640, 960]}
+			/>
+		</div>
+		<div class="flex flex-col items-center">
+			<h1 class="text-balance text-center text-5xl font-semibold tracking-tight">Page Not Found</h1>
+			<a
+				href="/"
+				class="inline-flex h-10 items-center justify-center px-4 py-2 text-sm font-medium text-neutral-950 no-underline underline-offset-4 hover:underline"
+			>
+				Return Home
+			</a>
+		</div>
+	</div>
+</Site>
+
+<script>
+	const mascot = document.getElementById("mascot")!;
+	window.addEventListener("mousemove", ({ clientX }) => {
+		mascot.classList.toggle("motion-safe:-scale-x-100", clientX < window.innerWidth / 2);
+	});
+</script>

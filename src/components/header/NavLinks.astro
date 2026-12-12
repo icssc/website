@@ -1,0 +1,60 @@
+---
+interface Props {
+	path: string;
+	mobile?: boolean;
+}
+const { path, mobile } = Astro.props;
+const links = [
+	{ href: "/about", name: "About" },
+	{ href: "/bits-and-bytes", name: "Bits & Bytes", notice: "Join Bits & Bytes!" },
+	{ href: "/board", name: "Board" },
+	{ href: "/events", name: "Events" },
+	{ href: "/projects", name: "Projects" },
+	{ href: "https://icssc.link/newsletter", name: "Newsletter", external: true },
+	{ href: "/contact", name: "Contact" },
+];
+---
+
+{links.map(({ href, name, external, notice }) => (
+	<a
+		href={href}
+		aria-current={path === href ? "page" : undefined}
+		target={external ? "_blank" : undefined}
+		rel={external ? "noopener noreferrer" : undefined}
+		class:list={[
+			"relative flex items-center no-underline hover:text-(--nav-accent) aria-[current=page]:font-semibold aria-[current=page]:text-(--nav-accent) aria-[current=page]:underline",
+			mobile ? "min-h-11 flex-col justify-center text-ic-white" : "group",
+		]}
+	>
+		<span class:list={[mobile && "relative", mobile ? "text-center text-2xl" : "text-lg"]}>
+			{name}
+			{notice && (
+				<span
+					data-notice
+					hidden
+					class:list={[
+						"absolute -top-0.5 flex",
+						mobile ? "-right-3 size-2.5" : "-right-2.5 size-2",
+					]}
+				>
+					<span class="motion-safe:animate-ping [animation-iteration-count:3] absolute inline-flex h-full w-full rounded-full bg-red-400 opacity-75"></span>
+					<span class="relative inline-flex size-full rounded-full bg-red-500"></span>
+				</span>
+			)}
+		</span>
+		{notice && (
+			<span
+				data-notice
+				hidden
+				class:list={[
+					"text-xs font-medium",
+					mobile
+						? "mt-1 text-red-400"
+						: "pointer-events-none absolute left-1/2 top-full mt-2 -translate-x-1/2 whitespace-nowrap rounded-md bg-ic-black px-3 py-1.5 text-white opacity-0 transition-opacity group-hover:opacity-100 group-focus-visible:opacity-100",
+				]}
+			>
+				{notice}
+			</span>
+		)}
+	</a>
+))}
