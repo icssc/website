@@ -139,17 +139,18 @@ async function pruneImages(images) {
 	}
 }
 
+let watcher;
+
 export async function prepareImages(dev) {
+	if (dev && watcher) return;
 	await fs.mkdir(output, { recursive: true });
 	const images = await buildImages();
 	// Keep old URLs available to open tabs during development.
 	if (!dev) return pruneImages(images);
 
-	// Next also loads the config in forked workers. Only the CLI needs a watcher.
-	if (process.send) return;
 	let pending = Promise.resolve();
 	let timer;
-	watch(assets, { recursive: true, persistent: false }, () => {
+	watcher = watch(assets, { recursive: true, persistent: false }, () => {
 		clearTimeout(timer);
 		timer = setTimeout(() => {
 			pending = pending.then(buildImages).catch((error) => {
