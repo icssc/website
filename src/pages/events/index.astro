@@ -38,7 +38,7 @@ const eyebrow = "text-sm font-semibold uppercase tracking-[0.08em] text-ev-accen
 					to hear about the next one first.
 				</p>
 			</div>
-			<div hidden={!upcoming.length}>
+			<div id="has-upcoming" hidden={!upcoming.length}>
 				<h2 class={eyebrow}>Upcoming</h2>
 				<ul
 					id="upcoming"
@@ -76,7 +76,7 @@ const eyebrow = "text-sm font-semibold uppercase tracking-[0.08em] text-ev-accen
 					/>
 				))}
 			</ul>
-			<p class="py-16 text-center text-ev-muted-on-dark" hidden={past.length > 0}>
+			<p id="no-past" class="py-16 text-center text-ev-muted-on-dark" hidden={past.length > 0}>
 				No events this quarter.
 			</p>
 		</div>
@@ -94,3 +94,133 @@ const eyebrow = "text-sm font-semibold uppercase tracking-[0.08em] text-ev-accen
 		</div>
 	</section>
 </Site>
+
+<script>
+	import "@ui-sdk/web/toggle";
+	import "@ui-sdk/web/button";
+	import "@ui-sdk/web/dialog";
+	import type { UiDialogElement } from "@ui-sdk/web/dialog";
+
+	const past = document.getElementById("past")!;
+	const upcoming = document.getElementById("upcoming")!;
+	// An event can end between static builds. Keep the original order for equal starts.
+	const now = Date.now();
+	for (const row of upcoming.querySelectorAll("li")) {
+		if (now < Number(row.dataset.end)) continue;
+		const next = Array.from(past.querySelectorAll("li")).find(
+			(item) => Number(item.dataset.start) < Number(row.dataset.start),
+		);
+		past.insertBefore(row, next ?? null);
+	}
+	document.getElementById("has-upcoming")!.hidden = !upcoming.childElementCount;
+	document.getElementById("no-upcoming")!.hidden = Boolean(upcoming.childElementCount);
+	const pastEvents = Array.from(past.querySelectorAll("li"));
+	document.getElementById("no-past")!.hidden = pastEvents.length > 0;
+
+	const quarters = [...new Set(pastEvents.map((row) => row.dataset.quarter!))];
+	const field = document.getElementById("quarter-filter")!;
+	const limit = Number(field.dataset.limit);
+	const toggles = field.querySelectorAll("ui-toggle");
+	const more = field.querySelector("ui-button")!;
+	const expand = more.querySelector("button")!;
+
+	function filter(q = new URLSearchParams(location.search).get("q")) {
+		const selected = q && (q === "all" || quarters.includes(q)) ? q : (quarters[0] ?? "all");
+		const expanded = expand.ariaExpanded === "true";
+		let count = 0;
+		for (const toggle of toggles) {
+			const quarter = toggle.getAttribute("value")!;
+			const index = quarters.indexOf(quarter);
+			toggle.pressed = quarter === selected;
+			toggle.hidden =
+				quarter !== "all" && (index < 0 || (!expanded && index >= limit && quarter !== selected));
+			if (toggle.hidden && index >= 0) count++;
+		}
+		more.hidden = !expanded && !count;
+		more.querySelector("[data-count]")!.textContent = String(count);
+		for (const row of pastEvents)
+			row.hidden = selected !== "all" && row.dataset.quarter !== selected;
+		const search = q ? `?${new URLSearchParams({ q })}` : "";
+		for (const link of document.querySelectorAll<HTMLAnchorElement>("[data-event-card]"))
+			if (link.search !== search) link.search = search;
+	}
+
+	for (const toggle of toggles) {
+		toggle.addEventListener("pressedchange", (event) => {
+			if (!event.detail.value) return event.preventDefault();
+			const url = new URL(location.href);
+			url.searchParams.set("q", toggle.getAttribute("value")!);
+			history.replaceState(null, "", url);
+			filter();
+		});
+	}
+	more.addEventListener("action", () => {
+		expand.ariaExpanded = String(expand.ariaExpanded !== "true");
+		filter();
+	});
+
+	const dialog = document.querySelector<UiDialogElement<string>>("#quick-view")!;
+	const content = dialog.querySelector("ui-dialog-content")!;
+
+	function showPreview(card: HTMLAnchorElement) {
+		const row = card.closest("li")!;
+		const slug = card.dataset.eventCard!;
+		const poster = card.querySelector("[data-card-poster]")!.cloneNode(true) as HTMLElement;
+		for (const image of poster.querySelectorAll("img, source")) {
+			image.setAttribute(
+				"sizes",
+				"(min-width: 688px) min(420px, 50vw - 64px), (min-width: 640px) calc(100vw - 48px), calc(100vw - 24px)",
+			);
+		}
+		content.querySelector("[data-poster]")!.replaceChildren(poster);
+		content.querySelector("[data-when]")!.textContent = row.dataset.when!;
+		content.querySelector("ui-dialog-title")!.textContent =
+			card.querySelector("[data-title]")!.textContent;
+		content.querySelector("[data-location]")!.textContent =
+			card.querySelector("[data-location]")!.textContent;
+		content.querySelector("ui-dialog-description")!.textContent = row.dataset.description!;
+		const album = content.querySelector("[data-album]")!;
+		const template = document.querySelector<HTMLTemplateElement>(`#album-${CSS.escape(slug)}`);
+		album.replaceChildren();
+		if (template) {
+			album.append(template.content.cloneNode(true));
+			for (const link of album.querySelectorAll<HTMLAnchorElement>('a[href^="/events/"]'))
+				link.search = card.search;
+		}
+		content.setAttribute("final-focus", row.hidden ? "#past-events-heading" : `#${card.id}`);
+		content.querySelector("[data-scroll]")!.scrollTop = 0;
+	}
+
+	for (const trigger of document.querySelector("main")!.querySelectorAll("ui-dialog-trigger")) {
+		trigger.addEventListener("click", (event) => {
+			if (!event.metaKey && !event.ctrlKey && !event.shiftKey && !event.altKey)
+				event.preventDefault();
+		});
+	}
+	dialog.addEventListener("openchange", ({ detail }) => {
+		const url = new URL(location.href);
+		if (detail.value) {
+			const slug = dialog.api.getPayload()!;
+			url.searchParams.set("event", slug);
+			history.pushState({ preview: true }, "", url);
+			showPreview(document.getElementById(`event-${slug}`) as HTMLAnchorElement);
+		} else if (history.state?.preview) {
+			history.back();
+		} else {
+			url.searchParams.delete("event");
+			history.replaceState(null, "", url);
+		}
+	});
+
+	// Set card visibility and return links before opening a deep-linked preview.
+	function syncArchive() {
+		const params = new URLSearchParams(location.search);
+		filter(params.get("q"));
+		const slug = params.get("event");
+		const card = slug && document.getElementById(`event-${slug}`);
+		if (card instanceof HTMLAnchorElement) showPreview(card);
+		dialog.open = Boolean(card);
+	}
+	syncArchive();
+	window.addEventListener("popstate", syncArchive);
+</script>
