@@ -39,8 +39,10 @@ const sizes = upcoming
 				data-event-card={event.slug}
 				class="site-control flex h-full w-full flex-col overflow-hidden rounded-card bg-ev-surface-dark text-left text-ev-text-on-dark no-underline motion-safe:transition motion-safe:duration-[180ms] ease-out motion-safe:hover:-translate-y-1 hover:shadow-[0_14px_30px_rgba(0,0,0,.45)] focus-visible:outline-3 focus-visible:outline-offset-3 focus-visible:outline-ev-accent"
 			>
-				<span data-art class="relative block aspect-[4/5] w-full bg-ev-surface-dark-2">
-					<Poster event={event} priority={priority} sizes={sizes} />
+				<span class="relative block aspect-[4/5] w-full bg-ev-surface-dark-2">
+					<span data-card-poster class="contents">
+						<Poster event={event} priority={priority} sizes={sizes} />
+					</span>
 					<span class="absolute left-3 top-3 flex min-w-[48px] flex-col items-center rounded-pill bg-ev-bg-light px-3 py-2 text-[13px] font-bold uppercase leading-tight text-ev-text shadow-xs">
 						<span>{badge.month}</span>
 						<span>{badge.day}</span>

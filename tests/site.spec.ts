@@ -100,6 +100,12 @@ test("recap deep links carry the selected quarter back to the archive", async ({
 	const dialog = page.getByRole("dialog");
 	await expect(dialog).toHaveAccessibleName("Internship Panel");
 	await expect(dialog.getByRole("img")).toHaveCount(4);
+	await dialog
+		.getByRole("img", { name: "Internship Panel poster" })
+		.evaluate((image: HTMLImageElement) => image.decode());
+	await expect(
+		dialog.getByRole("link", { name: /more photos/ }),
+	).toHaveAttribute("href", /^https:\/\/photos\.app\.goo\.gl\//);
 	await checkAccessibility(page);
 	await dialog.getByRole("link", { name: "Full recap" }).click();
 	await expect(page).toHaveURL(`/events/${slug}?q=all`);
