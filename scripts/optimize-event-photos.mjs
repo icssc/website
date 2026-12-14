@@ -21,7 +21,6 @@ if (!event) {
 		`⚠️  No event with slug "${slug}" in src/data/events.ts — check the spelling.`,
 	);
 }
-const title = event?.title ?? "the event";
 
 const files = (await fs.readdir(inputDir))
 	.filter((f) => IMAGE_EXT.test(f))
@@ -32,16 +31,11 @@ if (files.length === 0) {
 	process.exit(1);
 }
 
-const photos = await importPhotos({ slug, title }, files, (file) =>
+const photos = await importPhotos(slug, files, (file) =>
 	fs.readFile(path.join(inputDir, file)),
 );
 
-for (const [index, photo] of photos.entries()) {
-	console.log(
-		`✓ ${files[index]} → ${path.basename(photo.src)} (${photo.width}×${photo.height})`,
-	);
+for (const [index, name] of photos.entries()) {
+	console.log(`✓ ${files[index]} → ${name}`);
 }
 console.log(`\nWrote ${photos.length} photos to public/assets/events/${slug}/`);
-console.log("Paste this into the event in src/data/events.ts");
-console.log("(and replace the alt text with real descriptions if you can):\n");
-console.log(`photos: ${JSON.stringify(photos, null, "\t")},`);

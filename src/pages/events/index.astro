@@ -6,14 +6,14 @@ import EventRow from "@/components/events/EventRow.astro";
 import QuarterFilter from "@/components/events/QuarterFilter.astro";
 import QuickView from "@/components/events/QuickView.astro";
 import { eventEndMs } from "@/components/events/format";
-import { EVENTS_DATA } from "@/data/events";
+import { getEventsWithPhotos } from "@/data/events";
 
 const now = Date.now();
-const events = [...EVENTS_DATA].sort((a, b) => Date.parse(b.start) - Date.parse(a.start));
+const events = getEventsWithPhotos().sort((a, b) => Date.parse(b.start) - Date.parse(a.start));
 const past = events.filter((event) => eventEndMs(event) <= now);
-const upcoming = EVENTS_DATA.filter((event) => eventEndMs(event) > now).sort(
-	(a, b) => Date.parse(a.start) - Date.parse(b.start),
-);
+const upcoming = events
+	.filter((event) => eventEndMs(event) > now)
+	.sort((a, b) => Date.parse(a.start) - Date.parse(b.start));
 const quarters = [...new Set(events.map((event) => event.quarter))];
 const pastQuarters = [...new Set(past.map((event) => event.quarter))];
 const eyebrow = "text-sm font-semibold uppercase tracking-[0.08em] text-ev-accent-strong";
@@ -82,7 +82,7 @@ const eyebrow = "text-sm font-semibold uppercase tracking-[0.08em] text-ev-accen
 		</div>
 	</section>
 
-	<QuickView />
+	<QuickView events={events} />
 
 	<section id="social-media" class="page-width space-y-16 pt-24">
 		<Heading title="Stay Connected">

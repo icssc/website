@@ -75,7 +75,7 @@ Use campus time with the appropriate UTC offset, `-07:00` during daylight saving
 
 ### Adding photos
 
-Add a public Google Photos share link in `albumUrl`. Run `pnpm photos:fetch` to sample up to 12 photos for each album without photos. The script saves the originals in `public/assets/events/<slug>/` and updates `photos` in the event catalog. To replace one selection, run `pnpm photos:fetch brain-games-fall-2026 --count 9`.
+For Google Photos, add a public share link in `albumUrl`. Run `pnpm photos:fetch` to sample up to 12 originals from each linked album that has no local photos. To replace one selection, run `pnpm photos:fetch brain-games-fall-2026 --count 9`.
 
 The importer reads the public album page and can break if Google changes its markup. To import local originals instead, pick the photos and run the following command.
 
@@ -83,4 +83,8 @@ The importer reads the public album page and can break if Google changes its mar
 pnpm photos:optimize ~/Downloads/brain-games brain-games-fall-2026
 ```
 
-Paste the printed `photos` array into the event and review the alt text. The detail gallery remains hidden. Album previews use the first three local photos, so the page can render without contacting Google.
+Both commands replace the numbered originals in `public/assets/events/<slug>/` after validating the new set. They leave the event catalog alone. Commit the originals and refresh the archive in development or rebuild the static site.
+
+The archive previews the first three numbered files in numeric order, such as `01.jpg`, `02.jpg` and `03.png`. Renumber files to change their order. A nonnumeric filename excludes a photo from the preview, but every file in `public/` is still published.
+
+Alt text defaults to `Photo from <event title>`. Add descriptions by filename to the event's `photoAlts` field, for example `photoAlts: { "01.jpg": "…" }`. Review these descriptions after replacing or reordering files. Local previews work without `albumUrl`. Only events with a share link offer a link to Google Photos.

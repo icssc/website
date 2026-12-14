@@ -1,9 +1,5 @@
-export type EventPhoto = {
-	src: string;
-	alt: string;
-	width: number;
-	height: number;
-};
+import { globSync } from "node:fs";
+import { basename } from "node:path";
 
 export type ClubEvent = {
 	slug: string;
@@ -15,10 +11,29 @@ export type ClubEvent = {
 	description: string;
 	poster?: { src: string; alt: string };
 	albumUrl?: string;
-	photos?: EventPhoto[];
+	photoAlts?: Record<string, string>;
+	photos?: { src: string; alt: string }[];
 };
 
-export const EVENTS_DATA: ClubEvent[] = [
+// Read once per archive render so adding photos also works on a dev server refresh.
+export function getEventsWithPhotos(cwd = "public/assets/events") {
+	const files = globSync("*/[0-9]*.*", { cwd, withFileTypes: true })
+		.filter(
+			(file) =>
+				file.isFile() && /^\d+\.(jpe?g|png|webp|tiff?|avif)$/i.test(file.name),
+		)
+		.sort((a, b) => a.name.localeCompare(b.name, "en", { numeric: true }));
+	const albums = Map.groupBy(files, (file) => basename(file.parentPath));
+	return EVENTS_DATA.map((event) => ({
+		...event,
+		photos: albums.get(event.slug)?.map(({ name }) => ({
+			src: `/assets/events/${event.slug}/${name}`,
+			alt: event.photoAlts?.[name] ?? `Photo from ${event.title}`,
+		})),
+	}));
+}
+
+export const EVENTS_DATA: Omit<ClubEvent, "photos">[] = [
 	{
 		slug: "blind-gingerbread-decorating-fall-2026",
 		title: "Blind Gingerbread Decorating",
@@ -40,80 +55,6 @@ export const EVENTS_DATA: ClubEvent[] = [
 		location: "Donald Bren Hall 6011",
 		quarter: "Fall 2026",
 		albumUrl: "https://photos.app.goo.gl/y6X58ArntczUGLi5A",
-		photos: [
-			{
-				src: "/assets/events/internship-panel-fall-2026/01.jpg",
-				alt: "Photo from Internship Panel",
-				width: 1600,
-				height: 1200,
-			},
-			{
-				src: "/assets/events/internship-panel-fall-2026/02.jpg",
-				alt: "Photo from Internship Panel",
-				width: 1600,
-				height: 1200,
-			},
-			{
-				src: "/assets/events/internship-panel-fall-2026/03.jpg",
-				alt: "Photo from Internship Panel",
-				width: 1600,
-				height: 1200,
-			},
-			{
-				src: "/assets/events/internship-panel-fall-2026/04.jpg",
-				alt: "Photo from Internship Panel",
-				width: 1600,
-				height: 1200,
-			},
-			{
-				src: "/assets/events/internship-panel-fall-2026/05.jpg",
-				alt: "Photo from Internship Panel",
-				width: 1600,
-				height: 1200,
-			},
-			{
-				src: "/assets/events/internship-panel-fall-2026/06.jpg",
-				alt: "Photo from Internship Panel",
-				width: 1600,
-				height: 1200,
-			},
-			{
-				src: "/assets/events/internship-panel-fall-2026/07.jpg",
-				alt: "Photo from Internship Panel",
-				width: 1600,
-				height: 1200,
-			},
-			{
-				src: "/assets/events/internship-panel-fall-2026/08.jpg",
-				alt: "Photo from Internship Panel",
-				width: 1600,
-				height: 1200,
-			},
-			{
-				src: "/assets/events/internship-panel-fall-2026/09.jpg",
-				alt: "Photo from Internship Panel",
-				width: 1600,
-				height: 1200,
-			},
-			{
-				src: "/assets/events/internship-panel-fall-2026/10.jpg",
-				alt: "Photo from Internship Panel",
-				width: 1200,
-				height: 1600,
-			},
-			{
-				src: "/assets/events/internship-panel-fall-2026/11.jpg",
-				alt: "Photo from Internship Panel",
-				width: 1600,
-				height: 1200,
-			},
-			{
-				src: "/assets/events/internship-panel-fall-2026/12.jpg",
-				alt: "Photo from Internship Panel",
-				width: 1200,
-				height: 1600,
-			},
-		],
 		description:
 			"Want to know how to land and thrive in a top tech internship? 💼 Join us for our Internship Panel, where students who have interned at leading companies like Google, Amazon, Capital One, and more will share their experiences. Panelists will discuss the application process 📄",
 		poster: {
@@ -129,80 +70,6 @@ export const EVENTS_DATA: ClubEvent[] = [
 		location: "Student Center Moss Cove AB",
 		quarter: "Fall 2026",
 		albumUrl: "https://photos.app.goo.gl/hXVBV7jghSQj2wxdA",
-		photos: [
-			{
-				src: "/assets/events/brain-games-fall-2026/01.jpg",
-				alt: "Photo from Brain Games",
-				width: 1600,
-				height: 1060,
-			},
-			{
-				src: "/assets/events/brain-games-fall-2026/02.jpg",
-				alt: "Photo from Brain Games",
-				width: 1050,
-				height: 1600,
-			},
-			{
-				src: "/assets/events/brain-games-fall-2026/03.jpg",
-				alt: "Photo from Brain Games",
-				width: 1062,
-				height: 1600,
-			},
-			{
-				src: "/assets/events/brain-games-fall-2026/04.jpg",
-				alt: "Photo from Brain Games",
-				width: 1200,
-				height: 1600,
-			},
-			{
-				src: "/assets/events/brain-games-fall-2026/05.jpg",
-				alt: "Photo from Brain Games",
-				width: 1600,
-				height: 1200,
-			},
-			{
-				src: "/assets/events/brain-games-fall-2026/06.jpg",
-				alt: "Photo from Brain Games",
-				width: 1600,
-				height: 1067,
-			},
-			{
-				src: "/assets/events/brain-games-fall-2026/07.jpg",
-				alt: "Photo from Brain Games",
-				width: 1600,
-				height: 1067,
-			},
-			{
-				src: "/assets/events/brain-games-fall-2026/08.jpg",
-				alt: "Photo from Brain Games",
-				width: 1067,
-				height: 1600,
-			},
-			{
-				src: "/assets/events/brain-games-fall-2026/09.jpg",
-				alt: "Photo from Brain Games",
-				width: 1600,
-				height: 1067,
-			},
-			{
-				src: "/assets/events/brain-games-fall-2026/10.jpg",
-				alt: "Photo from Brain Games",
-				width: 1600,
-				height: 1067,
-			},
-			{
-				src: "/assets/events/brain-games-fall-2026/11.jpg",
-				alt: "Photo from Brain Games",
-				width: 1600,
-				height: 1067,
-			},
-			{
-				src: "/assets/events/brain-games-fall-2026/12.jpg",
-				alt: "Photo from Brain Games",
-				width: 1600,
-				height: 1067,
-			},
-		],
 		description:
 			"Think you have the biggest brain? 🧠🧐 Test your knowledge at Brain Games, our social competition featuring a variety of fun puzzles and games 🧩! Teams of 2-4 people are challenged to use creativity and logic to solve ICS-related challenges while making new friends. Join us for exciting games, free catered lunch 🍝, and ~$200 in prizes for the top 3 teams 🏆!",
 		poster: {
@@ -217,80 +84,6 @@ export const EVENTS_DATA: ClubEvent[] = [
 		location: "DBH 6011",
 		quarter: "Fall 2026",
 		albumUrl: "https://photos.app.goo.gl/RptYxHn3NWSpQM3G9",
-		photos: [
-			{
-				src: "/assets/events/charades-night-fall-2026/01.jpg",
-				alt: "Photo from Charades Night",
-				width: 1067,
-				height: 1600,
-			},
-			{
-				src: "/assets/events/charades-night-fall-2026/02.jpg",
-				alt: "Photo from Charades Night",
-				width: 1600,
-				height: 1067,
-			},
-			{
-				src: "/assets/events/charades-night-fall-2026/03.jpg",
-				alt: "Photo from Charades Night",
-				width: 1067,
-				height: 1600,
-			},
-			{
-				src: "/assets/events/charades-night-fall-2026/04.jpg",
-				alt: "Photo from Charades Night",
-				width: 1600,
-				height: 1067,
-			},
-			{
-				src: "/assets/events/charades-night-fall-2026/05.jpg",
-				alt: "Photo from Charades Night",
-				width: 1600,
-				height: 1067,
-			},
-			{
-				src: "/assets/events/charades-night-fall-2026/06.jpg",
-				alt: "Photo from Charades Night",
-				width: 1067,
-				height: 1600,
-			},
-			{
-				src: "/assets/events/charades-night-fall-2026/07.jpg",
-				alt: "Photo from Charades Night",
-				width: 1067,
-				height: 1600,
-			},
-			{
-				src: "/assets/events/charades-night-fall-2026/08.jpg",
-				alt: "Photo from Charades Night",
-				width: 1067,
-				height: 1600,
-			},
-			{
-				src: "/assets/events/charades-night-fall-2026/09.jpg",
-				alt: "Photo from Charades Night",
-				width: 1067,
-				height: 1600,
-			},
-			{
-				src: "/assets/events/charades-night-fall-2026/10.jpg",
-				alt: "Photo from Charades Night",
-				width: 1067,
-				height: 1600,
-			},
-			{
-				src: "/assets/events/charades-night-fall-2026/11.jpg",
-				alt: "Photo from Charades Night",
-				width: 1067,
-				height: 1600,
-			},
-			{
-				src: "/assets/events/charades-night-fall-2026/12.jpg",
-				alt: "Photo from Charades Night",
-				width: 1600,
-				height: 1067,
-			},
-		],
 		description:
 			"Think you can act it out without saying a word? Come join us for a fun, competitive night of charades featuring UCI/ICS, pop culture, and Halloween-themed prompts! Bring your friends, split into teams, and see who can guess the most. 🎃 There will also be candy for everyone, with extra candy for the winning team! 👻🍫",
 		poster: {
@@ -305,50 +98,6 @@ export const EVENTS_DATA: ClubEvent[] = [
 		location: "ICS 209",
 		quarter: "Fall 2026",
 		albumUrl: "https://photos.app.goo.gl/BaUWENq6FnRngKR66",
-		photos: [
-			{
-				src: "/assets/events/spacex-networking-fall-2026/01.jpg",
-				alt: "Photo from SpaceX Networking",
-				width: 1600,
-				height: 1200,
-			},
-			{
-				src: "/assets/events/spacex-networking-fall-2026/02.jpg",
-				alt: "Photo from SpaceX Networking",
-				width: 1600,
-				height: 1200,
-			},
-			{
-				src: "/assets/events/spacex-networking-fall-2026/03.jpg",
-				alt: "Photo from SpaceX Networking",
-				width: 1600,
-				height: 1200,
-			},
-			{
-				src: "/assets/events/spacex-networking-fall-2026/04.jpg",
-				alt: "Photo from SpaceX Networking",
-				width: 1600,
-				height: 1200,
-			},
-			{
-				src: "/assets/events/spacex-networking-fall-2026/05.jpg",
-				alt: "Photo from SpaceX Networking",
-				width: 1600,
-				height: 1200,
-			},
-			{
-				src: "/assets/events/spacex-networking-fall-2026/06.jpg",
-				alt: "Photo from SpaceX Networking",
-				width: 1600,
-				height: 1200,
-			},
-			{
-				src: "/assets/events/spacex-networking-fall-2026/07.jpg",
-				alt: "Photo from SpaceX Networking",
-				width: 1600,
-				height: 1200,
-			},
-		],
 		description:
 			"Ever wondered what it’s like to work at SpaceX? Come meet Software and Electrical Engineers from SpaceX for an afternoon of networking, career insights, and candid conversations. Connect one-on-one with engineers, learn about their journeys, and get your questions answered directly by industry professionals.",
 		poster: {
@@ -363,80 +112,6 @@ export const EVENTS_DATA: ClubEvent[] = [
 		location: "UCI Student Center @ Doheny Beach",
 		quarter: "Fall 2026",
 		albumUrl: "https://photos.app.goo.gl/TZTDgJ6LM5wFYAam9",
-		photos: [
-			{
-				src: "/assets/events/networking-night-fall-2026/01.jpg",
-				alt: "Photo from Networking Night",
-				width: 1600,
-				height: 1067,
-			},
-			{
-				src: "/assets/events/networking-night-fall-2026/02.jpg",
-				alt: "Photo from Networking Night",
-				width: 1200,
-				height: 1600,
-			},
-			{
-				src: "/assets/events/networking-night-fall-2026/03.jpg",
-				alt: "Photo from Networking Night",
-				width: 1600,
-				height: 1200,
-			},
-			{
-				src: "/assets/events/networking-night-fall-2026/04.jpg",
-				alt: "Photo from Networking Night",
-				width: 1600,
-				height: 1200,
-			},
-			{
-				src: "/assets/events/networking-night-fall-2026/05.jpg",
-				alt: "Photo from Networking Night",
-				width: 1200,
-				height: 1600,
-			},
-			{
-				src: "/assets/events/networking-night-fall-2026/06.jpg",
-				alt: "Photo from Networking Night",
-				width: 1200,
-				height: 1600,
-			},
-			{
-				src: "/assets/events/networking-night-fall-2026/07.jpg",
-				alt: "Photo from Networking Night",
-				width: 1600,
-				height: 1067,
-			},
-			{
-				src: "/assets/events/networking-night-fall-2026/08.jpg",
-				alt: "Photo from Networking Night",
-				width: 1600,
-				height: 1067,
-			},
-			{
-				src: "/assets/events/networking-night-fall-2026/09.jpg",
-				alt: "Photo from Networking Night",
-				width: 1600,
-				height: 1067,
-			},
-			{
-				src: "/assets/events/networking-night-fall-2026/10.jpg",
-				alt: "Photo from Networking Night",
-				width: 1600,
-				height: 1067,
-			},
-			{
-				src: "/assets/events/networking-night-fall-2026/11.jpg",
-				alt: "Photo from Networking Night",
-				width: 1067,
-				height: 1600,
-			},
-			{
-				src: "/assets/events/networking-night-fall-2026/12.jpg",
-				alt: "Photo from Networking Night",
-				width: 1600,
-				height: 1067,
-			},
-		],
 		description:
 			"Your next career connection starts here! Want to meet tech professionals and recruiters without the awkward small talk? ICSSC and BiT’s Networking Night is bringing industry professionals straight to YOU for an evening of interactive games, speed networking, and real conversations!",
 		poster: {
@@ -451,80 +126,6 @@ export const EVENTS_DATA: ClubEvent[] = [
 		location: "DBH 1600",
 		quarter: "Fall 2026",
 		albumUrl: "https://photos.app.goo.gl/vAgoBrfu6hKd7CGs5",
-		photos: [
-			{
-				src: "/assets/events/resume-review-fall-2026/01.jpg",
-				alt: "Photo from Resume Review",
-				width: 1600,
-				height: 1200,
-			},
-			{
-				src: "/assets/events/resume-review-fall-2026/02.jpg",
-				alt: "Photo from Resume Review",
-				width: 1600,
-				height: 1200,
-			},
-			{
-				src: "/assets/events/resume-review-fall-2026/03.jpg",
-				alt: "Photo from Resume Review",
-				width: 1600,
-				height: 1200,
-			},
-			{
-				src: "/assets/events/resume-review-fall-2026/04.jpg",
-				alt: "Photo from Resume Review",
-				width: 1600,
-				height: 1200,
-			},
-			{
-				src: "/assets/events/resume-review-fall-2026/05.jpg",
-				alt: "Photo from Resume Review",
-				width: 1600,
-				height: 1200,
-			},
-			{
-				src: "/assets/events/resume-review-fall-2026/06.jpg",
-				alt: "Photo from Resume Review",
-				width: 1600,
-				height: 1200,
-			},
-			{
-				src: "/assets/events/resume-review-fall-2026/07.jpg",
-				alt: "Photo from Resume Review",
-				width: 1600,
-				height: 1200,
-			},
-			{
-				src: "/assets/events/resume-review-fall-2026/08.jpg",
-				alt: "Photo from Resume Review",
-				width: 1600,
-				height: 1200,
-			},
-			{
-				src: "/assets/events/resume-review-fall-2026/09.jpg",
-				alt: "Photo from Resume Review",
-				width: 1600,
-				height: 1200,
-			},
-			{
-				src: "/assets/events/resume-review-fall-2026/10.jpg",
-				alt: "Photo from Resume Review",
-				width: 1600,
-				height: 1067,
-			},
-			{
-				src: "/assets/events/resume-review-fall-2026/11.jpg",
-				alt: "Photo from Resume Review",
-				width: 1600,
-				height: 1067,
-			},
-			{
-				src: "/assets/events/resume-review-fall-2026/12.jpg",
-				alt: "Photo from Resume Review",
-				width: 1600,
-				height: 1067,
-			},
-		],
 		description:
 			"Join ICSSC alums and legends Kevin and Jay Wu, who’ve worked at Stripe, Google, Cloudflare, and Scale AI, for a resume workshop 📝! They’ll break down what makes a resume stand out, how to effectively communicate your experience, and the common pitfalls that can keep a strong resume from getting noticed.",
 		poster: {
@@ -539,80 +140,6 @@ export const EVENTS_DATA: ClubEvent[] = [
 		location: "ICS 428",
 		quarter: "Fall 2026",
 		albumUrl: "https://photos.app.goo.gl/pVquVR9AhkWGEgVJ9",
-		photos: [
-			{
-				src: "/assets/events/meet-the-bytes-fall-2026/01.jpg",
-				alt: "Photo from Meet the Bytes",
-				width: 1200,
-				height: 1600,
-			},
-			{
-				src: "/assets/events/meet-the-bytes-fall-2026/02.jpg",
-				alt: "Photo from Meet the Bytes",
-				width: 1600,
-				height: 1200,
-			},
-			{
-				src: "/assets/events/meet-the-bytes-fall-2026/03.jpg",
-				alt: "Photo from Meet the Bytes",
-				width: 1600,
-				height: 1200,
-			},
-			{
-				src: "/assets/events/meet-the-bytes-fall-2026/04.jpg",
-				alt: "Photo from Meet the Bytes",
-				width: 1600,
-				height: 1200,
-			},
-			{
-				src: "/assets/events/meet-the-bytes-fall-2026/05.jpg",
-				alt: "Photo from Meet the Bytes",
-				width: 1600,
-				height: 1200,
-			},
-			{
-				src: "/assets/events/meet-the-bytes-fall-2026/06.jpg",
-				alt: "Photo from Meet the Bytes",
-				width: 1600,
-				height: 1200,
-			},
-			{
-				src: "/assets/events/meet-the-bytes-fall-2026/07.jpg",
-				alt: "Photo from Meet the Bytes",
-				width: 1600,
-				height: 1200,
-			},
-			{
-				src: "/assets/events/meet-the-bytes-fall-2026/08.jpg",
-				alt: "Photo from Meet the Bytes",
-				width: 1600,
-				height: 1200,
-			},
-			{
-				src: "/assets/events/meet-the-bytes-fall-2026/09.jpg",
-				alt: "Photo from Meet the Bytes",
-				width: 1600,
-				height: 1200,
-			},
-			{
-				src: "/assets/events/meet-the-bytes-fall-2026/10.jpg",
-				alt: "Photo from Meet the Bytes",
-				width: 1600,
-				height: 1200,
-			},
-			{
-				src: "/assets/events/meet-the-bytes-fall-2026/11.jpg",
-				alt: "Photo from Meet the Bytes",
-				width: 1600,
-				height: 1200,
-			},
-			{
-				src: "/assets/events/meet-the-bytes-fall-2026/12.jpg",
-				alt: "Photo from Meet the Bytes",
-				width: 1600,
-				height: 1200,
-			},
-		],
 		description:
 			"ICSSC’s year-long mentorship program pairs mentors (bytes) with small groups of new ICS students (bits) 🤖 👥. Come out and meet our Bytes this Wednesday so that you can find the Byte best fitted to support you as a Bit! 🤝 Take this chance to meet new friends and stay connected with the ICS community through events that promote academic success and community bonding.",
 		poster: {
@@ -627,56 +154,6 @@ export const EVENTS_DATA: ClubEvent[] = [
 		location: "DBH 6011",
 		quarter: "Fall 2026",
 		albumUrl: "https://photos.app.goo.gl/s9YfcjDJB3iP7pTBA",
-		photos: [
-			{
-				src: "/assets/events/meet-the-board-and-committees-fall-2026/01.jpg",
-				alt: "Photo from Meet the Board & Committees",
-				width: 1200,
-				height: 1600,
-			},
-			{
-				src: "/assets/events/meet-the-board-and-committees-fall-2026/02.jpg",
-				alt: "Photo from Meet the Board & Committees",
-				width: 1200,
-				height: 1600,
-			},
-			{
-				src: "/assets/events/meet-the-board-and-committees-fall-2026/03.jpg",
-				alt: "Photo from Meet the Board & Committees",
-				width: 1200,
-				height: 1600,
-			},
-			{
-				src: "/assets/events/meet-the-board-and-committees-fall-2026/04.jpg",
-				alt: "Photo from Meet the Board & Committees",
-				width: 1200,
-				height: 1600,
-			},
-			{
-				src: "/assets/events/meet-the-board-and-committees-fall-2026/05.jpg",
-				alt: "Photo from Meet the Board & Committees",
-				width: 1200,
-				height: 1600,
-			},
-			{
-				src: "/assets/events/meet-the-board-and-committees-fall-2026/06.jpg",
-				alt: "Photo from Meet the Board & Committees",
-				width: 1200,
-				height: 1600,
-			},
-			{
-				src: "/assets/events/meet-the-board-and-committees-fall-2026/07.jpg",
-				alt: "Photo from Meet the Board & Committees",
-				width: 1200,
-				height: 1600,
-			},
-			{
-				src: "/assets/events/meet-the-board-and-committees-fall-2026/08.jpg",
-				alt: "Photo from Meet the Board & Committees",
-				width: 1200,
-				height: 1600,
-			},
-		],
 		description:
 			"It's that time of the year again for our FIRST GENERAL MEETING‼️ Want to learn more about ICSSC, its leadership, and its committees? Come out this Wednesday to meet our board members and learn how 👉YOU👈 can get involved in a committee this year! We'll be hosting a presentation on the structure of our org and offering some time to speak individually to our board members. Shortly after the meeting, we'll also be opening our committee applications for the year - don't miss it!",
 		poster: {

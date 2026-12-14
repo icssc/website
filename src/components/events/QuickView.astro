@@ -1,9 +1,14 @@
 ---
 import X from "@lucide/astro/icons/x";
 import ExternalLink from "@lucide/astro/icons/external-link";
-import { EVENTS_DATA } from "@/data/events";
+import type { ClubEvent } from "@/data/events";
 import { hasRecap } from "./format";
 import Picture from "../Picture.astro";
+
+interface Props {
+	events: ClubEvent[];
+}
+const { events } = Astro.props;
 ---
 
 <ui-dialog id="quick-view">
@@ -53,7 +58,7 @@ import Picture from "../Picture.astro";
 	</ui-dialog-viewport>
 </ui-dialog>
 
-{EVENTS_DATA.filter(hasRecap).map(({ slug, albumUrl, photos }) => (
+{events.filter(hasRecap).map(({ slug, albumUrl, photos }) => (
 	<template id={`album-${slug}`}>
 		<div class="mt-6">
 			<p class="text-xs font-bold uppercase tracking-[0.08em] text-ev-muted">From the album</p>
