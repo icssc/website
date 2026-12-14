@@ -16,27 +16,59 @@ async function checkAccessibility(page: Page) {
 	expect(violations).toEqual([]);
 }
 
-test("the header keeps its current background as it slides away", async ({
-	page,
-}) => {
-	await page.goto("/");
-	const bar = page.locator("header > div");
-	const scrollTo = (y: number) =>
-		bar.evaluate(async (element, y) => {
-			window.scrollTo(0, y);
-			await new Promise(requestAnimationFrame);
-			return getComputedStyle(element).backgroundColor;
-		}, y);
+for (const [path, width] of [
+	["/", 390],
+	["/board", 768],
+	["/about", 1440],
+] as const) {
+	test(`header slides without snapping on ${path} at ${width}px`, async ({
+		page,
+	}) => {
+		await page.setViewportSize({ width, height: 844 });
+		await page.goto(path);
+		const bar = page.locator("header > div");
+		const scrollTo = (y: number) =>
+			bar.evaluate(async (element, y) => {
+				const [logo] = element.querySelectorAll("img");
+				const position = () => logo.getBoundingClientRect().top;
+				const before = position();
+				window.scrollTo(0, y);
+				await new Promise(requestAnimationFrame);
+				const first = position();
+				await Promise.all(
+					element.getAnimations({ subtree: true }).map((a) => a.finished),
+				);
+				return {
+					before,
+					first,
+					end: position(),
+					backdrop: getComputedStyle(element, "::before").opacity,
+				};
+			}, y);
 
-	const initial = await scrollTo(0);
-	expect(await scrollTo(300)).toBe(initial);
-	await expect(bar).not.toBeInViewport();
-	const pinned = await scrollTo(200);
-	expect(pinned).not.toBe(initial);
-	await expect(bar).toBeInViewport({ ratio: 1 });
-	expect(await scrollTo(400)).toBe(pinned);
-	expect(await scrollTo(0)).toBe(initial);
-});
+		const hidden = await scrollTo(300);
+		expect(hidden.backdrop).toBe("0");
+		await expect(bar).not.toBeInViewport();
+		const pinned = await scrollTo(200);
+		expect(pinned.first).toBe(hidden.end);
+		expect(pinned.backdrop).toBe("1");
+		await expect(bar.getByRole("link", { name: "ICSSC Home" })).toBeInViewport({
+			ratio: 1,
+		});
+		expect(pinned.end).toBeLessThan(hidden.before);
+		expect((await scrollTo(203)).end).toBe(pinned.end);
+		const top = await scrollTo(96);
+		expect(top.first).toBe(pinned.end);
+		expect(top.end).toBe(hidden.before);
+		expect(top.backdrop).toBe("0");
+
+		await page.emulateMedia({ reducedMotion: "reduce" });
+		await scrollTo(300);
+		const reduced = await scrollTo(200);
+		expect(reduced.first).toBe(pinned.end);
+		expect((await scrollTo(400)).backdrop).toBe("1");
+	});
+}
 
 test("the mobile menu traps focus, closes on Escape and navigates on tap", async ({
 	page,
