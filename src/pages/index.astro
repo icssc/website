@@ -1,0 +1,203 @@
+---
+import Handshake from "@lucide/astro/icons/handshake";
+import LibraryBig from "@lucide/astro/icons/library-big";
+import Sun from "@lucide/astro/icons/sun";
+import Site from "@/layouts/Site.astro";
+import Heading from "@/components/Heading.astro";
+import Hero from "@/components/Hero.astro";
+import Picture from "@/components/Picture.astro";
+import ProjectGrid from "@/components/ProjectGrid.astro";
+import { CONTACT_DATA, CONTACT_EMAIL } from "@/data/contact";
+import { COMPANIES_DATA, LANDING_EVENTS_DATA, SPONSORS } from "@/data/landing";
+
+const hero = {
+	src: "/assets/landing/bonfire.jpg",
+	alt: "Students gathered around a bonfire at an ICSSC event",
+};
+const description =
+	"ICS Student Council, founded in 2010 at the University of California, Irvine, is a student-run organization that serves ICS students.";
+const organization = {
+	"@context": "https://schema.org",
+	"@type": "Organization",
+	name: "ICS Student Council",
+	alternateName: "ICSSC",
+	url: Astro.site,
+	logo: new URL("/assets/brand/logo.svg", Astro.site),
+	description,
+	email: CONTACT_EMAIL,
+	sameAs: CONTACT_DATA.map(({ href }) => href),
+};
+const activities = [
+	{ label: "Academic Support", Icon: LibraryBig },
+	{ label: "Social Events", Icon: Sun },
+	{ label: "Professional Development", Icon: Handshake },
+];
+---
+
+<Site description={description} image={hero}>
+	<script
+		slot="head"
+		type="application/ld+json"
+		is:inline
+		set:html={JSON.stringify(organization)}
+	></script>
+	<div class="space-y-24">
+		<Hero {...hero}>
+			<h1
+				aria-label="ICS Student Council"
+				class="absolute inset-x-0 bottom-8 mx-auto w-fit font-bold leading-[0.85] tracking-tight text-ic-pink text-[min(260px,calc((100vw-3rem)/2.95))] md:text-[min(260px,calc((100vw-3rem)/7.46))] lg:text-[min(260px,calc((100vw-7rem)/7.46))]"
+			>
+				{["ICSSC", "ICS", "Student Council"].map((line) => (
+					<span aria-hidden="true" class={line === "ICSSC" ? "md:hidden" : "hidden md:block"}>
+						{Array.from(line, (letter, index) => (
+							<span class="letter" style={`animation-delay: ${index * 100}ms`}>
+								{letter}
+							</span>
+						))}
+					</span>
+				))}
+			</h1>
+		</Hero>
+
+		<section class="page-width flex flex-col justify-between gap-x-16 gap-y-8 lg:flex-row">
+			<div class="flex flex-col gap-y-4">
+				<Heading title="Your ICS Community">
+					{description} Our mission is to deepen students' connections with the Donald Bren School
+					of Information and Computer Sciences.
+				</Heading>
+				<ul class="grid grid-cols-1 grid-rows-3 text-pretty text-lg">
+					{activities.map(({ label, Icon }) => (
+						<li class="border-t border-ic-muted/50 py-2 flex gap-4">
+							<Icon class="stroke-[1.5]" />
+							<p>{label}</p>
+						</li>
+					))}
+				</ul>
+				<a
+					href="/about"
+					aria-label="Learn more about ICSSC"
+					class="action-link h-10 w-fit px-6 py-2"
+				>
+					Learn More
+				</a>
+			</div>
+			<div class="flex max-h-60 w-full shrink-0 rounded-md shadow-md lg:max-h-[500px] lg:max-w-[50%]">
+				<Picture
+					sizes="(min-width: 1024px) min(50vw - 64px, 800px), calc(100vw - clamp(40px, 10vw, 64px))"
+					src="/assets/landing/week.jpg"
+					alt="Students attending an ICSSC general meeting"
+					width={1600}
+					height={1067}
+					class="w-full rounded-md object-cover"
+				/>
+			</div>
+		</section>
+
+		<section class="bg-ic-black text-ic-white">
+			<div class="page-width space-y-16 py-16">
+				<Heading title="Our Events" dark>
+					ICSSC host events every week with topics spanning academics, professional development, and
+					social community. All of our events are posted on social media.
+				</Heading>
+				<!-- biome-ignore-start lint/a11y/noNoninteractiveTabindex: Keyboard users need to scroll the photo strip. -->
+				<section
+					aria-label="Event photos"
+					tabindex="0"
+					class="snap-x snap-proximity overflow-x-auto rounded-md focus-visible:outline-2 focus-visible:outline-offset-4"
+				>
+					<ul class="flex gap-4 pb-3">
+						{LANDING_EVENTS_DATA.map(({ src, title, year }) => (
+							<li class="relative w-[85%] max-w-[450px] shrink-0 snap-start overflow-hidden rounded-md sm:w-[350px] lg:w-[450px]">
+								<Picture
+									sizes="(min-width: 1024px) 450px, (min-width: 640px) 350px, min(450px, 85vw - 34px)"
+									src={`/assets/landing/${src}`}
+									alt=""
+									width={450}
+									height={253}
+									widths={[320, 480, 640, 800, 960, 1280]}
+									class="aspect-video w-full object-cover"
+								/>
+								<p class="absolute inset-x-0 bottom-0 bg-black/75 px-3 py-2 text-sm">
+									{title} · {year}
+								</p>
+							</li>
+						))}
+					</ul>
+				</section>
+				<!-- biome-ignore-end lint/a11y/noNoninteractiveTabindex: End of scrollable region. -->
+				<a class="block text-center" href="/events">
+					<p class="text-xl font-medium">See our events →</p>
+				</a>
+			</div>
+		</section>
+
+		<section class="page-width space-y-16">
+			<Heading title="Open Source Projects">
+				Proudly open source. Used by tens of thousands. Designed and developed by students.
+			</Heading>
+			<ProjectGrid featured />
+			<a class="block text-center" href="/projects">
+				<p class="text-xl font-medium">See all of our projects →</p>
+			</a>
+		</section>
+
+		<section class="page-width space-y-16">
+			<Heading title="Our Sponsors">
+				Our sponsors enable ICSSC to support students and create exceptional opportunities at the
+				University&nbsp;of&nbsp;California,&nbsp;Irvine.
+			</Heading>
+			<div class="flex w-full flex-wrap justify-center gap-16">
+				{SPONSORS.map(({ title, image }) => (
+					<div class="flex w-3/4 max-w-80 items-center justify-center lg:w-1/3">
+						<Picture
+							sizes="min(300px, 75vw - 30px)"
+							src={`/assets${image}`}
+							alt={title}
+							width={300}
+							height={300}
+							widths={[160, 320, 480, 640, 960]}
+						/>
+					</div>
+				))}
+			</div>
+		</section>
+
+		<section class="page-width space-y-16">
+			<Heading title="Where We Go">
+				Our members have gone on to work at top companies across the tech industry
+			</Heading>
+			<div class="grid grid-cols-2 gap-6 md:grid-cols-3 lg:grid-cols-4">
+				{COMPANIES_DATA.map(({ name, logo }) => (
+					<div class="flex h-24 items-center justify-center">
+						<Picture
+							sizes="min(256px, 50vw - 32px)"
+							src={`/assets/logos/${logo}`}
+							alt={`${name} logo`}
+							width={256}
+							height={64}
+							widths={[96, 160, 256, 320, 480, 640]}
+							class="h-16 w-64 object-contain"
+						/>
+					</div>
+				))}
+			</div>
+		</section>
+	</div>
+</Site>
+
+<style>
+	@media (prefers-reduced-motion: no-preference) {
+		.letter {
+			display: inline-block;
+			white-space: pre;
+			animation: rise 500ms cubic-bezier(0.2, 0.65, 0.3, 0.9) backwards;
+		}
+	}
+
+	@keyframes rise {
+		from {
+			opacity: 0;
+			translate: 0 25%;
+		}
+	}
+</style>

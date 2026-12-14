@@ -1,0 +1,201 @@
+---
+import Menu from "@lucide/astro/icons/menu";
+import X from "@lucide/astro/icons/x";
+import NavLinks from "./NavLinks.astro";
+
+interface Props {
+	path: string;
+}
+const { path } = Astro.props;
+const hero = path === "/" || path === "/about";
+---
+
+<header
+	data-hero={hero || undefined}
+	class:list={["pointer-events-none sticky top-0 z-50", hero ? "h-0" : "h-[85px]"]}
+>
+	<div class="pointer-events-auto relative z-0 pt-10">
+		<div class="mx-auto flex max-w-screen-3xl items-center justify-between px-5 sm:px-8 lg:px-16">
+			<a href="/" aria-label="ICSSC Home">
+				<img
+					src="/assets/brand/logo.svg"
+					alt="ICSSC logo"
+					width="45"
+					height="45"
+					class="aspect-square"
+				/>
+			</a>
+			<nav aria-label="Main navigation" class="hidden flex-row gap-5 md:flex lg:gap-8">
+				<NavLinks path={path} />
+			</nav>
+			<ui-dialog class="md:hidden">
+				<ui-dialog-trigger>
+					<button
+						type="button"
+						class="site-control flex size-11 items-center justify-center rounded-md motion-safe:transition-colors hover:bg-ic-muted/10 focus-visible:outline-2 focus-visible:outline-offset-2 md:hidden"
+						aria-label="Open menu"
+					>
+						<Menu class="size-8 stroke-(--nav-accent)" />
+					</button>
+				</ui-dialog-trigger>
+				<ui-dialog-backdrop
+					hidden
+					class="fixed inset-0 bg-black/80 transition-opacity duration-150 starting:opacity-0 data-ending-style:opacity-0"
+				></ui-dialog-backdrop>
+				<ui-dialog-content
+					hidden
+					initial-focus="#close-menu"
+					class="fixed inset-0 m-0 flex h-dvh max-h-none w-full max-w-none flex-col gap-4 overflow-y-auto rounded-none border-0 bg-ic-black px-6 py-16 text-ic-white shadow-lg transition duration-150 starting:-translate-y-[2%] data-ending-style:-translate-y-[2%] starting:scale-95 data-ending-style:scale-95 starting:opacity-0 data-ending-style:opacity-0"
+				>
+					<ui-dialog-title class="sr-only">Site navigation</ui-dialog-title>
+					<ui-dialog-description class="sr-only">Choose a page</ui-dialog-description>
+					<nav
+						aria-label="Mobile navigation"
+						class="my-auto flex w-full shrink-0 flex-col items-center gap-y-1 sm:gap-y-2"
+					>
+						<NavLinks path={path} mobile />
+					</nav>
+					<ui-dialog-close>
+						<button
+							id="close-menu"
+							type="button"
+							class="site-control absolute right-3 top-3 flex size-11 items-center justify-center rounded-sm opacity-70 transition-opacity hover:opacity-100 focus-visible:outline-2 focus-visible:outline-ic-pink"
+						>
+							<X class="size-8" />
+							<span class="sr-only">Close</span>
+						</button>
+					</ui-dialog-close>
+				</ui-dialog-content>
+			</ui-dialog>
+		</div>
+	</div>
+</header>
+
+<style>
+	header {
+		--nav-accent: var(--color-ic-pink-strong);
+	}
+
+	header:not([data-hero]) > div {
+		background: var(--color-ic-white);
+	}
+
+	/* Extend the backdrop below the links without resizing the moving bar. */
+	header > div::before {
+		content: "";
+		position: absolute;
+		inset: 0 0 -1.5rem;
+		z-index: -1;
+		background: var(--color-ic-black);
+		box-shadow: var(--shadow-xl);
+		opacity: 0;
+		pointer-events: none;
+	}
+
+	header[data-hero] > div::before {
+		bottom: -1rem;
+	}
+
+	header[data-hero],
+	header[data-scrolled] > div,
+	ui-dialog-content {
+		color: var(--color-ic-white);
+		--nav-accent: var(--color-ic-pink);
+	}
+
+	header[data-scrolled] > div {
+		translate: 0 -1.5rem;
+	}
+
+	header[data-scrolled] > div::before {
+		opacity: 1;
+		pointer-events: auto;
+	}
+
+	header[data-hidden]:not(:focus-within) > div {
+		translate: 0 calc(-100% - 1.5rem);
+	}
+
+	header[data-hidden]:not(:focus-within) > div::before {
+		box-shadow: none;
+	}
+
+	@media (prefers-reduced-motion: no-preference) {
+		header > div {
+			transition:
+				translate 200ms ease-out,
+				color 120ms;
+		}
+
+		header > div::before {
+			transition:
+				opacity 120ms,
+				box-shadow 200ms ease-out;
+		}
+	}
+
+	ui-dialog[data-navigating] :is(ui-dialog-content, ui-dialog-backdrop) {
+		transition-duration: 0s;
+	}
+
+	@media (scripting: none) and (width < 48rem) {
+		header {
+			position: static;
+			height: auto;
+			background: var(--color-ic-black);
+			color: var(--color-ic-white);
+		}
+		header[data-hero] > div,
+		header:not([data-hero]) > div {
+			background: var(--color-ic-black);
+			padding-block: 1rem;
+		}
+		nav {
+			display: flex;
+			flex-wrap: wrap;
+			padding-inline-start: 1.25rem;
+		}
+		ui-dialog {
+			display: none;
+		}
+	}
+</style>
+
+<script>
+	const header = document.querySelector("header")!;
+	let previous = window.scrollY;
+	function updatePosition(event?: Event) {
+		const y = window.scrollY;
+		const scrolled = y > 96;
+		if (event?.type === "scroll") {
+			if (scrolled && Math.abs(y - previous) < 8) return;
+			header.toggleAttribute("data-hidden", scrolled && y > previous);
+		}
+		// Keep the outgoing header's appearance until it slides back into view.
+		if (!header.matches("[data-hidden]:not(:focus-within)"))
+			header.toggleAttribute("data-scrolled", scrolled);
+		previous = y;
+	}
+	updatePosition();
+	header.addEventListener("focusin", updatePosition);
+	window.addEventListener("scroll", updatePosition, { passive: true });
+
+	const mobile = window.matchMedia("(width < 48rem)");
+	const menu = header.querySelector("ui-dialog")!;
+	function updateMenu() {
+		if (mobile.matches) void import("@ui-sdk/web/dialog");
+		else if (menu.open) menu.open = false;
+	}
+	updateMenu();
+	mobile.addEventListener("change", updateMenu);
+	menu.addEventListener("openchange", ({ detail }) => {
+		if (detail.value) menu.removeAttribute("data-navigating");
+	});
+	menu.querySelector("nav")!.addEventListener("click", (event) => {
+		const link = (event.target as Element).closest("a");
+		if (!link) return;
+		menu.dataset.navigating = "";
+		menu.open = false;
+		if (link.href === location.href) event.preventDefault();
+	});
+</script>

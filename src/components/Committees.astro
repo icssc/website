@@ -1,0 +1,92 @@
+---
+import Heading from "./Heading.astro";
+import Picture from "./Picture.astro";
+import { COMMITTEE_DATA } from "@/data/committees";
+---
+
+<section class="page-width space-y-8">
+	<Heading title="Committees">
+		ICS Student Council has six committees to provide different ways for students to build
+		experience and contribute to the community.
+	</Heading>
+	<div class="mx-auto grid max-w-6xl gap-y-8 md:gap-y-16">
+		{COMMITTEE_DATA.map(
+			({ name, description, image, imagePosition, imageFit, chairs, members }) => {
+				const id = `members-${name.toLowerCase().replaceAll(" ", "-")}`;
+				return (
+					<article class="space-y-4">
+						<div class="space-y-1">
+							<h3 class="text-2xl font-semibold lg:text-3xl">{name}</h3>
+							<p class="text-pretty text-ic-muted">{description}</p>
+						</div>
+						<div>
+							<Picture
+								sizes="(min-width: 1024px) min(1152px, 100vw - 128px), calc(100vw - clamp(40px, 10vw, 64px))"
+								src={`/assets${image}`}
+								width={800}
+								height={450}
+								alt={`${name} committee`}
+								class:list={[
+									"aspect-video max-h-96 w-full rounded-md shadow-md",
+									imageFit === "contain"
+										? "bg-neutral-200 object-contain"
+										: "bg-ic-black object-cover",
+									imagePosition,
+								]}
+							/>
+						</div>
+						<div>
+							<div>
+								<span class="font-semibold">{chairs.length > 1 ? "Chairs" : "Chair"}: </span>
+								{chairs.join(", ")}
+							</div>
+							<div id={id} class="line-clamp-2">
+								<span class="font-semibold">Members: </span>
+								{members.join(", ")}
+							</div>
+							<ui-button>
+								<button
+									type="button"
+									hidden
+									data-committee
+									aria-controls={id}
+									aria-expanded="false"
+									class="site-control h-10 text-sm font-medium leading-none text-neutral-950 underline underline-offset-2"
+								>
+									<span>Show More</span>
+									<span class="sr-only">{` ${name} committee members`}</span>
+								</button>
+							</ui-button>
+						</div>
+					</article>
+				);
+			},
+		)}
+	</div>
+</section>
+
+<style>
+	@media (scripting: none) {
+		.line-clamp-2 {
+			display: block;
+			overflow: visible;
+		}
+	}
+</style>
+<script>
+	import "@ui-sdk/web/button";
+
+	for (const button of document.querySelectorAll<HTMLButtonElement>("[data-committee]")) {
+		const members = document.getElementById(button.getAttribute("aria-controls")!)!;
+		new ResizeObserver(() => {
+			button.hidden =
+				button.ariaExpanded !== "true" && members.scrollHeight <= members.clientHeight;
+		}).observe(members);
+		button.closest("ui-button")!.addEventListener("action", () => {
+			const expanded = button.ariaExpanded !== "true";
+			members.classList.toggle("line-clamp-2", !expanded);
+			button.ariaExpanded = String(expanded);
+			button.querySelector("span")!.textContent = expanded ? "Show Less" : "Show More";
+		});
+	}
+</script>

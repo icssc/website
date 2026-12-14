@@ -1,0 +1,83 @@
+---
+import Calendar from "@lucide/astro/icons/calendar";
+import MapPin from "@lucide/astro/icons/map-pin";
+import Image from "@lucide/astro/icons/image";
+import type { ClubEvent } from "@/data/events";
+import { eventEndMs, formatEventWhen, getDateBadge, hasRecap, quarterToParam } from "./format";
+import Poster from "./Poster.astro";
+
+interface Props {
+	event: ClubEvent;
+	upcoming?: boolean;
+	hidden?: boolean;
+	priority?: boolean;
+}
+
+const { event, upcoming, hidden, priority } = Astro.props;
+const recap = hasRecap(event);
+const when = formatEventWhen(event);
+const Trigger = recap ? Fragment : "ui-dialog-trigger";
+const badge = getDateBadge(event);
+const sizes = upcoming
+	? "min(320px, 100vw - 40px)"
+	: "(min-width: 1164px) min(279px, 25vw - 31px), (min-width: 876px) calc((100vw - 96px) / 3), (min-width: 588px) calc(50vw - 34px), calc(100vw - 40px)";
+---
+
+<li
+	data-start={Date.parse(event.start)}
+	data-end={upcoming ? eventEndMs(event) : undefined}
+	data-when={when}
+	data-description={event.description}
+	data-quarter={quarterToParam(event.quarter)}
+	hidden={hidden}
+>
+	<div class="h-full in-[#upcoming]:w-full in-[#upcoming]:max-w-[320px] in-[#upcoming]:shrink-0">
+		<Trigger for="quick-view" payload={event.slug}>
+			<a
+				href={`/events/${event.slug}`}
+				id={`event-${event.slug}`}
+				data-event-card={event.slug}
+				class="site-control flex h-full w-full flex-col overflow-hidden rounded-card bg-ev-surface-dark text-left text-ev-text-on-dark no-underline motion-safe:transition motion-safe:duration-[180ms] ease-out motion-safe:hover:-translate-y-1 hover:shadow-[0_14px_30px_rgba(0,0,0,.45)] focus-visible:outline-3 focus-visible:outline-offset-3 focus-visible:outline-ev-accent"
+			>
+				<span class="relative block aspect-[4/5] w-full bg-ev-surface-dark-2">
+					<span data-card-poster class="contents">
+						<Poster event={event} priority={priority} sizes={sizes} />
+					</span>
+					<span class="absolute left-3 top-3 flex min-w-[48px] flex-col items-center rounded-pill bg-ev-bg-light px-3 py-2 text-[13px] font-bold uppercase leading-tight text-ev-text shadow-xs">
+						<span>{badge.month}</span>
+						<span>{badge.day}</span>
+					</span>
+					{recap && (
+						<span class="absolute bottom-3 right-3 inline-flex items-center gap-1.5 rounded-pill bg-[rgba(20,20,20,.82)] px-3 py-1.5 text-[13px] font-semibold text-ev-text-on-dark">
+							<Image class="size-4" aria-hidden="true" /> Photos
+						</span>
+					)}
+				</span>
+				<span class="block px-[18px] pb-5 pt-4">
+					<span data-title class="line-clamp-2 text-xl font-bold leading-tight">
+						{event.title}
+					</span>
+					<span data-location class="mt-1.5 block truncate text-sm text-ev-muted-on-dark">
+						{event.location}
+					</span>
+				</span>
+			</a>
+		</Trigger>
+	</div>
+	{upcoming && (
+		<div class="space-y-4 in-[#past]:hidden">
+			<h3 class="text-[32px] font-bold leading-tight text-ev-text md:text-[40px]">{event.title}</h3>
+			<div class="flex flex-col gap-2 text-[17px] text-ev-muted">
+				<span class="flex items-center gap-2">
+					<Calendar class="size-5" aria-hidden="true" />
+					<time datetime={event.start}>{when}</time>
+				</span>
+				<span class="flex items-center gap-2">
+					<MapPin class="size-5" aria-hidden="true" />
+					{event.location}
+				</span>
+			</div>
+			<p class="max-w-prose text-pretty text-[17px] text-ev-text">{event.description}</p>
+		</div>
+	)}
+</li>

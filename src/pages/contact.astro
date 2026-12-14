@@ -1,0 +1,29 @@
+---
+import Site from "@/layouts/Site.astro";
+import ContactLinks from "@/components/ContactLinks.astro";
+import Heading from "@/components/Heading.astro";
+import { CONTACT_EMAIL } from "@/data/contact";
+
+const title = "Contact Us";
+const description =
+	"Interested in collaborating? Have a question or feedback? Don't hesitate to reach out!";
+---
+
+<Site title={title} description={description}>
+	<div class="page-width space-y-24 py-8">
+		<Heading as="h1" title={title}>
+			{description}
+		</Heading>
+		<div class="flex flex-wrap items-center justify-center gap-8">
+			<a
+				href={`mailto:${CONTACT_EMAIL}`}
+				class="inline-flex min-h-12 max-w-full items-center justify-center rounded-full bg-ic-pink px-6 text-xl font-medium text-ic-black no-underline shadow-md transition hover:bg-ic-pink-hover sm:px-8 sm:text-2xl"
+			>
+				{CONTACT_EMAIL}
+			</a>
+			<div class="flex flex-wrap justify-center gap-x-6 gap-y-3 sm:gap-x-8">
+				<ContactLinks />
+			</div>
+		</div>
+	</div>
+</Site>

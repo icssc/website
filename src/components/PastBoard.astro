@@ -1,0 +1,74 @@
+---
+import ChevronDown from "@lucide/astro/icons/chevron-down";
+import Heading from "./Heading.astro";
+import Picture from "./Picture.astro";
+import { PAST_BOARD_INFO } from "@/data/past-board";
+---
+
+<section class="space-y-8">
+	<Heading title="Past Board" />
+	<ui-accordion aria-label="Past Board" class="block max-w-none border-0">
+		{PAST_BOARD_INFO.map(({ year, positions }) => (
+			<ui-accordion-item class="block border-b" value={year}>
+				<ui-accordion-header>
+					<h3 class="flex">
+						<ui-accordion-trigger>
+							<button
+								type="button"
+								aria-expanded="false"
+								class="flex flex-1 items-center justify-between py-4 text-2xl font-medium text-inherit transition-all hover:underline [&[data-open]>svg]:rotate-180"
+							>
+								{year}
+								<ChevronDown class="size-4 shrink-0 transition-transform duration-200" />
+							</button>
+						</ui-accordion-trigger>
+					</h3>
+				</ui-accordion-header>
+				<ui-accordion-panel
+					hidden
+					class="h-(--accordion-panel-height) overflow-hidden pb-0 text-sm text-inherit transition-[height] duration-200 ease-out data-starting-style:h-0 data-ending-style:h-0"
+				>
+					<div class="flex flex-wrap justify-center gap-8 pb-4">
+						{positions.map(({ title, name, image }) => (
+							<div class="flex w-40 flex-col items-center gap-1 text-center">
+								{image && (
+									<Picture
+										sizes="112px"
+										src={image}
+										alt={name}
+										width={128}
+										height={128}
+										widths={[112, 224, 336]}
+										class="h-28 w-28 rounded-lg object-cover"
+									/>
+								)}
+								<p class="font-medium">{title}</p>
+								<p class="text-lg font-semibold">{name}</p>
+							</div>
+						))}
+					</div>
+				</ui-accordion-panel>
+			</ui-accordion-item>
+		))}
+	</ui-accordion>
+</section>
+<script>
+	import "@ui-sdk/web/accordion";
+
+	const triggers = Array.from(
+		document.querySelectorAll<HTMLButtonElement>("ui-accordion-trigger button"),
+	);
+	for (const [index, trigger] of triggers.entries()) {
+		trigger.addEventListener("keydown", (event) => {
+			const next = {
+				Home: 0,
+				End: triggers.length - 1,
+				ArrowDown: (index + 1) % triggers.length,
+				ArrowUp: (index + triggers.length - 1) % triggers.length,
+			}[event.key];
+			if (next === undefined) return;
+			event.preventDefault();
+			triggers[next].focus();
+		});
+	}
+</script>

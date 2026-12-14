@@ -1,0 +1,59 @@
+---
+import Plus from "@lucide/astro/icons/plus";
+import Minus from "@lucide/astro/icons/minus";
+import { quarterToParam } from "./format";
+
+interface Props {
+	quarters: string[];
+	past: string[];
+}
+
+const { quarters, past } = Astro.props;
+const collapsedCount = 3;
+const extra = past.length - collapsedCount;
+const chip =
+	"site-control inline-flex min-h-11 items-center gap-1.5 rounded-pill border border-ev-border-dark bg-transparent px-[18px] text-[15px] font-semibold text-[#e6e6e6] transition-colors hover:border-[#888] focus-visible:outline-3 focus-visible:outline-offset-3 focus-visible:outline-ev-accent";
+---
+
+<fieldset id="quarter-filter" class="flex flex-wrap gap-2.5" data-limit={collapsedCount}>
+	<legend class="sr-only">Filter by quarter</legend>
+	{["All", ...quarters].map((quarter) => {
+		const pressed = quarter === (past[0] ?? "All");
+		return (
+			<ui-toggle
+				value={quarterToParam(quarter)}
+				pressed={pressed}
+				hidden={quarter !== "All" && !past.slice(0, collapsedCount).includes(quarter)}
+			>
+				<button
+					type="button"
+					aria-pressed={pressed}
+					class={`${chip} aria-pressed:border-ev-accent aria-pressed:bg-ev-accent aria-pressed:text-ev-bg-dark`}
+				>
+					{quarter}
+				</button>
+			</ui-toggle>
+		);
+	})}
+	<ui-button hidden={extra <= 0}>
+		<button type="button" aria-expanded="false" class={`${chip} group border-dashed`}>
+			<span class="contents group-aria-expanded:hidden">
+				<Plus class="size-4" aria-hidden="true" />
+				<span>
+					<span data-count>{extra}</span> more<span class="sr-only"> quarters</span>
+				</span>
+			</span>
+			<span class="hidden group-aria-expanded:contents">
+				<Minus class="size-4" aria-hidden="true" /> Fewer
+			</span>
+		</button>
+	</ui-button>
+</fieldset>
+
+<style>
+	@media (scripting: none) {
+		fieldset {
+			display: none;
+		}
+	}
+</style>

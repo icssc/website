@@ -1,0 +1,69 @@
+---
+import { siLinkedin } from "simple-icons";
+import Site from "@/layouts/Site.astro";
+import Heading from "@/components/Heading.astro";
+import BrandIcon from "@/components/BrandIcon.astro";
+import Picture from "@/components/Picture.astro";
+import PastBoard from "@/components/PastBoard.astro";
+import { BOARD_INFO } from "@/data/board";
+
+const title = "Our Board";
+const description =
+	"ICSSC board members help make our events and initiatives possible. This page recognizes board members past and present.";
+const withoutPhoto = BOARD_INFO.filter(({ image }) => !image);
+---
+
+<Site title={title} description={description}>
+	<div class="page-width flex flex-col gap-12 py-8">
+		<Heading as="h1" title={title}>
+			{description}
+		</Heading>
+
+		<section class="space-y-8">
+			<Heading title="2026-2027" />
+			<div class="grid grid-cols-2 gap-x-4 gap-y-8 sm:flex sm:flex-wrap sm:justify-center sm:gap-12">
+				{BOARD_INFO.map(
+					({ name, position, image, linkedin }) =>
+						image && (
+							<div class="flex flex-col items-center gap-4 sm:w-50 lg:w-60">
+								<Picture
+									sizes="(min-width: 1024px) 240px, (min-width: 640px) 200px, calc((100vw - clamp(40px, 10vw, 64px) - 16px) / 2)"
+									src={image}
+									alt={name}
+									width={500}
+									height={500}
+									widths={[112, 192, 240, 320, 384, 480, 640, 768]}
+									class="aspect-square rounded-md object-cover shadow-xl"
+								/>
+								<div class="space-y-1 text-center">
+									<p class="text-pretty font-medium text-ic-pink-strong">{position}</p>
+									<p class="text-lg font-semibold">{name}</p>
+									{linkedin && (
+										<a
+											href={linkedin}
+											target="_blank"
+											rel="noopener noreferrer"
+											aria-label={`${name} on LinkedIn`}
+											class="inline-flex size-11 items-center justify-center text-ic-muted transition-colors hover:text-[#0A66C2]"
+										>
+											<BrandIcon icon={siLinkedin} class="size-5" />
+										</a>
+									)}
+								</div>
+							</div>
+						),
+				)}
+			</div>
+			<div class="flex flex-wrap justify-center gap-8">
+				{withoutPhoto.map(({ name, position }) => (
+					<div class="flex w-40 flex-col items-center space-y-1 text-center">
+						<p class="font-medium text-ic-pink-strong">{position}</p>
+						<p class="text-lg font-semibold">{name}</p>
+					</div>
+				))}
+			</div>
+		</section>
+
+		<PastBoard />
+	</div>
+</Site>

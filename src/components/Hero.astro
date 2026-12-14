@@ -1,0 +1,27 @@
+---
+import Picture from "./Picture.astro";
+
+interface Props {
+	src: string;
+	alt: string;
+}
+
+const { src, alt } = Astro.props;
+---
+
+<div class="h-svh p-3">
+	<div class="relative h-full overflow-hidden rounded-md bg-black">
+		<Picture
+			hero
+			src={src}
+			alt={alt}
+			sizes="calc(100vw - 24px)"
+			widths={[640, 960, 1280, 1600, 1920, 2560, 2880, 3840]}
+			loading="eager"
+			fetchpriority="high"
+			class="absolute inset-0 h-full w-full object-cover"
+		/>
+		<div class="absolute inset-0 bg-neutral-800/50"></div>
+		<slot />
+	</div>
+</div>

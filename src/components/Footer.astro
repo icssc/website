@@ -1,0 +1,20 @@
+---
+import ContactLinks from "./ContactLinks.astro";
+---
+
+<footer class="mt-auto flex min-h-24 justify-center p-3 text-ic-white">
+	<div class="flex w-full max-w-screen-3xl flex-col items-center justify-center gap-y-2 rounded-md bg-ic-black px-3 py-3 text-sm sm:px-8 lg:flex-row lg:justify-between lg:px-16">
+		<div class="text-center">© {new Date().getFullYear()} ICSSC. All Rights Reserved.</div>
+		<div class="flex flex-wrap items-center justify-center gap-x-2 sm:gap-x-4">
+			<a class="inline-flex min-h-11 items-center" href="/privacy-policy">
+				<span class="hidden md:inline">Privacy Policy</span>
+				<span class="md:hidden">Privacy</span>
+			</a>
+			<a class="inline-flex min-h-11 items-center" href="/terms-of-service">
+				<span class="hidden md:inline">Terms of Service</span>
+				<span class="md:hidden">Terms</span>
+			</a>
+			<ContactLinks compact />
+		</div>
+	</div>
+</footer>

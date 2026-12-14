@@ -1,0 +1,48 @@
+---
+import Share from "@lucide/astro/icons/share-2";
+
+interface Props {
+	title: string;
+}
+const { title } = Astro.props;
+---
+
+<ui-button id="share-event" data-title={title}>
+	<button
+		type="button"
+		class="site-control event-action border border-ev-border-dark text-ev-text-on-dark hover:bg-white/[.08] focus-visible:outline-ev-accent"
+	>
+		<Share class="size-4" aria-hidden="true" /> Share event
+	</button>
+</ui-button>
+<output
+	aria-live="polite"
+	class="pointer-events-none fixed bottom-6 left-1/2 z-50 -translate-x-1/2 rounded-pill bg-ev-text-on-dark px-4 py-2 text-sm font-semibold text-ev-bg-dark shadow-lg empty:p-0"
+></output>
+
+<script>
+	import "@ui-sdk/web/button";
+	const button = document.getElementById("share-event")!;
+	const message = document.querySelector("output")!;
+	let timeout: number;
+
+	button.addEventListener("action", async () => {
+		const url = location.origin + location.pathname;
+		if (navigator.share) {
+			try {
+				await navigator.share({ title: button.dataset.title, url });
+				return;
+			} catch (error) {
+				if (error instanceof DOMException && error.name === "AbortError") return;
+			}
+		}
+		try {
+			await navigator.clipboard.writeText(url);
+			message.value = "Link copied";
+		} catch {
+			message.value = "Couldn't copy the link";
+		}
+		clearTimeout(timeout);
+		timeout = window.setTimeout(() => (message.value = ""), 2500);
+	});
+</script>

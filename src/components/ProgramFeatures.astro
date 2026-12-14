@@ -1,0 +1,67 @@
+---
+import Link from "@lucide/astro/icons/link";
+import { PROGRAM_FEATURES } from "@/data/bits-and-bytes";
+import Picture from "./Picture.astro";
+
+interface Props {
+	preview?: boolean;
+}
+const { preview } = Astro.props;
+const Heading = preview ? "h3" : "h2";
+---
+
+<div class="flex flex-col items-start gap-x-16 gap-y-8 lg:flex-row">
+	{PROGRAM_FEATURES.map(({ title, description, src, href, imageClassName }) => (
+		<div class="flex flex-col items-center justify-center space-y-8 lg:w-1/2">
+			<div
+				class:list={[
+					"relative flex items-center justify-center overflow-hidden",
+					preview ? "max-h-48" : "h-52 grid-background",
+				]}
+			>
+				<Picture
+					sizes="min(500px, 100vw - 40px)"
+					src={src}
+					alt=""
+					width={500}
+					height={200}
+					widths={[320, 480, 640, 960, 1280, 1600]}
+					class:list={["object-contain", !preview && imageClassName]}
+				/>
+			</div>
+			<div class="space-y-2 text-center">
+				<Heading class="text-3xl font-semibold">
+					<a
+						href={href}
+						target={preview ? undefined : "_blank"}
+						rel={preview ? undefined : "noopener noreferrer"}
+						aria-label={preview ? undefined : `${title} - learn more`}
+						class:list={[
+							!preview &&
+								"transition-colors hover:text-ic-pink-strong focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ic-pink-strong",
+						]}
+					>
+						{title}
+						{!preview && (
+							<Link aria-hidden="true" class="ml-2 inline-block align-middle size-5 md:hidden" />
+						)}
+					</a>
+				</Heading>
+				<p class="text-pretty">{description}</p>
+			</div>
+		</div>
+	))}
+</div>
+<style>
+	.grid-background::before {
+		content: "";
+		position: absolute;
+		inset: 0;
+		z-index: -1;
+		background-image:
+			linear-gradient(to right, #e4e4e7 1px, transparent 1px),
+			linear-gradient(to bottom, #e4e4e7 1px, transparent 1px);
+		background-size: 20px 20px;
+		mask-image: radial-gradient(circle at center, black 30%, transparent 70%);
+	}
+</style>

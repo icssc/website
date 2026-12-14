@@ -1,0 +1,114 @@
+---
+import { hash } from "node:crypto";
+import { readFile } from "node:fs/promises";
+import { getImage } from "astro:assets";
+import { imageMetadata } from "astro/assets/utils";
+import type { HTMLAttributes } from "astro/types";
+import sharp from "sharp";
+
+interface Props extends HTMLAttributes<"img"> {
+	src: string;
+	alt: string;
+	sizes: string;
+	hero?: boolean;
+	widths?: number[];
+}
+
+const {
+	src,
+	alt,
+	width,
+	height,
+	sizes,
+	hero = false,
+	widths = [320, 480, 640, 800, 960, 1280, 1600, 2048, 2560],
+	loading = "lazy",
+	decoding = "async",
+	...attributes
+} = Astro.props;
+
+// Use the public original directly. Include its content hash so replacing a file invalidates Astro’s cache.
+const bytes = /^\/assets\/.+\.(jpe?g|png|webp|avif|tiff?)$/i.test(src)
+	? await readFile(`public${src}`)
+	: undefined;
+const metadata = bytes && !/\.jpe?g$/i.test(src) ? await sharp(bytes).metadata() : undefined;
+const image =
+	bytes && (metadata?.pages ?? 1) === 1
+		? {
+				...(await imageMetadata(bytes, src)),
+				src: `${src}?v=${hash("sha256", bytes, "hex").slice(0, 16)}`,
+			}
+		: undefined;
+const fallback = metadata?.hasAlpha ? "png" : "jpg";
+
+async function variants(image: ImageMetadata, widths: number[], portrait = false) {
+	const limit = portrait ? Math.min(image.width, Math.floor(image.height * 0.75)) : image.width;
+	const max = Math.min(limit, widths.at(-1)!);
+	const candidates = [...widths.filter((width) => width < max), max];
+	const fallbackWidth = Math.min(max, hero ? 1920 : 960);
+	const generate = (format: "avif" | "webp" | "jpg" | "png", widths: number[]) => {
+		const width = widths.at(-1)!;
+		return getImage({
+			src: image,
+			format,
+			width,
+			widths,
+			height: portrait ? Math.round((width * 4) / 3) : undefined,
+		});
+	};
+	const [avif, webp, original] = await Promise.all([
+		generate("avif", candidates),
+		generate("webp", candidates),
+		generate(
+			fallback,
+			candidates[0] < fallbackWidth ? [candidates[0], fallbackWidth] : [fallbackWidth],
+		),
+	]);
+	return { avif, webp, original, type: fallback === "jpg" ? "image/jpeg" : "image/png" };
+}
+
+const full = image && (await variants(image, widths));
+const portrait =
+	image && hero && (await variants(image, [384, 480, 640, 768, 960, 1200, 1440], true));
+---
+
+{full ? (
+	<picture class="contents [&>source]:hidden">
+		{portrait &&
+			[
+				{ type: "image/avif", source: portrait.avif },
+				{ type: "image/webp", source: portrait.webp },
+				{ type: portrait.type, source: portrait.original },
+			].map(({ type, source }) => (
+				<source
+					media="(max-width: 900px) and (orientation: portrait)"
+					type={type}
+					srcset={source.srcSet.attribute}
+					sizes={sizes}
+				/>
+			))}
+		<source type="image/avif" srcset={full.avif.srcSet.attribute} sizes={sizes} />
+		<source type="image/webp" srcset={full.webp.srcSet.attribute} sizes={sizes} />
+		<img
+			src={full.original.src}
+			srcset={full.original.srcSet.attribute}
+			sizes={sizes}
+			width={width ?? image.width}
+			height={height ?? image.height}
+			loading={loading}
+			decoding={decoding}
+			alt={alt}
+			{...attributes}
+		/>
+	</picture>
+) : (
+	<img
+		src={src}
+		alt={alt}
+		width={width}
+		height={height}
+		loading={loading}
+		decoding={decoding}
+		{...attributes}
+	/>
+)}
