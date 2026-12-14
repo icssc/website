@@ -11,7 +11,7 @@ import { COMMITTEE_DATA } from "@/data/committees";
 	</Heading>
 	<div class="mx-auto grid max-w-6xl gap-y-8 md:gap-y-16">
 		{COMMITTEE_DATA.map(
-			({ name, description, image, imagePosition, imageFit, chairs, leads, members }) => {
+			({ name, description, image, imagePosition, imageFit, chairs, members }) => {
 				const id = `members-${name.toLowerCase().replaceAll(" ", "-")}`;
 				return (
 					<article class="space-y-4">
@@ -40,12 +40,6 @@ import { COMMITTEE_DATA } from "@/data/committees";
 								<span class="font-semibold">{chairs.length > 1 ? "Chairs" : "Chair"}: </span>
 								{chairs.join(", ")}
 							</div>
-							{leads && leads.length > 0 && (
-								<div>
-									<span class="font-semibold">{leads.length > 1 ? "Leads" : "Lead"}: </span>
-									{leads.join(", ")}
-								</div>
-							)}
 							<div id={id} class="line-clamp-2">
 								<span class="font-semibold">Members: </span>
 								{members.join(", ")}

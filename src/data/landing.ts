@@ -1,4 +1,4 @@
-export type LandingEvent = {
+type LandingEvent = {
 	src: string;
 	title: string;
 	year: number;

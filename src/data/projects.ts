@@ -1,4 +1,4 @@
-export type Project = {
+type Project = {
 	name: string;
 	githubLink: string;
 	projectLink?: string;

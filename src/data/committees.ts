@@ -1,8 +1,7 @@
-export type Committee = {
+type Committee = {
 	name: string;
 	description: string;
 	chairs: string[];
-	leads?: string[];
 	members: string[];
 	image: string;
 	imagePosition?: string;

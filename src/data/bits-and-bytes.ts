@@ -20,7 +20,7 @@ export const PROGRAM_FEATURES = [
 		href: "https://icssc.link/bits-app",
 	},
 ];
-export type BitsAndBytesEvent = {
+type BitsAndBytesEvent = {
 	title: string;
 	time: string;
 	location: string;
