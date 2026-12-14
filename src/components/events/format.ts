@@ -2,17 +2,10 @@ import type { ClubEvent } from "@/data/events";
 
 const TZ = "America/Los_Angeles";
 
-const laDateFormat = new Intl.DateTimeFormat("en-CA", {
-	timeZone: TZ,
-	year: "numeric",
-	month: "2-digit",
-	day: "2-digit",
-});
-
 // Without an explicit end time the event stays upcoming through the campus day.
 export function eventEndMs(event: ClubEvent) {
 	if (event.end) return Date.parse(event.end);
-	const day = laDateFormat.format(new Date(event.start));
+	const day = event.start.slice(0, 10);
 	const offset = event.start.slice(-6);
 	return Date.parse(`${day}T23:59:59.999${offset}`);
 }
@@ -25,11 +18,9 @@ export function hasRecap(event: ClubEvent) {
 	return Boolean(event.albumUrl || event.photos?.length);
 }
 
-export function getSummary({ quarter, summary, description }: ClubEvent) {
+export function getSummary({ quarter, description }: ClubEvent) {
 	const max = 160;
-	const text = `${quarter} · ${summary ?? description}`
-		.replace(/\s+/g, " ")
-		.trim();
+	const text = `${quarter} · ${description}`.replace(/\s+/g, " ").trim();
 	if (text.length <= max) return text;
 	const cut = text.slice(0, max - 1);
 	return `${cut.slice(0, cut.lastIndexOf(" "))}…`;

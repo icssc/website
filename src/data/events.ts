@@ -13,7 +13,6 @@ export type ClubEvent = {
 	location: string;
 	quarter: string;
 	description: string;
-	summary?: string;
 	poster?: { src: string; alt: string };
 	albumUrl?: string;
 	photos?: EventPhoto[];
