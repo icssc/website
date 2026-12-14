@@ -161,11 +161,4 @@ const hero = path === "/" || path === "/about";
 		menu.open = false;
 		if (link.href === location.href) event.preventDefault();
 	});
-
-	const key = "nav-notify-dismissed:/board";
-	if (location.pathname === "/board") localStorage.setItem(key, "1");
-	if (!localStorage.getItem(key)) {
-		for (const notice of header.querySelectorAll<HTMLElement>("[data-notice]"))
-			notice.hidden = false;
-	}
 </script>
