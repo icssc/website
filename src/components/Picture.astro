@@ -1,5 +1,8 @@
 ---
+import { hash } from "node:crypto";
+import { readFile } from "node:fs/promises";
 import { getImage } from "astro:assets";
+import { imageMetadata } from "astro/assets/utils";
 import type { HTMLAttributes } from "astro/types";
 import sharp from "sharp";
 
@@ -24,16 +27,18 @@ const {
 	...attributes
 } = Astro.props;
 
-// Import the sources explicitly so their original public URLs also keep working.
-const images = import.meta.glob<ImageMetadata>(
-	"/public/assets/**/*.{jpg,jpeg,png,webp,avif,tif,tiff,JPG,JPEG,PNG,WEBP,AVIF,TIF,TIFF}",
-	{ import: "default", eager: true },
-);
-const source = images[`/public${src}`];
-// Preserve animated sources and use a lossless fallback when the image has transparency.
-const metadata =
-	source && !/\.jpe?g$/i.test(src) ? await sharp(`public${src}`).metadata() : undefined;
-const image = (metadata?.pages ?? 1) > 1 ? undefined : source;
+// Use the public original directly. Include its content hash so replacing a file invalidates Astro’s cache.
+const bytes = /^\/assets\/.+\.(jpe?g|png|webp|avif|tiff?)$/i.test(src)
+	? await readFile(`public${src}`)
+	: undefined;
+const metadata = bytes && !/\.jpe?g$/i.test(src) ? await sharp(bytes).metadata() : undefined;
+const image =
+	bytes && (metadata?.pages ?? 1) === 1
+		? {
+				...(await imageMetadata(bytes, src)),
+				src: `${src}?v=${hash("sha256", bytes, "hex").slice(0, 16)}`,
+			}
+		: undefined;
 const fallback = metadata?.hasAlpha ? "png" : "jpg";
 
 async function variants(image: ImageMetadata, widths: number[], portrait = false) {
