@@ -16,6 +16,28 @@ async function checkAccessibility(page: Page) {
 	expect(violations).toEqual([]);
 }
 
+test("the header keeps its current background as it slides away", async ({
+	page,
+}) => {
+	await page.goto("/");
+	const bar = page.locator("header > div");
+	const scrollTo = (y: number) =>
+		bar.evaluate(async (element, y) => {
+			window.scrollTo(0, y);
+			await new Promise(requestAnimationFrame);
+			return getComputedStyle(element).backgroundColor;
+		}, y);
+
+	const initial = await scrollTo(0);
+	expect(await scrollTo(300)).toBe(initial);
+	await expect(bar).not.toBeInViewport();
+	const pinned = await scrollTo(200);
+	expect(pinned).not.toBe(initial);
+	await expect(bar).toBeInViewport({ ratio: 1 });
+	expect(await scrollTo(400)).toBe(pinned);
+	expect(await scrollTo(0)).toBe(initial);
+});
+
 test("the mobile menu traps focus, closes on Escape and navigates on tap", async ({
 	page,
 }) => {

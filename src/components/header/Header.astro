@@ -136,11 +136,15 @@ const hero = path === "/" || path === "/about";
 	let previous = window.scrollY;
 	function updatePosition() {
 		const y = window.scrollY;
-		header.toggleAttribute("data-scrolled", y > 96);
-		header.toggleAttribute("data-hidden", y > 96 && y > previous);
+		const scrolled = y > 96;
+		if (y !== previous) header.toggleAttribute("data-hidden", scrolled && y > previous);
+		// Keep the outgoing header's appearance until it slides back into view.
+		if (!header.matches("[data-hidden]:not(:focus-within)"))
+			header.toggleAttribute("data-scrolled", scrolled);
 		previous = y;
 	}
 	updatePosition();
+	header.addEventListener("focusin", updatePosition);
 	window.addEventListener("scroll", updatePosition, { passive: true });
 
 	const mobile = window.matchMedia("(width < 48rem)");
