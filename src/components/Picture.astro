@@ -69,28 +69,19 @@ const portrait =
 
 {full ? (
 	<picture class="contents [&>source]:hidden">
-		{portrait && (
-			<>
+		{portrait &&
+			[
+				{ type: "image/avif", source: portrait.avif },
+				{ type: "image/webp", source: portrait.webp },
+				{ type: portrait.type, source: portrait.original },
+			].map(({ type, source }) => (
 				<source
 					media="(max-width: 900px) and (orientation: portrait)"
-					type="image/avif"
-					srcset={portrait.avif.srcSet.attribute}
+					type={type}
+					srcset={source.srcSet.attribute}
 					sizes={sizes}
 				/>
-				<source
-					media="(max-width: 900px) and (orientation: portrait)"
-					type="image/webp"
-					srcset={portrait.webp.srcSet.attribute}
-					sizes={sizes}
-				/>
-				<source
-					media="(max-width: 900px) and (orientation: portrait)"
-					type={portrait.type}
-					srcset={portrait.original.srcSet.attribute}
-					sizes={sizes}
-				/>
-			</>
-		)}
+			))}
 		<source type="image/avif" srcset={full.avif.srcSet.attribute} sizes={sizes} />
 		<source type="image/webp" srcset={full.webp.srcSet.attribute} sizes={sizes} />
 		<img
