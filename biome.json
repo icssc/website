@@ -7,8 +7,7 @@
 			"!skills-lock.json",
 			"src/**",
 			"scripts/**",
-			"tests/**",
-			"!src/components/shared/images.generated.js"
+			"tests/**"
 		]
 	},
 	"formatter": {
